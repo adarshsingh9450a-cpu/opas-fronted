@@ -1077,6 +1077,23 @@
                         </div>
 
                         
+                        <div class="bg-slate-50 border border-slate-200 p-3 rounded-xl mb-3 shadow-inner space-y-2">
+                            <label class="block text-[9px] font-black text-slate-600 uppercase ml-1 tracking-widest">👤 Personal & Bank KYC Details</label>
+                            <input type="text" id="edit-cust-name" placeholder="Applicant Name" class="w-full p-3 bg-white border border-slate-200 rounded-lg text-xs font-bold">
+                            <div class="grid grid-cols-2 gap-2">
+                                <input type="text" id="edit-cust-spouse" placeholder="Spouse Name" class="w-full p-2.5 bg-white border border-slate-200 rounded-lg text-[10px] font-bold">
+                                <input type="text" id="edit-cust-voter" placeholder="ID / Voter Ref" class="w-full p-2.5 bg-white border border-slate-200 rounded-lg text-[10px] font-bold">
+                                <input type="text" id="edit-cust-nominee" placeholder="Nominee Name" class="w-full p-2.5 bg-white border border-slate-200 rounded-lg text-[10px] font-bold">
+                                <input type="text" id="edit-cust-nominee-relation" placeholder="Nominee Relation" class="w-full p-2.5 bg-white border border-slate-200 rounded-lg text-[10px] font-bold">
+                            </div>
+                            <textarea id="edit-cust-address" rows="2" placeholder="Full Address" class="w-full p-2.5 bg-white border border-slate-200 rounded-lg text-[10px] font-semibold resize-none"></textarea>
+                            <div class="grid grid-cols-3 gap-2">
+                                <input type="text" id="edit-cust-bank-name" placeholder="Bank Name" class="w-full p-2.5 bg-white border border-blue-200 rounded-lg text-[10px] font-bold">
+                                <input type="text" inputmode="numeric" id="edit-cust-bank-acc" placeholder="A/C No." class="w-full p-2.5 bg-white border border-blue-200 rounded-lg text-[10px] font-bold">
+                                <input type="text" id="edit-cust-bank-ifsc" placeholder="IFSC" class="w-full p-2.5 bg-white border border-blue-200 rounded-lg text-[10px] font-bold uppercase">
+                            </div>
+                        </div>
+
                         <div class="bg-indigo-50 border border-indigo-100 p-3 rounded-xl mb-3 shadow-inner">
                             <label class="block text-[9px] font-black text-indigo-700 uppercase mb-1.5 ml-1 tracking-widest">🔄 Transfer Client Branch & Centre</label>
                             <select id="edit-cust-branch" onchange="document.getElementById('edit-cust-center').innerHTML = centreList.filter(c => c.branch === this.value).map(c => `<option value='${c.name}'>${c.name}</option>`).join('');" class="w-full p-3 bg-white border border-indigo-200 rounded-t-lg border-b-0 text-xs font-bold text-indigo-900 shadow-sm focus:outline-none cursor-pointer"></select>
@@ -1634,14 +1651,16 @@
 
             <script>
                 // 🌟 APP MODIFICATION ENGINE 🌟
-                let appMods = {
+                let appMods = JSON.parse(localStorage.getItem('opas_app_mods') || 'null') || {
                     contrast: false,
                     grayscale: false,
                     animation: true,
                     haptics: true,
                     sound: true,
                     compact: false,
-                    voicespeed: 1.05
+                    voicespeed: 1.05,
+                    font: 'default',
+                    text: '100%'
                 };
 
                 function applyAppMods(setting, value) {
@@ -1653,20 +1672,21 @@
                     if(setting === 'compact') appMods.compact = value;
                     if(setting === 'sound') appMods.sound = value;
                     if(setting === 'voicespeed') appMods.voicespeed = parseFloat(value);
+                    if(setting === 'font') appMods.font = value;
+                    if(setting === 'text') appMods.text = value;
+                    localStorage.setItem('opas_app_mods', JSON.stringify(appMods));
 
                     // Dynamic CSS Builder
                     let cssRules = '';
                     
                     // 1. Text Size
-                    if(setting === 'text') {
-                        document.body.style.zoom = value;
+                    if(appMods.text) {
+                        document.body.style.zoom = appMods.text;
                     }
                     
-                    // 2. Font Family
-                    if(setting === 'font') {
-                        if(value === 'serif') cssRules += '* { font-family: Georgia, serif !important; } ';
-                        else if(value === 'monospace') cssRules += '* { font-family: "Courier New", monospace !important; } ';
-                    }
+                    // 2. Font Family (always preserved across other setting changes)
+                    if(appMods.font === 'serif') cssRules += '* { font-family: Georgia, serif !important; } ';
+                    else if(appMods.font === 'monospace') cssRules += '* { font-family: "Courier New", monospace !important; } ';
 
                     // 3. Contrast & Grayscale
                     let filters = '';
@@ -1685,11 +1705,7 @@
                     }
 
                     // Inject CSS
-                    if (cssRules !== '') {
-                        document.getElementById('dynamic-mod-styles').innerHTML = cssRules;
-                    } else if (setting !== 'lang' && setting !== 'text' && setting !== 'haptics' && setting !== 'sound' && setting !== 'voicespeed') {
-                        document.getElementById('dynamic-mod-styles').innerHTML = ''; // Reset
-                    }
+                    document.getElementById('dynamic-mod-styles').innerHTML = cssRules;
 
                     // 6. Language Logic (Google Translate Hook)
                     if(setting === 'lang') {
@@ -1737,6 +1753,20 @@
                     if(appMods.haptics && navigator.vibrate && e.target.tagName === 'BUTTON') {
                         navigator.vibrate(15); // Light tap on buttons
                     }
+                });
+
+                // Restore saved personalization on startup
+                window.addEventListener('DOMContentLoaded', () => {
+                    if (appMods.text) { document.body.style.zoom = appMods.text; let el = document.getElementById('mod-text-size'); if (el) el.value = appMods.text; }
+                    if (appMods.font) { let el = document.getElementById('mod-font'); if (el) el.value = appMods.font; }
+                    if (appMods.voicespeed) { let el = document.getElementById('mod-voice-speed'); if (el) el.value = String(appMods.voicespeed); }
+                    let cChk = document.getElementById('mod-compact'); if (cChk) cChk.checked = Boolean(appMods.compact);
+                    let sChk = document.getElementById('mod-sound'); if (sChk) sChk.checked = appMods.sound !== false;
+                    let lCon = document.getElementById('lbl-mod-contrast'); if (lCon) lCon.innerText = appMods.contrast ? "On" : "Off";
+                    let lGra = document.getElementById('lbl-mod-grayscale'); if (lGra) lGra.innerText = appMods.grayscale ? "On" : "Off";
+                    let lAni = document.getElementById('lbl-mod-animation'); if (lAni) lAni.innerText = appMods.animation ? "On (Smooth)" : "Off (Fast)";
+                    let lHap = document.getElementById('lbl-mod-haptics'); if (lHap) lHap.innerText = appMods.haptics ? "On" : "Off";
+                    applyAppMods('init', null);
                 });
             </script>
 
@@ -2002,14 +2032,16 @@
                                 return;
                             }
 
-                            // 🌟 SMART SYNC FIX: Master Mismatch & 2-Phone Fix
-                            let isCloudNewer = !loc.lastUpdated || (cld.lastUpdated > loc.lastUpdated);
+                            // 🌟 SMART SYNC FIX: Master Mismatch & 2-Phone Day-End Protection
+                            let todaySyncStr = formatSysDate(new Date());
+                            let cloudFinishedToday = (cld.lastDayEndProcessed === todaySyncStr && loc.lastDayEndProcessed !== todaySyncStr);
+                            let isCloudNewer = !loc.lastUpdated || (cld.lastUpdated > loc.lastUpdated) || cloudFinishedToday;
 
-if (isCloudNewer) {
-                                // Protect Staff's un-synced offline collections
-                                let hasOfflineWork = loc.emiSettled || loc.advancePaid > 0;
+                            if (isCloudNewer) {
+                                let hasOfflineWork = Boolean(loc.emiSettled || loc.advancePaid > 0);
+                                let canKeepLocalLive = hasOfflineWork && cld.status === 'Active' && cld.lastDayEndProcessed !== todaySyncStr && cld.emiSettled !== 'online_paid';
                                 
-                                if (hasOfflineWork && cld.emiSettled !== 'online_paid') {
+                                if (canKeepLocalLive) {
                                     cld.emiSettled = loc.emiSettled;
                                     cld.advancePaid = loc.advancePaid;
                                     cld.customPayMode = loc.customPayMode;
@@ -2242,8 +2274,8 @@ if (isCloudNewer) {
                         if (cloudData["SYSTEM_SETTINGS"].bonusConfig) serverDb["SYSTEM_SETTINGS"].bonusConfig = cloudData["SYSTEM_SETTINGS"].bonusConfig;
                         if (cloudData["SYSTEM_SETTINGS"].leaves) serverDb["SYSTEM_SETTINGS"].leaves = cloudData["SYSTEM_SETTINGS"].leaves;
                         if (cloudData["SYSTEM_SETTINGS"].allowStaffBinding !== undefined) serverDb["SYSTEM_SETTINGS"].allowStaffBinding = cloudData["SYSTEM_SETTINGS"].allowStaffBinding;
-                        if (cloudData["SYSTEM_SETTINGS"].allowStaffEdit !== undefined) serverDb["SYSTEM_SETTINGS"].allowStaffEdit = cloudData["SYSTEM_SETTINGS"].allowStaffEdit; // NAYA
                         if (cloudData["SYSTEM_SETTINGS"].allowStaffEdit !== undefined) serverDb["SYSTEM_SETTINGS"].allowStaffEdit = cloudData["SYSTEM_SETTINGS"].allowStaffEdit;
+                        if (cloudData["SYSTEM_SETTINGS"].hidePostingTracker !== undefined) serverDb["SYSTEM_SETTINGS"].hidePostingTracker = cloudData["SYSTEM_SETTINGS"].hidePostingTracker;
                     }
                 }
             } catch(e) { 
@@ -2261,12 +2293,14 @@ if (isCloudNewer) {
             let bStats = serverDb["SYSTEM_SETTINGS"].branchStats || {};
             let leaves = serverDb["SYSTEM_SETTINGS"].leaves || [];
             let allowBind = serverDb["SYSTEM_SETTINGS"].allowStaffBinding || false;
-            let allowEdit = serverDb["SYSTEM_SETTINGS"].allowStaffEdit || false; // NAYA
+            let allowEdit = serverDb["SYSTEM_SETTINGS"].allowStaffEdit || false;
+            let hideTracker = serverDb["SYSTEM_SETTINGS"].hidePostingTracker || false;
 
             serverDb["SYSTEM_SETTINGS"] = { 
                 branches: branchList, centres: centreList, staff: staffDb, loanPlans: loanPlans, 
                 branchCoords: serverDb["SYSTEM_SETTINGS"].branchCoords, companyUpi: currentUpi,
-                bonusConfig: bConfig, branchStats: bStats, leaves: leaves, allowStaffBinding: allowBind, allowStaffEdit: allowEdit
+                bonusConfig: bConfig, branchStats: bStats, leaves: leaves, allowStaffBinding: allowBind,
+                allowStaffEdit: allowEdit, hidePostingTracker: hideTracker, lastUpdated: Date.now()
             };
             await saveDataToCloud("SYSTEM_SETTINGS");
         }
@@ -2853,10 +2887,11 @@ if (isCloudNewer) {
         if(!zone) return;
         
         // 1. Get Selected Month
-        let selectedMonthVal = document.getElementById('payroll-month-filter')?.value;
+        let monthEl = document.getElementById('payroll-month-filter');
+        let selectedMonthVal = monthEl?.value;
         let d = new Date(); 
         let currentYYYYMM = `${d.getFullYear()}-${(d.getMonth()+1).toString().padStart(2,'0')}`;
-        if(!selectedMonthVal) selectedMonthVal = currentYYYYMM;
+        if(!selectedMonthVal) { selectedMonthVal = currentYYYYMM; if (monthEl) monthEl.value = currentYYYYMM; }
         
         let [year, month] = selectedMonthVal.split('-');
         year = parseInt(year);
@@ -2890,16 +2925,16 @@ if (isCloudNewer) {
             let bonusHitCount = 0;
             let bonusDates = [];
             
-            // Check performance day-by-day
+            // Check performance day-by-day (exclude Sundays and future dates)
+            let todayEnd = new Date(); todayEnd.setHours(23, 59, 59, 999);
             for(let i=1; i<=daysInMonth; i++) {
+                let dayObj = new Date(year, month, i);
+                if (dayObj.getDay() === 0 || dayObj > todayEnd) continue;
                 let dayStr = `${i.toString().padStart(2,'0')}-${(month+1).toString().padStart(2,'0')}-${year}`;
                 
                 let isPresentToday = s.attendance && s.attendance[dayStr];
-                
-                // 🚀 FIX: Correctly check the nested status object to prevent 0 Salary bug!
                 let isActuallyPresent = isPresentToday ? (isPresentToday.status === "Present" || isPresentToday.status === "Paid Leave" || isPresentToday === "Present" || isPresentToday === true) : false;
 
-                // Count Attendance
                 if(isActuallyPresent) presentCount++;
                 
                 // Check if branch hit bonus AND staff was present that day
@@ -2944,7 +2979,7 @@ if (isCloudNewer) {
                 <div class="grid grid-cols-2 gap-3 mb-3">
                     <div class="bg-slate-50 p-3 rounded-xl border border-slate-100 text-center shadow-inner">
                         <span class="block text-[9px] font-bold text-slate-500 uppercase tracking-widest mb-1">Days Present</span>
-                        <span class="font-black text-slate-800 text-lg">${presentCount} <span class="text-[10px] text-slate-400">/ ${daysInMonth}</span></span>
+                        <span class="font-black text-slate-800 text-lg">${presentCount} <span class="text-[10px] text-slate-400">/ ${workingDaysInMonth}</span></span>
                     </div>
                     <div class="bg-fuchsia-50 p-3 rounded-xl border border-fuchsia-100 text-center shadow-inner">
                         <span class="block text-[9px] font-bold text-fuchsia-600 uppercase tracking-widest mb-1">Bonus Days Hit</span>
@@ -2966,6 +3001,7 @@ if (isCloudNewer) {
                         <span class="text-fuchsia-400 font-black">🎯 Winning Dates:</span> ${bonusDaysText}
                     </div>
                 </div>
+                <button onclick="viewStaffAttendanceFromPayroll('${u}')" class="btn-fluid w-full mt-3 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-black py-2.5 rounded-xl text-[10px] uppercase transition-colors">📅 View / Edit Attendance Calendar</button>
             </div>`;
         });
         
@@ -3020,8 +3056,8 @@ if (isCloudNewer) {
                     if(cen && cen !== 'undefined' && cen.trim() !== '') centerSet.add(cen);
                 });
                 
-                // 🛡️ ATOM-LEVEL FIX: Sirf tabhi Centre Filter dikhao jab 1 se zyada centres hon!
-                if(centerSet.size > 1) {
+                // Skip auto-injector if modal already renders its own dedicated filter
+                if(centerSet.size > 1 && !document.getElementById('unm-center-filter')) {
                     let centerOptions = `<option value="ALL">-- View All Centres --</option>`;
                     Array.from(centerSet).sort().forEach(cen => { centerOptions += `<option value="${cen}">${cen}</option>`; });
                     
@@ -3230,32 +3266,22 @@ if (isCloudNewer) {
             // 🌟 BUG FIX 1: The "Fractured Receipt" Preventer!
             // Agar client ne Resolution Hub se ek saath 3 purani kistein bhari hain, toh un sabko Plus (+) karke receipt par dikhao!
             let todayStr = formatSysDate(new Date());
-            
-            if (u.emiSettled === 'online_paid' || u.emiSettled === 'received_cash' || u.emiSettled === 'received_upi' || u.emiSettled === 'received') {
-                paidAmt = Math.min(u.outstanding || 0, u.cycleEmi || 0);
-            } else if (u.advancePaid > 0) {
-                paidAmt = u.advancePaid;
-            } else if (u.transactions && u.transactions.length > 0) {
-                let safeTransactions = u.transactions || [];
-                
-                // Aaj ki saari valid payments dhoondho (Chahe 1 ho ya 4 ho)
-                let todayTxs = safeTransactions.filter(t => {
-                    let isPaymentType = ['Received', 'Online App', 'Advance', 'Advance (Pre-Settle)', 'Custom Pay', 'Direct Settle'].includes(t.type);
-                    let isLateMarkPayment = t.type.includes('Received (Late Mark)') || t.type.includes('Custom Pay (Late Mark)');
-                    let isCollectedToday = (t.collectedOn === todayStr) || (!t.collectedOn && t.date === todayStr);
-                    return (isPaymentType || isLateMarkPayment) && isCollectedToday && (t.amount > 0);
-                });
-                
-                if (todayTxs.length > 0) {
-                    // Saari aaj ki payments ka sum (Total) nikal lo taaki receipt hamesha 100% accurate aaye
-                    paidAmt = todayTxs.reduce((sum, t) => sum + t.amount, 0);
-                    let lastTx = todayTxs[todayTxs.length - 1];
-                    receiptDate = lastTx.collectedOn || lastTx.date;
-                } else {
-                    paidAmt = 0;
-                    receiptDate = "No Payments Today";
+            let allRecTxs = getAllClientTransactions(u);
+            let todayTxs = allRecTxs.filter(t => {
+                if (!t || !t.type) return false;
+                let isCollectedToday = (t.collectedOn === todayStr) || (!t.collectedOn && t.date === todayStr);
+                return isCollectionTxType(t.type) && isCollectedToday && (Number(t.amount) > 0);
+            });
+            paidAmt = todayTxs.reduce((sum, t) => sum + (Number(t.amount) || 0), 0);
+
+            if (u.tempActionDate === todayStr && u.lastDayEndProcessed !== todayStr) {
+                if (['online_paid', 'received_cash', 'received_upi', 'received'].includes(u.emiSettled)) {
+                    paidAmt += getEffectiveCycleEmi(u);
+                } else if (u.advancePaid > 0) {
+                    paidAmt += Math.min(Number(u.outstanding) || 0, Number(u.advancePaid) || 0);
                 }
             }
+            if (paidAmt <= 0) receiptDate = "No Payments Today";
             
             setHtmlSafe('lbl-r-date', receiptDate);
             setHtmlSafe('lbl-r-amt', `₹${paidAmt}`);
@@ -3285,70 +3311,7 @@ if (isCloudNewer) {
             window.open(waLink, '_blank');
         }
 
-        // 🚀 FIX: Added Missing Staff UI Functions (Prevents ReferenceError Crash)
-        function renderStaffProfile() {
-            try {
-                let s = staffDb[currentlyLoggedInMobile];
-                if (!s) return;
-                setHtmlSafe('sp-name', s.name || 'Unknown');
-                setHtmlSafe('sp-role', `${s.role || 'Staff'} | ${s.branch || 'N/A'}`);
-                setHtmlSafe('sp-avatar', s.name ? s.name.substring(0,2).toUpperCase() : "ST");
-                setHtmlSafe('sp-base', `₹${s.baseSalary || 0}`);
-                setHtmlSafe('sp-mess', `₹${s.meshAllow || 0}`);
-                setHtmlSafe('sp-petrol', `₹${s.petrolAllow || 0}`);
-                
-                let present = 0, absent = 0;
-                let d = new Date(); 
-                let cy = d.getFullYear(); 
-                let cm = (d.getMonth() + 1).toString().padStart(2, '0');
-                
-                if(s.attendance) {
-                    // 🛡️ FIX: Count attendance for the CURRENT month only, not lifetime
-                    Object.keys(s.attendance).forEach(dateStr => {
-                        if (dateStr.substring(3, 10) === `${cm}-${cy}`) {
-                            let v = s.attendance[dateStr];
-                            if(v === 'Present' || v === true) present++; else absent++;
-                        }
-                    });
-                }
-                setHtmlSafe('sp-present', present);
-                setHtmlSafe('sp-leaves', absent);
-            } catch(e) { console.error(e); }
-        }
-
-        function renderStaffAttendanceCalendar() {
-            try {
-                let s = staffDb[currentlyLoggedInMobile];
-                if (!s) return;
-                
-                let present = 0, absent = 0;
-                let d = new Date(); let cy = d.getFullYear(); let cm = d.getMonth() + 1;
-                let daysInMonth = new Date(cy, cm, 0).getDate();
-
-                let gridHtml = '';
-                for (let i = 1; i <= daysInMonth; i++) {
-                    let dateStr = `${i.toString().padStart(2, '0')}-${cm.toString().padStart(2, '0')}-${cy}`;
-                    let status = s.attendance ? s.attendance[dateStr] : null;
-                    let bg = 'bg-slate-50 border-slate-200 text-slate-400';
-                    
-                    if (status === 'Present' || status === true) { bg = 'bg-emerald-100 border-emerald-300 text-emerald-700 font-black'; present++; }
-                    if (status === 'Absent' || status === false) { bg = 'bg-rose-100 border-rose-300 text-rose-700 font-black'; absent++; }
-                    
-                    gridHtml += `<div class="p-2 border rounded-lg text-center ${bg} text-[10px]">${i}</div>`;
-                }
-
-                setHtmlSafe('att-present-count', present);
-                setHtmlSafe('att-absent-count', absent);
-                
-                let totalFixed = (s.baseSalary || 0) + (s.meshAllow || 0) + (s.petrolAllow || 0);
-                let earned = daysInMonth > 0 ? Math.round((totalFixed / daysInMonth) * present) : 0;
-                setHtmlSafe('att-total-salary', `₹${totalFixed}`);
-                setHtmlSafe('att-earned-salary', `₹${earned}`);
-                
-                let gridEl = document.getElementById('attendance-calendar-grid');
-                if (gridEl) gridEl.innerHTML = gridHtml;
-            } catch(e) { console.error(e); }
-        }
+        // (Duplicate stubs removed — full versions exist below)
 
         function routePanelSection(panelId) {
             try {
@@ -3381,7 +3344,7 @@ if (isCloudNewer) {
                     const b = document.getElementById('dashboard-active-branch-select').value;
                     const kycBranch = document.getElementById('new-cust-branch');
                     // BUG FIX 1: '!kycBranch.value' lock hata diya gaya. Ab Centre dropdown har baar properly unlock hoga.
-                    if (kycBranch) { kycBranch.innerHTML = `<option value="${b}">${b}</option>`; kycBranch.value = b; syncKycCentreDropdown(); }
+                    if (kycBranch) { kycBranch.innerHTML = `<option value="${b}">${b}</option>`; kycBranch.value = b; syncKycCentreDropdown(); syncKycPlanDropdown(); }
                 }
 
                 if(panelId === 'ledger') { syncLedgerCentreDropdown(); renderStaffLedgerSheets(); }
@@ -3460,8 +3423,7 @@ if (isCloudNewer) {
             let rawIns = getSafeValue('plan-insurance-pct');
             const insPct = rawIns !== "" ? parseFloat(rawIns) : (type.includes('daily') ? 3 : 5);
 
-            // FIX 2C: Prevent Negative/Zero/NaN Plan Creation Math Exploits
-            if(!name || isNaN(principal) || principal <= 0 || isNaN(roi) || roi < 0 || isNaN(duration) || duration <= 0 || isNaN(insPct) || insPct < 0) { alert("Please fill all plan fields with valid positive numbers."); return; }
+            if(!name || isNaN(principal) || principal <= 0 || isNaN(roi) || roi < 0 || isNaN(duration) || duration <= 0 || isNaN(insPct) || insPct < 0) { alert("Please fill all plan fields with valid positive numbers."); window.isCreatingPlanLock = false; return; }
 
             let interest = Math.round((principal * roi) / 100);
             let total = principal + interest;
@@ -3470,10 +3432,10 @@ if (isCloudNewer) {
             if (type.includes('hybrid')) {
                 p1Days = parseInt(getSafeValue('plan-p1-days'));
                 p1Emi = parseInt(getSafeValue('plan-p1-emi'));
-                if(!p1Days || !p1Emi || p1Days >= duration) { alert("Invalid Phase 1 setup for Hybrid Plan."); return; }
+                if(!p1Days || !p1Emi || p1Days >= duration) { alert("Invalid Phase 1 setup for Hybrid Plan."); window.isCreatingPlanLock = false; return; }
                 p2Days = duration - p1Days;
                 let remAmount = total - (p1Days * p1Emi);
-                if(remAmount <= 0) { alert("Phase 1 EMI is too high! It pays off the whole loan."); return; }
+                if(remAmount <= 0) { alert("Phase 1 EMI is too high! It pays off the whole loan."); window.isCreatingPlanLock = false; return; }
                 p2Emi = Math.round(remAmount / p2Days);
             } else {
                 baseEmi = Math.round(total / duration);
@@ -3678,7 +3640,7 @@ if (isCloudNewer) {
 
                 // Render Branches
                 let bHtml = '';
-                let coords = serverDb["SYSTEM_SETTINGS"].branchCoords || {};
+                let coords = ensureSystemSettings().branchCoords || {};
                 branchList.forEach(b => { 
                     let gpsTag = coords[b] ? `<span class="text-[8px] bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded block mt-1 w-fit">📍 GPS Active</span>` : `<span class="text-[8px] bg-rose-100 text-rose-700 px-2 py-0.5 rounded block mt-1 w-fit">⚠️ No GPS Set</span>`;
                     bHtml += `<div class="flex justify-between items-center bg-white p-3 rounded-lg shadow-sm border border-emerald-100 animate-fade"><div><span class="text-xs font-black text-slate-800">${b}</span>${gpsTag}</div><button onclick="deleteBranch('${b}')" class="text-rose-500 font-bold text-[10px] bg-rose-50 px-2 py-1 rounded hover:bg-rose-100 h-fit">Delete</button></div>`; 
@@ -4084,7 +4046,7 @@ if (isCloudNewer) {
                     let statusColor = c.status === 'Active' ? 'text-emerald-500' : (c.status === 'Pending Approval' ? 'text-amber-500' : 'text-rose-500');
                     let tag = c.isHybrid ? `<span class="bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded text-[8px] font-black uppercase shadow-sm ml-1">Hybrid</span>` : '';
                     let planTag = `<span class="bg-indigo-100 text-indigo-700 px-1.5 py-0.5 rounded text-[8px] font-black uppercase shadow-sm">${c.planName || 'Plan'}</span>`;
-                    let bal = c.status === 'Active' ? `| Due: ₹${(c.outstanding||0) + (c.overdue||0)}` : '';
+                    let bal = c.status === 'Active' ? `| Bal: ₹${(c.outstanding||0)}` : '';
                     
                     html += `
                     <div class="bg-white p-3 border border-slate-200 rounded-xl shadow-sm flex flex-col gap-2 hover-scale transition-all animate-fade">
@@ -4333,6 +4295,7 @@ if (isCloudNewer) {
                 setVal('renew-cust-voter', c.voterRef);
                 setVal('renew-cust-nominee', c.nominee);
             }
+            syncKycPlanDropdown();
         }
 
         function syncDirectSettlementViewLabels() {
@@ -4353,12 +4316,12 @@ if (isCloudNewer) {
 
        async function executeFullDirectLoanClosure(event) {
             const m = document.getElementById('settle-client-mobile-select').value;
-            if(!m || !serverDb[m]) return;
+            if(!m || !serverDb[m] || serverDb[m].status !== 'Active') { alert("⚠️ Ye account pehle hi close ho chuka hai."); return; }
             
             // 🔒 STRICT SAFETY LOCK: Subah ki Kist aur Shaam ka Settlement takraane se rokna
             let currentStatus = serverDb[m].emiSettled;
             if (currentStatus === 'received' || currentStatus === 'received_cash' || currentStatus === 'received_upi' || currentStatus === 'online_paid') {
-                alert("⛔ SETTLEMENT BLOCKED!\n\nIs client ki aaj ki Kist (EMI) pehle se Ledger me mark ki hui hai.\n\nAgar aapko pura loan close karna hai, toh pehle Ledger me jayein aur '❌ BNC' daba kar aaj ki kist ka lock hatayein. Uske baad yahan aakar poora Final amount ek sath Settle karein!");
+                alert("⛔ SETTLEMENT BLOCKED!\n\nIs client ki aaj ki Kist (EMI) pehle se Ledger me mark ki hui hai.\n\nPehle Ledger me jayein aur '↺ Undo' button daba kar aaj ki kist ka lock hatayein, phir yahan Final amount Settle karein!");
                 return;
             }
 
@@ -4393,12 +4356,13 @@ if (isCloudNewer) {
                     if(!serverDb[m].transactions) serverDb[m].transactions = [];
 
                     if (safeAdvance > 0) {
+                        let sKey = getStaffKey(localStorage.getItem('opas_sess_id'));
                         serverDb[m].transactions.push({
                             date: formatSysDate(new Date()),
                             amount: safeAdvance,
                             type: 'Advance (Pre-Settle)',
-                            // 🚨 CRITICAL FIX: Preserve the original payment mode (UPI/Cash) so the Head's drawer tallies perfectly!
-                            mode: serverDb[m].customPayMode || 'cash'
+                            mode: serverDb[m].customPayMode || 'cash',
+                            by: serverDb[m].lockedBy || (currentLoggedInRole === 'head' ? 'Admin' : (sKey ? staffDb[sKey]?.name : 'Staff'))
                         });
                     }
 
@@ -4432,10 +4396,17 @@ if (isCloudNewer) {
                             id: serverDb[m].id, 
                             planName: serverDb[m].planName, 
                             principal: serverDb[m].principal, 
-                            totalPayable: serverDb[m].totalPayable, 
+                            totalPayable: serverDb[m].totalPayable,
+                            approvalDate: serverDb[m].approvalDate || "N/A",
+                            insuranceAmt: serverDb[m].insuranceAmt || 0,
+                            interestAmt: serverDb[m].interestAmt || 0,
                             transactions: JSON.parse(JSON.stringify(serverDb[m].transactions))
                         });
                     }
+                    serverDb[m].customPayMode = null;
+                    serverDb[m].tempActionDate = null;
+                    serverDb[m].tempActionTime = null;
+                    serverDb[m].lockedBy = null;
 
                     await saveDataToCloud(m);
                     
@@ -4946,16 +4917,37 @@ if (isCloudNewer) {
                      }
                  }
 
-                 // 🌟 BUG FIX 1: Allow Admin to completely clear/empty fields without data magically returning
-                 let tempName = getSafeValue('edit-cust-name'); if(tempName !== "") serverDb[m].name = tempName;
-                 serverDb[m].address = getSafeValue('edit-cust-address');
-                 serverDb[m].spouse = getSafeValue('edit-cust-spouse');
-                 serverDb[m].voterRef = getSafeValue('edit-cust-voter');
-                 serverDb[m].nominee = getSafeValue('edit-cust-nominee');
-                 serverDb[m].nomineeRelation = getSafeValue('edit-cust-nominee-relation');
-                 serverDb[m].bankName = getSafeValue('edit-cust-bank-name');
-                 serverDb[m].bankIfsc = getSafeValue('edit-cust-bank-ifsc').toUpperCase();
-                 serverDb[m].bankAcc = getSafeValue('edit-cust-bank-acc');
+                 // Safe update: only overwrite if DOM input exists
+                 const updateIfEl = (id, key, upper = false) => {
+                     let el = document.getElementById(id);
+                     if (!el) return;
+                     let val = el.value.trim();
+                     if (key === 'name' && val === '') return;
+                     serverDb[m][key] = upper ? val.toUpperCase() : val;
+                 };
+                 updateIfEl('edit-cust-name', 'name');
+                 updateIfEl('edit-cust-address', 'address');
+                 updateIfEl('edit-cust-spouse', 'spouse');
+                 updateIfEl('edit-cust-voter', 'voterRef');
+                 updateIfEl('edit-cust-nominee', 'nominee');
+                 updateIfEl('edit-cust-nominee-relation', 'nomineeRelation');
+                 updateIfEl('edit-cust-bank-name', 'bankName');
+                 updateIfEl('edit-cust-bank-ifsc', 'bankIfsc', true);
+                 updateIfEl('edit-cust-bank-acc', 'bankAcc');
+
+                 if (newStatus === 'Active' && newOut <= 0) {
+                     newStatus = 'Deactive';
+                     safeDate = 'Completed';
+                 }
+                 if (newStatus === 'Deactive' && currentStatus === 'Active') {
+                     if (!serverDb[m].pastLoans) serverDb[m].pastLoans = [];
+                     if (!serverDb[m].pastLoans.some(old => old.id === serverDb[m].id)) {
+                         serverDb[m].pastLoans.push({
+                             id: serverDb[m].id, planName: serverDb[m].planName, principal: serverDb[m].principal,
+                             totalPayable: serverDb[m].totalPayable, transactions: JSON.parse(JSON.stringify(serverDb[m].transactions || []))
+                         });
+                     }
+                 }
                  
                  // 🌟 NAYA & FIX: Save the newly selected Branch and Centre
                  let newBranch = getSafeValue('edit-cust-branch');
@@ -5173,44 +5165,12 @@ if (isCloudNewer) {
                 let c = serverDb[m];
                 if (!c || c.status !== 'Active') return;
 
-                if (activeRole === 'staff' && c.branch !== staffBranch) return;
+                let headSelectedBranch = activeRole === 'head' ? (document.getElementById('head-analytics-branch-selector')?.value || "ALL") : staffBranch;
+                if (headSelectedBranch !== "ALL" && c.branch !== headSelectedBranch) return;
 
-                let tDate = new Date(targetDateObj); tDate.setHours(0,0,0,0);
-                let eDate = parseSysDate(c.nextEmiDate && c.nextEmiDate !== "Completed" && c.nextEmiDate !== "N/A" ? c.nextEmiDate : todayStr);
-                
-                let isPastDue = eDate < tDate;
-                let isExactToday = eDate.getTime() === tDate.getTime();
-
-                let paidToday = (c.lastPaymentDate === todayStr) || 
-                                (c.advancePaid > 0) || 
-                                (['received', 'received_cash', 'received_upi', 'online_paid', 'bounce'].includes(c.emiSettled)) ||
-                                // 🛡️ BUG 14 FIX: 'Bounced' explicitly added so Dashboard and Ledger match perfectly.
-                                (c.transactions && c.transactions.some(tx => (tx.collectedOn === todayStr || tx.date === todayStr) && (['Received', 'Online App', 'Advance', 'Custom Pay', 'Bounced', 'Direct Settle'].includes(tx.type) || tx.type.includes('Late Mark'))));
-                
-                if (paidToday || c.outstanding <= 0) return;
-
-                let qualifies = false;
-                let pendingAmt = 0;
-
-                if (filterType === 'today') {
-                    let isDayEndDoneToday = (c.lastDayEndProcessed === todayStr);
-                    if (isExactToday) {
-                         qualifies = true;
-                         pendingAmt = Math.min(c.outstanding || 0, c.cycleEmi || 0);
-                    }
-                } 
-                else {
-                    if (c.overdue > 0) {
-                        qualifies = true;
-                        pendingAmt = Math.min(c.outstanding || 0, (c.overdue || 0) + (isExactToday ? (c.cycleEmi || 0) : 0));
-                    } else if (isPastDue) {
-                        qualifies = true;
-                        pendingAmt = Math.min(c.outstanding || 0, c.cycleEmi || 0);
-                    } else if (isExactToday && c.lastDayEndProcessed !== todayStr) { // 🚨 FIX: Warn BEFORE Day-End, not after!
-                        qualifies = true;
-                        pendingAmt = Math.min(c.outstanding || 0, c.cycleEmi || 0);
-                    }
-                }
+                let unmInfo = getClientUnmarkedInfo(c, targetDateObj, todayStr, filterType);
+                let qualifies = unmInfo.qualifies;
+                let pendingAmt = unmInfo.amt;
 
                 if (qualifies && pendingAmt > 0) {
                     let safeDomCenter = (c.center || "").replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -5367,18 +5327,15 @@ if (isCloudNewer) {
             
             let currDateCheck = parseSysDate(c.nextEmiDate && c.nextEmiDate !== "Completed" && c.nextEmiDate !== "N/A" ? c.nextEmiDate : formatSysDate(tDate));
             
-            // 🌟 2025 BUG FIX: If nextEmiDate is in the future, all regular EMIs are paid! Only penalty remains.
+            let todayDateStr = formatSysDate(tDate);
             if (currDateCheck > tDate) {
                 if (totalOverdue > 0) {
-                    missedDates.push({ date: "Pending Penalty Arrears", amt: totalOverdue, isPenalty: true });
+                    missedDates.push({ date: todayDateStr, label: "Pending Penalty Arrears", amt: Math.min(parseInt(c.outstanding) || 0, totalOverdue), isPenalty: true });
                 }
             } else {
-                // Normal backward calculation for actual missing dates
                 let eDateObj = parseSysDate(c.nextEmiDate);
                 let isDueToday = eDateObj <= tDate;
-                
-                // Total debt to slice into boxes = Overdue + Today's EMI (If unpaid)
-                let debtToResolve = totalOverdue + (isDueToday && !c.emiSettled ? baseEmi : 0);
+                let debtToResolve = Math.min(parseInt(c.outstanding) || 0, totalOverdue + (isDueToday && !c.emiSettled ? baseEmi : 0));
                 
                 let missedCount = Math.ceil(debtToResolve / baseEmi);
                 if (isNaN(missedCount) || !isFinite(missedCount) || missedCount <= 0) missedCount = 1; 
@@ -5408,13 +5365,14 @@ if (isCloudNewer) {
 
             missedDates.forEach((md, idx) => {
                 let dStr = md.date;
+                let displayLabel = md.label || dStr;
                 let actualTarget = md.amt;
                 
                 let badge = md.isPenalty ? `<span class="bg-rose-100 text-rose-700 px-1.5 py-0.5 rounded text-[8px] font-black uppercase shadow-sm">Arrears</span>` : (idx === 0 ? `<span class="bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded text-[8px] font-black uppercase shadow-sm">Oldest Target</span>` : '');
                 rowsHtml += `
                 <div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-sm mb-3 hover-scale">
                     <div class="flex justify-between items-center mb-2 pb-2 border-b border-slate-100">
-                        <span class="text-[10px] font-black text-slate-800 flex items-center gap-1">📅 Date: ${dStr} ${badge}</span>
+                        <span class="text-[10px] font-black text-slate-800 flex items-center gap-1">📅 ${displayLabel} ${badge}</span>
                         <span class="text-[9px] font-bold text-slate-500 uppercase">Target: ₹${actualTarget}</span>
                     </div>
                     <div id="res-action-box-${dStr}" class="flex gap-2">
@@ -5546,7 +5504,13 @@ if (isCloudNewer) {
                     let currentEmiToUse = c.isHybrid ? (((parseInt(c.emisPaidCount)||0) < c.phase1Days) ? (parseInt(c.phase1Emi)||0) : (parseInt(c.phase2Emi)||0)) : (parseInt(c.cycleEmi) || 1);
                     currentEmiToUse = Math.min(currentEmiToUse, parseInt(c.outstanding) || 0);
                     
+                    let dueDateObj = (c.nextEmiDate && c.nextEmiDate !== "N/A" && c.nextEmiDate !== "Completed") ? parseSysDate(c.nextEmiDate) : null;
+                    let resolvedDateObj = parseSysDate(dStr);
+                    let isAlreadyPastOverdueDate = Boolean(dueDateObj && resolvedDateObj < dueDateObj);
+
                     if (res.action === 'bounce') {
+                        // Never double-bounce a past date that is already inside overdue
+                        if (isAlreadyPastOverdueDate) return;
                         let penalty = currentEmiToUse;
                         c.overdue = Math.min(parseInt(c.outstanding) || 0, (parseInt(c.overdue) || 0) + penalty);
                         
@@ -5580,9 +5544,10 @@ if (isCloudNewer) {
                             if (c.isHybrid) {
                                 c.cycleEmi = (c.emisPaidCount < c.phase1Days) ? c.phase1Emi : c.phase2Emi;
                             }
-                            let isResolvingCurrentDue = (dStr === c.nextEmiDate) || (!c.nextEmiDate) || (c.nextEmiDate === "N/A") || (c.nextEmiDate === "Completed") || (parseSysDate(c.nextEmiDate) <= todayDateObj);
-                            if (isResolvingCurrentDue) {
-                                let baseDate = (c.planType === 'daily' && parseSysDate(c.nextEmiDate) < todayDateObj) ? todayStr : c.nextEmiDate;
+                            // Only shift nextEmiDate if this payment is for nextEmiDate or later (never skip today when clearing old overdue)
+                            let shouldShiftDueDate = !isAlreadyPastOverdueDate && ((!dueDateObj) || (resolvedDateObj >= dueDateObj && dueDateObj <= todayDateObj));
+                            if (shouldShiftDueDate) {
+                                let baseDate = (c.nextEmiDate && c.nextEmiDate !== "N/A" && c.nextEmiDate !== "Completed") ? c.nextEmiDate : dStr;
                                 c.nextEmiDate = calculateNextEmiDate(c.planType, baseDate);
                             }
                         }
@@ -5590,13 +5555,15 @@ if (isCloudNewer) {
                         let resolutionTimeStamp = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
 
                         if (originalAmt < currentEmiToUse && c.outstanding > 0) {
-                            let shortfall = Math.min(c.outstanding, currentEmiToUse - originalAmt);
-                            c.partialOverdue = true; 
-                            if (dStr === todayStr && c.lastDayEndProcessed !== todayStr) {
+                            let isUnpenalizedDue = (c.nextEmiDate && c.nextEmiDate !== "N/A" && c.nextEmiDate !== "Completed" && parseSysDate(c.nextEmiDate) <= todayDateObj);
+                            if (isUnpenalizedDue) {
+                                let shortfall = Math.min(c.outstanding, currentEmiToUse - originalAmt);
+                                c.partialOverdue = true;
                                 c.overdue = Math.min(c.outstanding, (parseInt(c.overdue) || 0) + shortfall);
+                                c.nextEmiDate = calculateNextEmiDate(c.planType, c.nextEmiDate);
+                                if(!c.transactions) c.transactions = [];
+                                c.transactions.push({ date: dStr, collectedOn: todayStr, timestamp: resolutionTimeStamp, amount: shortfall, type: 'Shortfall Penalty' });
                             }
-                            if(!c.transactions) c.transactions = [];
-                            c.transactions.push({ date: dStr, collectedOn: todayStr, timestamp: resolutionTimeStamp, amount: shortfall, type: 'Shortfall Penalty' });
                         }
                         
                         if (c.outstanding <= 0) {
@@ -5682,25 +5649,27 @@ if (isCloudNewer) {
             Object.keys(serverDb).forEach(m => {
                 if (m === "SYSTEM_SETTINGS") return;
                 let c = serverDb[m];
-                if (!c || c.status !== 'Active') return;
-                if (activeFilter !== "ALL" && c.branch !== activeFilter) return;
+                if (!c || c.status === 'Deleted' || c.status === 'Rejected') return;
+                if (activeFilter !== "ALL" && !sameStr(c.branch, activeFilter)) return;
 
                 let match = false; let paidAmount = 0; let modeBadge = ''; let displayShortfall = c.overdue;
 
-                // 1. Post Day-End Tracker
-                if (c.partialOverdue && c.overdue > 0 && c.transactions) {
-                    for (let i = c.transactions.length - 1; i >= 0; i--) {
-                        let tx = c.transactions[i];
-                        if (tx.type === 'Shortfall Penalty') {
-                            // 🌟 FIX: Show physically collected partials today, even if they were for older EMIs
-                            let isPhysicallyCollectedToday = (tx.collectedOn === todayStr) || (!tx.collectedOn && tx.date === todayStr);
-                            let activeMY = tx.collectedOn ? (tx.collectedOn.substring(6,10) + "-" + tx.collectedOn.substring(3,5)) : (tx.date.substring(6,10) + "-" + tx.date.substring(3,5));
+                // 1. Post Day-End Tracker (Synced with Dashboard Shortfall Penalty count)
+                let allPartialTxs = getAllClientTransactions(c);
+                if (allPartialTxs.length > 0) {
+                    for (let i = allPartialTxs.length - 1; i >= 0; i--) {
+                        let tx = allPartialTxs[i];
+                        if (tx && tx.type === 'Shortfall Penalty') {
+                            let activeDateStr = tx.collectedOn || tx.date || "";
+                            let isPhysicallyCollectedToday = (activeDateStr === todayStr);
+                            let activeMY = activeDateStr.length >= 10 ? (activeDateStr.substring(6,10) + "-" + activeDateStr.substring(3,5)) : "";
                             
                             if (timeframe === 'today' && isPhysicallyCollectedToday) { match = true; } 
                             else if (timeframe === 'month' && activeMY === selectedMonthVal) { match = true; }
                             
                             if (match) {
-                                let payTx = c.transactions.find(ptx => ptx.date === tx.date && ['Advance', 'Custom Pay', 'Received', 'Online App'].includes(ptx.type));
+                                displayShortfall = tx.amount || c.overdue || 0;
+                                let payTx = allPartialTxs.find(ptx => ptx && ptx.date === tx.date && isCollectionTxType(ptx.type));
                                 if(payTx) {
                                     paidAmount = payTx.amount;
                                     let m = payTx.mode || (payTx.type === 'Online App' ? 'upi' : 'cash');
@@ -5729,9 +5698,10 @@ if (isCloudNewer) {
                 }
 
                 let activeEmiAmount = isClientDueToday ? Math.min(c.outstanding || 0, c.cycleEmi || 0) : 0;
-                let totalDueToday = activeEmiAmount + (c.overdue || 0);
+                let totalDueToday = Math.min(c.outstanding || 0, activeEmiAmount + (c.overdue || 0));
+                let isActionToday = (c.tempActionDate === formatSysDate(new Date()));
                 
-                if (!isDayEndDoneToday && c.advancePaid > 0 && c.advancePaid < totalDueToday) {
+                if (c.status === 'Active' && !isDayEndDoneToday && isActionToday && c.advancePaid > 0 && c.advancePaid < totalDueToday) {
                     let d = new Date(); let currentYYYYMM = `${d.getFullYear()}-${(d.getMonth()+1).toString().padStart(2,'0')}`;
                     if (timeframe === 'today' || (timeframe === 'month' && selectedMonthVal === currentYYYYMM)) {
                         match = true;
@@ -5804,11 +5774,79 @@ if (isCloudNewer) {
             return allTx;
         }
 
+        function ensureSystemSettings() {
+            if (!serverDb["SYSTEM_SETTINGS"] || typeof serverDb["SYSTEM_SETTINGS"] !== 'object') {
+                serverDb["SYSTEM_SETTINGS"] = { branches: branchList, centres: centreList, staff: staffDb, loanPlans: loanPlans, branchCoords: {}, branchStats: {}, leaves: [] };
+            }
+            return serverDb["SYSTEM_SETTINGS"];
+        }
+
+        function getStaffKey(id) {
+            if (!id) return null;
+            if (staffDb[id]) return id;
+            return Object.keys(staffDb).find(k => k.toLowerCase() === id.toLowerCase()) || null;
+        }
+
+        function sameStr(a, b) {
+            return (a || '').toString().trim().toLowerCase() === (b || '').toString().trim().toLowerCase();
+        }
+
+        function getEffectiveCycleEmi(c) {
+            if (!c) return 0;
+            let raw = c.isHybrid
+                ? (((parseInt(c.emisPaidCount) || 0) < (parseInt(c.phase1Days) || 0)) ? (parseInt(c.phase1Emi) || 0) : (parseInt(c.phase2Emi) || 0))
+                : (parseInt(c.cycleEmi) || 0);
+            if (raw <= 0) raw = parseInt(c.cycleEmi) || 0;
+            return Math.min(Number(c.outstanding) || 0, raw);
+        }
+
         function isCollectionTxType(typeStr) {
             if (!typeStr) return false;
             return ['Received', 'Online App', 'Custom Pay', 'Advance', 'Advance (Pre-Settle)', 'Direct Settle'].includes(typeStr) ||
                    typeStr.includes('Received (Late Mark)') ||
                    typeStr.includes('Custom Pay (Late Mark)');
+        }
+
+        // Single Source of Truth for Unmarked Calculations (Dashboard, Modal, Ledger all use this)
+        function getClientUnmarkedInfo(c, targetDateObj, todayStr, filterType = 'total') {
+            if (!c || c.status !== 'Active' || !c.isApproved) return { qualifies: false, amt: 0, isExactToday: false };
+            let out = Number(c.outstanding) || 0;
+            if (out <= 0) return { qualifies: false, amt: 0, isExactToday: false };
+
+            let tDate = new Date(targetDateObj); tDate.setHours(0, 0, 0, 0);
+            let realToday = new Date(); realToday.setHours(0, 0, 0, 0);
+            let isActuallyToday = (tDate.getTime() === realToday.getTime());
+            let isActionFromToday = (c.tempActionDate === todayStr);
+            let isDayEndDoneToday = (c.lastDayEndProcessed === todayStr);
+
+            let eDate = parseSysDate(c.nextEmiDate && c.nextEmiDate !== "Completed" && c.nextEmiDate !== "N/A" ? c.nextEmiDate : todayStr);
+            let isPastDue = eDate < tDate;
+            let isExactToday = eDate.getTime() === tDate.getTime();
+
+            // Check if TODAY's scheduled EMI date (tx.date) was already handled — not yesterday's Late Mark
+            let hasTxForTargetDate = Array.isArray(c.transactions) && c.transactions.some(tx =>
+                tx && tx.type &&
+                tx.date === todayStr &&
+                (isCollectionTxType(tx.type) || tx.type === 'Bounced')
+            );
+
+            let paidOrMarkedToday = hasTxForTargetDate || isDayEndDoneToday ||
+                (isActuallyToday && isActionFromToday && Boolean(c.emiSettled || (Number(c.advancePaid) || 0) > 0));
+
+            if (paidOrMarkedToday) return { qualifies: false, amt: 0, isExactToday };
+
+            let emi = Number(c.cycleEmi) || 0;
+            let od = Number(c.overdue) || 0;
+
+            if (filterType === 'today') {
+                if (!isExactToday) return { qualifies: false, amt: 0, isExactToday: false };
+                let amt = Math.min(out, emi);
+                return { qualifies: amt > 0, amt, isExactToday: true };
+            } else {
+                if (!(od > 0 || isPastDue || isExactToday)) return { qualifies: false, amt: 0, isExactToday };
+                let amt = Math.min(out, od + ((isExactToday || isPastDue) ? emi : 0));
+                return { qualifies: amt > 0, amt, isExactToday };
+            }
         }
 
         function refreshHeadDashboardStats() {
@@ -5855,7 +5893,7 @@ if (isCloudNewer) {
                    if (k === "SYSTEM_SETTINGS") return;
                     let f = serverDb[k]; 
                     if (!f || f.status === 'Deleted') return; // 🛡️ BUG FIX: 'Rejected' filter yahan se hataya taaki hum rejected form count kar sakein
-                    let match = (activeFilter === "ALL" || activeFilter === "" || f.branch === activeFilter);
+                    let match = (activeFilter === "ALL" || activeFilter === "" || sameStr(f.branch, activeFilter));
                     
                     if(match) {
                         // 🌟 NAYA: Rejected Application Tracking
@@ -5911,7 +5949,6 @@ if (isCloudNewer) {
                         }
 
                         if(f.isApproved) { 
-                            // 🌟 NAYA: Approved Tracking Math
                             if (f.approvalDate === todayStr) todayAppr++;
                             if (appDateMonth === selectedMonthVal) monthAppr++;
 
@@ -5922,6 +5959,26 @@ if (isCloudNewer) {
                             
                             if (isCurrentMonth && f.approvalDate === todayStr) dT += (Number(f.principal) || 0); 
                             if (appDateMonth === selectedMonthVal) dM += (Number(f.principal) || 0);
+                        }
+
+                        // Preserve same-month/same-day disbursal & insurance from archived closed loans before renewal
+                        if (Array.isArray(f.pastLoans)) {
+                            let seenOld = new Set([f.id]);
+                            f.pastLoans.forEach(old => {
+                                if (!old || !old.id || seenOld.has(old.id) || !old.approvalDate || old.approvalDate === "N/A") return;
+                                seenOld.add(old.id);
+                                let oldPts = old.approvalDate.split('-');
+                                let oldMonth = oldPts.length === 3 ? `${oldPts[2]}-${oldPts[1]}` : '';
+                                if (old.approvalDate === todayStr) {
+                                    dT += (Number(old.principal) || 0);
+                                    insT += (Number(old.insuranceAmt) || 0);
+                                }
+                                if (oldMonth === selectedMonthVal) {
+                                    dM += (Number(old.principal) || 0);
+                                    insM += (Number(old.insuranceAmt) || 0);
+                                    cp += (Number(old.interestAmt) || 0);
+                                }
+                            });
                         }
 
                         // 🌟 HISAAB FIX: Active + PastLoans sabke transactions count honge (chahe client settle hokar renew hua ho)
@@ -5966,78 +6023,58 @@ if (isCloudNewer) {
                         if (f.status === "Active") { 
                             aC++; oT += (Number(f.overdue) || 0); 
                             
-                            // 🌟 NAYA: LIVE STATE TRACKING (Real-time updates before Day-End)
-                            let isDayEndDoneToday = (f.lastDayEndProcessed === todayStr);
+                            // Live Pre-Day-End State Tracking (100% synced with Day-End & Modal)
                             let realToday = new Date(); realToday.setHours(0,0,0,0);
+                            let realTodayStr = formatSysDate(realToday);
+                            let realTodayMonth = `${realToday.getFullYear()}-${(realToday.getMonth()+1).toString().padStart(2,'0')}`;
                             let isActuallyToday = (targetDateObj.getTime() === realToday.getTime());
-                            let isActionFromToday = (f.tempActionDate === todayStr);
+                            let effActionDate = f.tempActionDate || (f.lastUpdated ? formatSysDate(new Date(f.lastUpdated)) : '');
+                            let isLivePendingAction = (effActionDate === realTodayStr && f.lastDayEndProcessed !== realTodayStr && Boolean(f.emiSettled || (Number(f.advancePaid) || 0) > 0));
 
-                            if (isActuallyToday && !isDayEndDoneToday && isActionFromToday) {
-                                // 🌟 HISAAB FIX: Actual collected EMI count hogi (overdue ya early pay par ₹0 nahi hoga)
-                                let activeEmiAmount = Math.min(Number(f.outstanding) || 0, Number(f.cycleEmi) || 0);
+                            if (isLivePendingAction && (isActuallyToday || selectedMonthVal === realTodayMonth)) {
+                                let activeEmiAmount = getEffectiveCycleEmi(f);
                                 let liveAdv = Math.min(Number(f.outstanding) || 0, Number(f.advancePaid) || 0);
-                                
+                                let isDueTodayLive = (!f.nextEmiDate || f.nextEmiDate === "N/A") || (f.nextEmiDate !== "Completed" && realToday >= parseSysDate(f.nextEmiDate));
+
                                 if (f.emiSettled === 'bounce') {
-                                    todayBounceAmt += activeEmiAmount;
-                                } 
+                                    if (isActuallyToday) todayBounceAmt += activeEmiAmount;
+                                }
                                 else if (f.emiSettled === 'received_cash' || f.emiSettled === 'received_upi' || f.emiSettled === 'received' || f.emiSettled === 'online_paid') {
-                                    cT += activeEmiAmount;
                                     cM += activeEmiAmount;
-                                    let mType = (f.emiSettled === 'received_upi' || f.emiSettled === 'online_paid') ? 'upi' : 'cash';
-                                    if(mType === 'upi') todayColUpi += activeEmiAmount;
-                                    else todayColCash += activeEmiAmount;
+                                    if (isActuallyToday) {
+                                        cT += activeEmiAmount;
+                                        let mType = (f.emiSettled === 'received_upi' || f.emiSettled === 'online_paid') ? 'upi' : 'cash';
+                                        if (mType === 'upi') todayColUpi += activeEmiAmount;
+                                        else todayColCash += activeEmiAmount;
+                                    }
                                 }
                                 else if (liveAdv > 0) {
-                                    cT += liveAdv;
                                     cM += liveAdv;
-                                    let mType = f.customPayMode || 'cash';
-                                    if(mType === 'upi') todayColUpi += liveAdv;
-                                    else todayColCash += liveAdv;
-                                    todayAdv += liveAdv;
-                                    monthAdv += liveAdv;
-                                    
-                                    let totalDue = Math.min(Number(f.outstanding) || 0, activeEmiAmount + (Number(f.overdue) || 0));
-                                    if (liveAdv < totalDue) {
-                                        todayPartialCount++;
-                                        monthPartialCount++;
+                                    let isExactNormalCustom = (isDueTodayLive && liveAdv === activeEmiAmount);
+                                    let isPartialLive = (isDueTodayLive && liveAdv < activeEmiAmount);
+                                    if (!isExactNormalCustom) monthAdv += liveAdv;
+                                    if (isPartialLive) monthPartialCount++;
+                                    if (isActuallyToday) {
+                                        cT += liveAdv;
+                                        if (!isExactNormalCustom) todayAdv += liveAdv;
+                                        let mType = f.customPayMode || 'cash';
+                                        if (mType === 'upi') todayColUpi += liveAdv;
+                                        else todayColCash += liveAdv;
+                                        if (isPartialLive) todayPartialCount++;
                                     }
                                 }
                             }
-                            
-                            // 🌟 UNMARKED FIX: Marked ya Paid clients Unmarked mein count nahi honge
-                            if (f.outstanding > 0) {
-                                let tDate = new Date(targetDateObj); tDate.setHours(0,0,0,0);
-                                let eDate = parseSysDate(f.nextEmiDate && f.nextEmiDate !== "Completed" && f.nextEmiDate !== "N/A" ? f.nextEmiDate : todayStr);
-                                
-                                let isPastDue = eDate < tDate;
-                                let isExactToday = eDate.getTime() === tDate.getTime();
-                                let hasTxToday = f.transactions && f.transactions.some(tx => tx.type && (tx.collectedOn === todayStr || (!tx.collectedOn && tx.date === todayStr)) && (isCollectionTxType(tx.type) || tx.type === 'Bounced'));
-                                let paidOrMarkedToday = hasTxToday || (isActuallyToday && isActionFromToday && (f.emiSettled || f.advancePaid > 0)) || (f.lastPaymentDate === todayStr);
 
-                                if (!paidOrMarkedToday) {
-                                    let qualifiesForUnmarked = false;
-                                    let pendingAmt = 0;
-                                    
-                                    if (f.overdue > 0) {
-                                        qualifiesForUnmarked = true;
-                                        pendingAmt = Math.min(f.outstanding || 0, (f.overdue || 0) + (isExactToday ? (f.cycleEmi || 0) : 0));
-                                    } else if (isPastDue) {
-                                        qualifiesForUnmarked = true;
-                                        pendingAmt = Math.min(f.outstanding||0, f.cycleEmi||0);
-                                    } else if (isExactToday && !isDayEndDoneToday) {
-                                        qualifiesForUnmarked = true;
-                                        pendingAmt = Math.min(f.outstanding||0, f.cycleEmi||0);
-                                    }
-
-                                    if (qualifiesForUnmarked && pendingAmt > 0) {
-                                        totalUnmarkedAmt += pendingAmt;
-                                        totalUnmarkedCount++;
-                                        if (isExactToday) {
-                                            todayUnmarkedAmt += pendingAmt;
-                                            todayUnmarkedCount++;
-                                        }
-                                    }
-                                }
+                            // Unified Unmarked Math (100% synced with Modal & Ledger)
+                            let unmTotal = getClientUnmarkedInfo(f, targetDateObj, todayStr, 'total');
+                            if (unmTotal.qualifies) {
+                                totalUnmarkedAmt += unmTotal.amt;
+                                totalUnmarkedCount++;
+                            }
+                            let unmToday = getClientUnmarkedInfo(f, targetDateObj, todayStr, 'today');
+                            if (unmToday.qualifies) {
+                                todayUnmarkedAmt += unmToday.amt;
+                                todayUnmarkedCount++;
                             }
                         }
                         if (f.status === "Deactive") deC++;
@@ -6361,13 +6398,17 @@ if (isCloudNewer) {
 
                     let sExpected = 0;
                     Object.keys(serverDb).forEach(m => {
+                        if (m === "SYSTEM_SETTINGS") return;
                         let c = serverDb[m];
-                        if (c && c.branch === activeFilter && c.status === "Active") {
+                        if (c && c.branch === activeFilter && c.status === "Active" && c.isApproved) {
                             let isDue = false;
                             if(c.nextEmiDate && c.nextEmiDate !== "Completed" && c.nextEmiDate !== "N/A") {
-                                if(todayCheck >= parseSysDate(c.nextEmiDate)) isDue = true;
+                                if(targetDateObj >= parseSysDate(c.nextEmiDate)) isDue = true;
                             } else { isDue = true; }
-                            if (isDue || c.overdue > 0) sExpected += Math.min(c.outstanding || 0, c.cycleEmi || 0) + (c.overdue || 0);
+                            let isLiveMarked = (c.lastDayEndProcessed !== todayStr && c.tempActionDate === todayStr && Boolean(c.emiSettled || c.advancePaid > 0));
+                            if ((isDue || c.overdue > 0) && !isLiveMarked) {
+                                sExpected += Math.min(Number(c.outstanding) || 0, (Number(c.cycleEmi) || 0) + (Number(c.overdue) || 0));
+                            }
                         }
                     });
 
@@ -6427,8 +6468,9 @@ if (isCloudNewer) {
         }
 
         async function executeHeadApproval(mobile) { 
-            // 🌟 STRICT ADMIN LOCK
             if (currentLoggedInRole !== 'head') { alert("⛔ UNAUTHORIZED: Sirf Admin/Head hi approval de sakte hain."); return; }
+            if (window.headActionLock) return;
+            window.headActionLock = true;
             try {
                 // 🛡️ BUG 11 FIX: Fetch latest data before approving to prevent overwriting active staff collections
                 await loadDataFromCloud();
@@ -6458,7 +6500,7 @@ if (isCloudNewer) {
                     c.endDate = formatSysDate(appDateObj);
                     
                     c.lastPaymentDate = "N/A"; 
-                    c.nextEmiDate = c.customNextEmi; 
+                    c.nextEmiDate = (c.customNextEmi && c.customNextEmi !== "N/A") ? c.customNextEmi : calculateNextEmiDate(c.planType, c.approvalDate); 
                     
                     if(!c.transactions) c.transactions = [];
                     c.transactions.push({ date: c.customAppDate, amount: c.insuranceAmt || 0, type: 'Insurance Fee Deducted (Upfront)' });
@@ -6480,13 +6522,14 @@ if (isCloudNewer) {
                 }
                 
                 refreshHeadDashboardStats(); 
-            } catch(e) {}
+            } catch(e) {} finally { window.headActionLock = false; }
         }
 
         // 🌟 NAYA: Jab Bank me paisa bhej diya jaye tabhi EMI dates chalu hon
         async function executeNEFTDisbursement(mobile) {
-            // 🌟 STRICT ADMIN LOCK
             if (currentLoggedInRole !== 'head') { alert("⛔ UNAUTHORIZED: Sirf Admin/Head hi NEFT verify kar sakte hain."); return; }
+            if (window.headActionLock) return;
+            window.headActionLock = true;
             try {
                 // 🛡️ BUG 11 FIX: Concurrency Lock. Fetch latest before NEFT marker.
                 await loadDataFromCloud();
@@ -6533,7 +6576,7 @@ if (isCloudNewer) {
                 await saveDataToCloud(mobile);
                 showNotification('Disbursement Done 💸', `${c.name} ka account Active ho gaya hai aur kal se Ledger me EMI show hogi!`, '✅');
                 refreshHeadDashboardStats(); 
-            } catch(e) {}
+            } catch(e) {} finally { window.headActionLock = false; }
         }
 
         // 🌟 NAYA: Collection Ledger Unmarked Counter Logic
@@ -6584,27 +6627,9 @@ if (isCloudNewer) {
                     }
                     if (!matchesSearch && centre !== "ALL" && c.center !== centre) return;
                     
-                    // 🌟 BUG FIX 2: Time-Travel Engine Sync
-                    // tDate ko 'Real Today' ki jagah 'Dashboard Filtered Date' (targetDateObj) par lock karna zaroori hai!
-                    let tDate = new Date(targetDateObj); tDate.setHours(0,0,0,0);
-                    let eDate = parseSysDate(c.nextEmiDate && c.nextEmiDate !== "Completed" && c.nextEmiDate !== "N/A" ? c.nextEmiDate : todayStr);
-                    
-                    let isPastDue = eDate < tDate;
-                    let isExactToday = eDate.getTime() === tDate.getTime();
-                    let isDayEndDoneToday = (c.lastDayEndProcessed === todayStr);
-                    let hasTxToday = c.transactions && c.transactions.some(tx => tx.type && (tx.collectedOn === todayStr || (!tx.collectedOn && tx.date === todayStr)) && ['Received', 'Online App', 'Advance', 'Custom Pay', 'Bounced', 'Direct Settle', 'Shortfall Penalty'].includes(tx.type.replace(' (Late Mark)', '')));
-
-                    // Already marked or processed today -> skip from Unmarked count
-                    if (isDayEndDoneToday || hasTxToday || c.emiSettled || c.advancePaid > 0) return;
-
-                    let qualifiesForUnmarked = false;
-                    if (c.overdue > 0 || isPastDue || isExactToday) {
-                        qualifiesForUnmarked = true;
-                    }
-
-                    if (qualifiesForUnmarked && c.outstanding > 0) {
-                        let pendingAmt = Math.min(c.outstanding || 0, (c.overdue || 0) + ((isExactToday || isPastDue) ? (c.cycleEmi || 0) : 0));
-                        unmAmt += pendingAmt;
+                    let unmInfo = getClientUnmarkedInfo(c, targetDateObj, todayStr, 'total');
+                    if (unmInfo.qualifies) {
+                        unmAmt += unmInfo.amt;
                         unmCount++;
                     }
                 });
@@ -6613,17 +6638,6 @@ if (isCloudNewer) {
                 setHtmlSafe('ledger-unmarked-count', `${unmCount} Pending`);
             } catch(e) {}
         }
-
-        // 🌟 NAYA: Auto-Hook to run whenever Ledger Refreshes
-        setTimeout(() => {
-            if (typeof renderStaffLedgerSheets === 'function') {
-                const oldRender = renderStaffLedgerSheets;
-                window.renderStaffLedgerSheets = function() {
-                    oldRender.apply(this, arguments);
-                    updateLedgerUnmarkedSummary();
-                };
-            }
-        }, 1000);
 
         function syncLedgerCentreDropdown() {
             try {
@@ -6896,7 +6910,9 @@ if (isCloudNewer) {
                 'principal': 'Principal Amount', 'totalPayable': 'Total Target', 
                 'cycleEmi': 'Active EMI', 'outstanding': 'Remaining Balance', 
                 'overdue': 'Overdue Penalty', 'emisPaidCount': 'Paid EMIs Count', 
-                'duration': 'Loan Duration', 'status': 'Account Status', 'address': 'Address'
+                'duration': 'Loan Duration', 'status': 'Account Status', 'address': 'Address',
+                'branch': 'Branch', 'planName': 'Loan Plan', 'nextEmiDate': 'Next Due Date',
+                'approvalDate': 'Disbursal Date', 'bankAcc': 'Bank A/C'
             };
 
             for(let key in fieldsToTrack) {
@@ -7050,7 +7066,7 @@ if (isCloudNewer) {
             // 🌟 SMART UX 3: 1-Click Action Buttons
             // 🌟 NAYA: Smart WhatsApp Message Generator (Auto Amount)
             let pendingMsg = "";
-            let totalDueForMsg = Math.min(c.outstanding || 0, c.cycleEmi || 0) + (c.overdue || 0);
+            let totalDueForMsg = Math.min(Number(c.outstanding) || 0, (Number(c.cycleEmi) || 0) + (Number(c.overdue) || 0));
             if(c.status === 'Active' && totalDueForMsg > 0) {
                 pendingMsg = `Aapki ₹${totalDueForMsg} ki kist (EMI/Penalty) pending hai. Kripya isko aaj hi jama karein taaki aage koi aur penalty na lage.`;
             } else if (c.status === 'Active') {
@@ -7217,15 +7233,16 @@ if (isCloudNewer) {
 
             txHtml += `<div><h4 class="text-[10px] font-black uppercase text-blue-600 bg-blue-50 p-2 rounded-lg text-center mb-3">Current Active Calendar</h4>`;
             
-            // 🌟 SMART UPGRADE: Dynamic Unmarked Tracker
+            // Dynamic Unmarked Tracker (Sunday-aware + Hard Cap 60 to prevent browser freeze)
             if (c.status === 'Active' && c.outstanding > 0 && c.overdue > 0) {
-                let baseEmi = Math.min(c.cycleEmi || 0, c.outstanding || c.cycleEmi) || 1;
-                let missedCount = Math.ceil(c.overdue / baseEmi);
+                let baseEmi = Math.max(1, Math.min(c.cycleEmi || 0, c.outstanding || c.cycleEmi) || 1);
+                let missedCount = Math.min(60, Math.ceil(c.overdue / baseEmi));
                 let currDateCheck = parseSysDate(c.nextEmiDate && c.nextEmiDate !== "Completed" && c.nextEmiDate !== "N/A" ? c.nextEmiDate : formatSysDate(new Date()));
-                if (currDateCheck > new Date()) currDateCheck = new Date(); // Cap at today
+                if (currDateCheck > new Date()) currDateCheck = new Date();
 
                 let tempDate = new Date(currDateCheck);
                 for(let i = 0; i < missedCount; i++) {
+                    if (c.planType === 'daily' && tempDate.getDay() === 0) tempDate.setDate(tempDate.getDate() - 1);
                     let mStr = formatSysDate(tempDate);
                     txHtml += `
                     <div class="bg-rose-50 border border-rose-200 p-3 rounded-lg shadow-sm flex items-center justify-between hover-scale mb-3 transition-all animate-pulse">
@@ -7280,8 +7297,9 @@ if (isCloudNewer) {
                     if (t.type === 'Bounced' || t.type === 'Missed Arrears') sign = '❌ ';
                     if (t.type.includes('Waived') || t.type.includes('Reduction') || t.type.includes('Auto-Cleared')) sign = '- '; 
 
-                    // FIX: Sirf asli payment ya waiver par hi running balance ghatayein
-                    let isRealDeduction = ['Received', 'Online App', 'Custom Pay', 'Direct Settle'].includes(t.type) || t.type.includes('Late Mark') || t.type.includes('Waived') || t.type.includes('Reduction') || t.type.includes('Import');
+                    // Exact Passbook Running Balance: include Advance, exclude Penalty Waived (overdue-only)
+                    let isRealDeduction = ['Received', 'Online App', 'Custom Pay', 'Advance', 'Advance (Pre-Settle)', 'Direct Settle'].includes(t.type) ||
+                        t.type.includes('Late Mark') || t.type.includes('Reduction') || t.type.includes('Import');
                     if (isRealDeduction) {
                         runningBalanceTracker -= (parseInt(t.amount) || 0);
                     } else if (t.type.includes('System Addition')) {
@@ -7299,7 +7317,7 @@ if (isCloudNewer) {
                     txRowsHtml = `
                     <div class="flex justify-between items-center py-3 border-b border-slate-100 last:border-0 hover:bg-slate-50 transition-colors p-2 rounded-lg">
                         <div class="flex items-center gap-3">
-                            <div class="w-8 h-8 rounded-full flex items-center justify-center font-black text-[10px] ${bgIcon}">${t.date.substring(0,2)}</div>
+                            <div class="w-8 h-8 rounded-full flex items-center justify-center font-black text-[10px] ${bgIcon}">${(t.date || '--').substring(0,2)}</div>
                             <div>
                                 <span class="text-xs font-black text-slate-800 flex items-center flex-wrap gap-y-1">${displayType} ${emiBadge} ${modeBadge} ${byBadge}</span>
                                 <span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest mt-1 block bg-white px-2 py-0.5 rounded border border-slate-200 w-fit shadow-sm">${actualDateText}</span>
@@ -7708,8 +7726,14 @@ if (isCloudNewer) {
                     customAppDate = formatSysDate(bd);
                     
                     let nextEmiObj = new Date(bd);
-                    let daysToAdd = metrics.cycleType === 'daily' ? (actualEmisPaid + 1) : ((actualEmisPaid + 1) * 7);
-                    nextEmiObj.setDate(nextEmiObj.getDate() + daysToAdd);
+                    if (metrics.cycleType === 'daily') {
+                        for (let s = 0; s <= actualEmisPaid; s++) {
+                            nextEmiObj.setDate(nextEmiObj.getDate() + 1);
+                            if (nextEmiObj.getDay() === 0) nextEmiObj.setDate(nextEmiObj.getDate() + 1);
+                        }
+                    } else {
+                        nextEmiObj.setDate(nextEmiObj.getDate() + ((actualEmisPaid + 1) * 7));
+                    }
                     
                     let todayCheck = new Date();
                     todayCheck.setHours(0,0,0,0);
@@ -7961,7 +7985,7 @@ if (isCloudNewer) {
 
         // QR Code Selection
         function openQrSelectionModal(mobile, emiAmt, overdueAmt, name) {
-            let totalAmt = emiAmt + overdueAmt;
+            let maxCap = serverDb[mobile] ? (Number(serverDb[mobile].outstanding) || (emiAmt + overdueAmt)) : (emiAmt + overdueAmt); let totalAmt = Math.min(maxCap, emiAmt + overdueAmt);
             let html = `<div class="text-center p-4">
                 <div class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-xl flex items-center justify-center mx-auto mb-3 text-2xl">📱</div>
                 <h3 class="text-lg font-black text-slate-900 uppercase mb-1">Select Payment Type</h3>
@@ -8047,14 +8071,16 @@ if (isCloudNewer) {
                 todayDateObj.setHours(0,0,0,0);
                 let currentTodayStr = formatSysDate(todayDateObj);
 
+                // Always compare stale live marks against REAL today, never the selected date filter
+                let realTodayCleanupStr = formatSysDate(new Date());
                 Object.keys(serverDb).forEach(m => {
                     if (m === "SYSTEM_SETTINGS") return;
                     let c = serverDb[m];
                     if (c && (c.emiSettled || c.advancePaid > 0)) {
-                        if (c.tempActionDate && c.tempActionDate !== currentTodayStr) {
+                        if (c.tempActionDate && c.tempActionDate !== realTodayCleanupStr) {
                             c.emiSettled = null; c.advancePaid = 0; c.customPayMode = null; c.lockedBy = null; c.tempActionDate = null;
                         } else if (!c.tempActionDate && c.lastUpdated) {
-                            if (formatSysDate(new Date(c.lastUpdated)) !== currentTodayStr) { 
+                            if (formatSysDate(new Date(c.lastUpdated)) !== realTodayCleanupStr) { 
                                 c.emiSettled = null; c.advancePaid = 0; c.customPayMode = null; c.lockedBy = null; 
                             }
                         }
@@ -8113,7 +8139,8 @@ if (isCloudNewer) {
                         }
                     }
 
-                    let hasTransactionToday = a.transactions && a.transactions.some(tx => tx.type && (tx.date === currentTodayStr || tx.collectedOn === currentTodayStr) && ['Received', 'Online App', 'Advance', 'Custom Pay', 'Bounced', 'Direct Settle', 'Shortfall Penalty'].includes(tx.type.replace(' (Late Mark)', '')));
+                    // Only treat today's EMI as done if a transaction exists for currentTodayStr itself
+                    let hasTransactionToday = a.transactions && a.transactions.some(tx => tx.type && tx.date === currentTodayStr && ['Received', 'Online App', 'Advance', 'Custom Pay', 'Bounced', 'Direct Settle', 'Shortfall Penalty'].includes(tx.type.replace(' (Late Mark)', '')));
 
                     let isUniversallyDue = a.isApproved && (bf === "ALL" || a.branch === bf) && a.outstanding > 0 && a.status === "Active" && (isClientDue || a.overdue > 0);
                     if (isUniversallyDue && !isMarkedLive && !hasTransactionToday) {
@@ -8172,7 +8199,7 @@ if (isCloudNewer) {
                             else { 
                                 aB = `${qrBtn}
                                 <button onclick="openPaymentModeModal('${m}', ${activeEmiAmount}, '${qrSafeName}')" class="btn-fluid flex-[1.2] py-3 bg-slate-50 border border-slate-200 hover:bg-emerald-500 hover:text-white font-black text-[10px] uppercase rounded-xl transition-colors ml-1">📥 1 Kist</button>
-                                <button onclick="openPartialPayModal('${m}', ${activeEmiAmount + activeOverdueAmount}, '${qrSafeName}')" class="btn-fluid flex-[1.2] py-3 bg-slate-50 border border-slate-200 hover:bg-amber-500 hover:text-white font-black text-[10px] uppercase rounded-xl transition-colors ml-1">✍️ Custom</button>
+                                <button onclick="openPartialPayModal('${m}', ${Math.min(a.outstanding || 0, activeEmiAmount + activeOverdueAmount)}, '${qrSafeName}')" class="btn-fluid flex-[1.2] py-3 bg-slate-50 border border-slate-200 hover:bg-amber-500 hover:text-white font-black text-[10px] uppercase rounded-xl transition-colors ml-1">✍️ Custom</button>
                                 <button onclick="setEmiStatus('${m}', 'bounce')" class="btn-fluid flex-[0.8] py-3 bg-slate-50 border border-slate-200 hover:bg-rose-500 hover:text-white font-black text-[10px] uppercase rounded-xl transition-colors ml-1">❌ BNC</button>`; 
                             }
 
@@ -8180,19 +8207,19 @@ if (isCloudNewer) {
                             let crossTabBadge = (matchesSearch && a.planType !== currentActiveStaffTab) ? `<span class="bg-fuchsia-100 text-fuchsia-700 px-2 py-0.5 rounded text-[8px] font-black uppercase mt-1 inline-block ml-1 border border-fuchsia-200">${a.planType}</span>` : '';
 
                             let unmarkedBannerHtml = '';
-                            if (shouldRenderClient && a.outstanding > 0 && !a.emiSettled && !a.advancePaid && !hasTransactionToday && a.lastDayEndProcessed !== currentTodayStr) {
+                            if (isDueAndActive && a.outstanding > 0 && !a.emiSettled && !a.advancePaid && !hasTransactionToday && a.lastDayEndProcessed !== currentTodayStr) {
                                 let missedCount = 0;
                                 let tDateCheck = new Date(); tDateCheck.setHours(0,0,0,0);
                                 let currDateCheck = parseSysDate(a.nextEmiDate && a.nextEmiDate !== "Completed" && a.nextEmiDate !== "N/A" ? a.nextEmiDate : currentTodayStr);
                                 let limitCheck = 30;
                                 while(currDateCheck <= tDateCheck && limitCheck > 0) {
-                                    missedCount++;
+                                    if (!(a.planType === 'daily' && currDateCheck.getDay() === 0)) missedCount++;
                                     currDateCheck.setDate(currDateCheck.getDate() + (a.planType === 'weekly' ? 7 : 1));
                                     limitCheck--;
                                 }
                                 if (missedCount === 0) missedCount = 1;
                                 
-                                let pendencyAmt = Math.min(a.outstanding || 0, a.cycleEmi || 0) + (a.overdue || 0);
+                                let pendencyAmt = Math.min(a.outstanding || 0, (a.cycleEmi || 0) + (a.overdue || 0));
                                 unmarkedBannerHtml = `
                                 <div class="col-span-full bg-amber-50 border border-amber-200 p-2.5 rounded-lg flex justify-between items-center shadow-inner mt-1 mb-1">
                                     <div class="flex items-center gap-2">
@@ -8327,7 +8354,7 @@ if (isCloudNewer) {
                         isClientDue = true; 
                     }
 
-                    let hasTxTodayCheck = c.transactions && c.transactions.some(tx => tx.type && (tx.date === todayStr || tx.collectedOn === todayStr) && ['Received', 'Online App', 'Advance', 'Custom Pay', 'Bounced', 'Direct Settle', 'Shortfall Penalty'].includes(tx.type.replace(' (Late Mark)', '')));
+                    let hasTxTodayCheck = c.transactions && c.transactions.some(tx => tx.type && tx.date === todayStr && ['Received', 'Online App', 'Advance', 'Custom Pay', 'Bounced', 'Direct Settle', 'Shortfall Penalty'].includes(tx.type.replace(' (Late Mark)', '')));
                     let isDueAndActive = c.isApproved && c.outstanding > 0 && c.status === "Active" && (isClientDue || c.overdue > 0);
 
                     if (isDueAndActive && !c.emiSettled && !(c.advancePaid > 0) && !hasTxTodayCheck) {
@@ -8375,13 +8402,15 @@ if (isCloudNewer) {
                 }
                 
                 await loadDataFromCloud(); 
+                // Take rollback snapshot BEFORE mutating any client records
+                let safeDatabaseBackup = JSON.parse(JSON.stringify(serverDb));
                 if(btn) btn.innerText = "Processing Day-End... ⏳";
 
                 Object.keys(serverDb).forEach(m => {
                     if (m === "SYSTEM_SETTINGS") return;
                     let c = serverDb[m]; 
                     
-                    if(!c || c.branch !== staffBranch || c.status !== 'Active') return; 
+                    if(!c || !sameStr(c.branch, staffBranch) || c.status !== 'Active') return; 
                     if(!c.transactions) c.transactions = [];
                     
                     let initialTxLength = c.transactions.length;
@@ -8394,15 +8423,21 @@ if (isCloudNewer) {
                         isClientDue = true; 
                     }
 
-                    let hasTransactionToday = c.transactions && c.transactions.some(tx => tx.type && (tx.date === todayStr || tx.collectedOn === todayStr) && ['Received', 'Online App', 'Advance', 'Custom Pay', 'Bounced', 'Direct Settle', 'Shortfall Penalty'].includes(tx.type.replace(' (Late Mark)', '')));
+                    let hasTransactionToday = c.transactions && c.transactions.some(tx => tx.type && tx.date === todayStr && ['Received', 'Online App', 'Advance', 'Custom Pay', 'Bounced', 'Direct Settle', 'Shortfall Penalty'].includes(tx.type.replace(' (Late Mark)', '')));
                     if (hasTransactionToday && !c.emiSettled && !c.advancePaid) {
                         c.lastDayEndProcessed = todayStr;
                         c.lastUpdated = Date.now();
                         return;
                     }
 
+                    if (c.tempActionDate && c.tempActionDate !== todayStr) {
+                        c.emiSettled = null; c.advancePaid = 0; c.customPayMode = null; c.lockedBy = null; c.tempActionDate = null;
+                    }
+
                     if (c.lastDayEndProcessed !== todayStr) {
+                        let wasProcessedToday = false;
                         if (c.emiSettled === 'bounce') {
+                            wasProcessedToday = true;
                             if (isClientDue) {
                                 let penaltyEmi = c.isHybrid ? (((parseInt(c.emisPaidCount)||0) < c.phase1Days) ? (parseInt(c.phase1Emi)||0) : (parseInt(c.phase2Emi)||0)) : (parseInt(c.cycleEmi) || 1);
                                 penaltyEmi = Math.min(penaltyEmi, parseInt(c.outstanding) || 0);
@@ -8415,6 +8450,7 @@ if (isCloudNewer) {
                             }
                         }
                         else if (c.emiSettled === 'received_cash' || c.emiSettled === 'received_upi' || c.emiSettled === 'received' || c.emiSettled === 'online_paid') {
+                            wasProcessedToday = true;
                             let currentEmiToUse = c.isHybrid ? (((parseInt(c.emisPaidCount)||0) < c.phase1Days) ? (parseInt(c.phase1Emi)||0) : (parseInt(c.phase2Emi)||0)) : (parseInt(c.cycleEmi) || 1);
                             let paidAmt = Math.min(parseInt(c.outstanding) || 0, currentEmiToUse);
                             
@@ -8460,6 +8496,7 @@ if (isCloudNewer) {
                             }
                         }
                         else if (c.advancePaid > 0) { 
+                            wasProcessedToday = true;
                             let actualAdv = Math.min(parseInt(c.outstanding) || 0, parseInt(c.advancePaid) || 0); 
                             let currentPhaseEmi = c.isHybrid ? (((parseInt(c.emisPaidCount)||0) < c.phase1Days) ? (parseInt(c.phase1Emi)||0) : (parseInt(c.phase2Emi)||0)) : (parseInt(c.cycleEmi) || 1);
                             currentPhaseEmi = Math.min(currentPhaseEmi, parseInt(c.outstanding) || currentPhaseEmi);
@@ -8469,7 +8506,17 @@ if (isCloudNewer) {
                             c.lastPaymentDate = todayStr;
                             
                             let advMode = c.customPayMode || 'cash';
-                            c.transactions.push({ date: todayStr, amount: actualAdv, type: 'Custom Pay', mode: advMode });
+                            // Accurate categorization so Normal / Partial / Advance reports never mismatch
+                            let customTxType = 'Custom Pay';
+                            if (actualAdv > currentPhaseEmi || !isClientDue) customTxType = 'Advance';
+                            else if (actualAdv === currentPhaseEmi && isClientDue) customTxType = (advMode === 'upi' ? 'Online App' : 'Received');
+                            c.transactions.push({
+                                date: todayStr,
+                                timestamp: c.tempActionTime || new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }),
+                                amount: actualAdv,
+                                type: customTxType,
+                                mode: advMode
+                            });
 
                             if (actualAdv >= currentPhaseEmi && currentPhaseEmi > 0) {
                                 let extraAfterTodayEmi = isClientDue ? (actualAdv - currentPhaseEmi) : actualAdv;
@@ -8559,12 +8606,13 @@ if (isCloudNewer) {
                             }
                         }
 
-                        c.lastDayEndProcessed = todayStr;
-                        c.lastUpdated = Date.now();
+                        if (wasProcessedToday) {
+                            c.lastDayEndProcessed = todayStr;
+                            c.lastUpdated = Date.now();
+                        }
                     }
                 });
 
-                let safeDatabaseBackup = JSON.parse(JSON.stringify(serverDb));
                 await localforage.setItem('opas_local_db', serverDb);
 
                 let bConfig = serverDb["SYSTEM_SETTINGS"].bonusConfig || { enabled: true, minCollectionPct: 85, bonusAmount: 80, targetMultiplier: 1.0 };
@@ -8576,13 +8624,11 @@ if (isCloudNewer) {
                     if(!c || c.branch !== staffBranch) return;
 
                     if(c.isApproved && c.approvalDate === todayStr) branchDisbursed += (c.principal||0);
-                    if(c.transactions) {
-                        c.transactions.forEach(t => {
-                            let isPhysicallyCollectedToday = (t.collectedOn === todayStr) || (!t.collectedOn && t.date === todayStr);
-                            let isValidCashflow = ['Received', 'Online App', 'Advance', 'Custom Pay', 'Advance (Pre-Settle)', 'Direct Settle'].includes(t.type) || t.type.includes('Received (Late Mark)') || t.type.includes('Custom Pay (Late Mark)');
-                            if(isPhysicallyCollectedToday && isValidCashflow) branchCollected += t.amount;
-                        });
-                    }
+                    getAllClientTransactions(c).forEach(t => {
+                        if (!t || !t.type) return;
+                        let isPhysicallyCollectedToday = (t.collectedOn === todayStr) || (!t.collectedOn && t.date === todayStr);
+                        if(isPhysicallyCollectedToday && isCollectionTxType(t.type)) branchCollected += (Number(t.amount) || 0);
+                    });
                     if(c.status === "Active") {
                         let isDue = false;
                         if(c.nextEmiDate && c.nextEmiDate !== "Completed" && c.nextEmiDate !== "N/A") {
@@ -8625,13 +8671,17 @@ if (isCloudNewer) {
                     target: todayTarget, colPct: colPct, bonusAchieved: bonusAchieved
                 };
 
-                let keys = Object.keys(serverDb).filter(k => k !== "SYSTEM_SETTINGS" && serverDb[k] && serverDb[k].branch === staffBranch);
+                let keys = Object.keys(serverDb).filter(k => k !== "SYSTEM_SETTINGS" && serverDb[k] && sameStr(serverDb[k].branch, staffBranch));
                 if (btn) btn.innerText = `Syncing Bulk Data... ☁️`;
                 
                 Object.keys(serverDb).forEach(m => {
-                    if (serverDb[m] && serverDb[m].lastDayEndProcessed === todayStr && serverDb[m].branch === staffBranch) {
+                    if (serverDb[m] && serverDb[m].lastDayEndProcessed === todayStr && sameStr(serverDb[m].branch, staffBranch)) {
                         serverDb[m].advancePaid = 0; 
                         serverDb[m].emiSettled = null;
+                        serverDb[m].customPayMode = null;
+                        serverDb[m].tempActionDate = null;
+                        serverDb[m].tempActionTime = null;
+                        serverDb[m].lockedBy = null;
                     }
                 });
                     
@@ -8727,8 +8777,13 @@ if (isCloudNewer) {
 
                 let a = serverDb[m]; 
                 
-                // 🌟 BUG FIX 1: "Zombie Renewal" Strict Status Check!
-                // Agar client galti se pehle se Active ya Pending hai, toh usko wapas Renew nahi kar sakte warna chalu loan overwrite/delete ho jayega!
+                if (currentLoggedInRole === 'staff') {
+                    let sKey = getStaffKey(currentlyLoggedInMobile);
+                    if (sKey && staffDb[sKey] && !sameStr(a.branch, staffDb[sKey].branch)) {
+                        alert("⛔ SECURITY BLOCK: Aap doosri branch ke client ko renew nahi kar sakte!");
+                        return;
+                    }
+                }
                 if(a.status !== "Deactive") {
                     alert("⚠️ Error: Sirf Closed (Deactive) accounts hi renew ho sakte hain!");
                     return;
@@ -8742,7 +8797,9 @@ if (isCloudNewer) {
                 let alreadyArchived = a.pastLoans.some(old => old.id === a.id);
                 if (!alreadyArchived) {
                     a.pastLoans.push({
-                        id: a.id, planName: a.planName, principal: a.principal, totalPayable: a.totalPayable, transactions: JSON.parse(JSON.stringify(a.transactions || []))
+                        id: a.id, planName: a.planName, principal: a.principal, totalPayable: a.totalPayable,
+                        approvalDate: a.approvalDate || "N/A", insuranceAmt: a.insuranceAmt || 0, interestAmt: a.interestAmt || 0,
+                        transactions: JSON.parse(JSON.stringify(a.transactions || []))
                     });
                 }
 
@@ -8766,6 +8823,10 @@ if (isCloudNewer) {
                 // 🌟 BUG FIX 2 & 3: Clean up Ghost Flags & Update Maker Identity
                 a.partialOverdue = false;
                 a.lockedBy = null;
+                a.lastDayEndProcessed = null;
+                a.tempActionDate = null;
+                a.tempActionTime = null;
+                a.customPayMode = null;
                 a.addedBy = currentLoggedInRole === 'head' ? 'Admin' : (staffDb[localStorage.getItem('opas_sess_id')]?.name || 'Staff');
                 
                 // 🌟 NAYA: Save Editable KYC Info from Renewal Form
@@ -8799,6 +8860,7 @@ if (isCloudNewer) {
                 if(renewSearchInp) renewSearchInp.value = '';
                 let renewResults = document.getElementById('renew-search-results');
                 if(renewResults) renewResults.innerHTML = '';
+                document.getElementById('renew-kyc-edit-block')?.classList.add('hidden');
                 
                 runLiveLoanMathRenew();
                 showNotification('Loan Renewed 🔄', `Client renewed with Plan: ${plan.name} & Synced!`, '✅');
@@ -8924,7 +8986,7 @@ if (isCloudNewer) {
                     if (m === "SYSTEM_SETTINGS") return; 
                     let r = serverDb[m];
                     if(!r) return; 
-                    if (staffBranch !== "ALL" && r.branch !== staffBranch) return; // 🌟 Security Lock
+                    if (staffBranch !== "ALL" && r.branch && r.branch !== staffBranch) return;
                     if(r.status === 'Requested') c++; 
                 }); 
                 setHtmlSafe('req-count-badge', c); 
@@ -9145,7 +9207,7 @@ if (isCloudNewer) {
                         if(pZ) pZ.innerHTML = `<div class="bg-emerald-50 border border-emerald-200 p-6 rounded-[2rem] text-center shadow-inner hover-scale"><p class="text-4xl mb-2">✅</p><p class="text-sm font-black text-emerald-700 uppercase tracking-widest">EMI Paid (₹${paidAmtDisplay})</p><p class="text-[9px] font-bold text-emerald-600 mt-1 uppercase">Shaam ko Day-End par Passbook update ho jayegi</p></div>`; 
                     }
                     else { 
-                        let payAmount = Math.min((u.outstanding || 0) + (u.overdue || 0), (u.cycleEmi || 0) + (u.overdue || 0));
+                        let payAmount = Math.min(Number(u.outstanding) || 0, (Number(u.cycleEmi) || 0) + (Number(u.overdue) || 0));
                         if(pZ) pZ.innerHTML = `<button onclick="customerSelfPayEmi()" class="btn-fluid w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-black py-5 rounded-[2.5rem] text-sm uppercase shadow-xl cursor-pointer pulse-glow">Pay EMI Online (₹${payAmount}) 💳</button>`; 
                     }
                 } else if (u.status === "Deactive") { 
@@ -9256,6 +9318,10 @@ if (isCloudNewer) {
                     let tempDate = new Date(currDateCheck);
                     
                     while(tempDate < tDateCheck && limitCheck > 0) {
+                        if (u.planType === 'daily' && tempDate.getDay() === 0) {
+                            tempDate.setDate(tempDate.getDate() + 1);
+                            continue;
+                        }
                         let mStr = formatSysDate(tempDate);
                         let hasTx = u.transactions && u.transactions.some(tx => tx.date === mStr);
                         if (!hasTx) {
@@ -9552,21 +9618,21 @@ if (isCloudNewer) {
                 // 🌟 NAYA: Allow Rejected to be shown ONLY when clicking the 'Rejected' stats (Fixed: rt -> type)
                 if (c.status === 'Rejected' && !type.includes('rej')) return;
 
-                let matchBranch = (activeFilter === "ALL" || activeFilter === "" || c.branch === activeFilter);
+                let matchBranch = (activeFilter === "ALL" || activeFilter === "" || sameStr(c.branch, activeFilter));
                 if (!matchBranch) return;
 
                 let amount = 0; let match = false;
+                let rowNormal = 0, rowPartial = 0, rowAdvance = 0, rowSettle = 0;
                 let hasCash = false; let hasUpi = false; 
-                let actionBy = ''; // 🌟 NAYA: Staff Name Tracker
-                let collectionCategory = 'normal'; // 🌟 BUG FIX: Moved to top scope for proper tracking
+                let actionBy = '';
+                let collectionCategory = 'normal';
                 
-                // Smart Tracker Logic (Records Staff Name & Mode)
                 const trackMode = (t) => {
                     let mType = t.mode || (t.type === 'Online App' || t.type === 'received_upi' ? 'upi' : 'cash');
                     if (mType === 'upi') hasUpi = true;
                     if (mType === 'cash') hasCash = true;
                     if (t.by) actionBy = t.by;
-                    else if (c.lockedBy) actionBy = c.lockedBy; // 🌟 BUG FIX: Removed 'today' restriction so Month list also gets the live name
+                    else if (c.lockedBy) actionBy = c.lockedBy;
                 };
 
                 let appDateMonth = "";
@@ -9576,12 +9642,14 @@ if (isCloudNewer) {
                 }
 
                 let realTodayObj = new Date(); realTodayObj.setHours(0,0,0,0);
+                let realTodayStr = formatSysDate(realTodayObj);
+                let realTodayMonth = `${realTodayObj.getFullYear()}-${(realTodayObj.getMonth()+1).toString().padStart(2,'0')}`;
                 let isActuallyToday = (targetDateObj.getTime() === realTodayObj.getTime());
-                
-                let isDayEndDoneToday = isActuallyToday ? (c.lastDayEndProcessed === todayStr) : true;
-                let isActionFromToday = (c.tempActionDate === todayStr);
-                let activeEmiAmount = Math.min(Number(c.outstanding) || 0, Number(c.cycleEmi) || 0);
+                let effActionDate = c.tempActionDate || (c.lastUpdated ? formatSysDate(new Date(c.lastUpdated)) : '');
+                let isLivePending = (c.status === "Active" && effActionDate === realTodayStr && c.lastDayEndProcessed !== realTodayStr && Boolean(c.emiSettled || (Number(c.advancePaid) || 0) > 0));
+                let activeEmiAmount = getEffectiveCycleEmi(c);
                 let liveAdv = Math.min(Number(c.outstanding) || 0, Number(c.advancePaid) || 0);
+                let isDueTodayLive = (!c.nextEmiDate || c.nextEmiDate === "N/A") || (c.nextEmiDate !== "Completed" && realTodayObj >= parseSysDate(c.nextEmiDate));
                 let allTx = getAllClientTransactions(c);
 
                 if (type === 'advance') {
@@ -9592,7 +9660,7 @@ if (isCloudNewer) {
                         let activeDateStr = t.collectedOn || t.date || "";
                         if((t.type === 'Advance' || t.type === 'Custom Pay' || t.type === 'Advance (Pre-Settle)' || t.type.includes('Custom Pay (Late Mark)')) && activeDateStr === todayStr) { match = true; amount += txAmt; trackMode(t); }
                     });
-                    if (!isDayEndDoneToday && isActionFromToday && c.status === "Active" && liveAdv > 0) {
+                    if (isActuallyToday && isLivePending && liveAdv > 0 && !(isDueTodayLive && liveAdv === activeEmiAmount)) {
                         match = true; amount += liveAdv; trackMode({mode: c.customPayMode || 'cash'});
                     }
                 } else if (type === 'advance-month') { 
@@ -9604,7 +9672,7 @@ if (isCloudNewer) {
                         let activeMY = activeDateStr.length >= 10 ? (activeDateStr.substring(6,10) + "-" + activeDateStr.substring(3,5)) : "";
                         if((t.type === 'Advance' || t.type === 'Custom Pay' || t.type === 'Advance (Pre-Settle)' || t.type.includes('Custom Pay (Late Mark)')) && activeMY === selectedMonthVal) { match = true; amount += txAmt; trackMode(t); }
                     });
-                    if (!isDayEndDoneToday && isActionFromToday && c.status === "Active" && liveAdv > 0) {
+                    if (selectedMonthVal === realTodayMonth && isLivePending && liveAdv > 0 && !(isDueTodayLive && liveAdv === activeEmiAmount)) {
                         match = true; amount += liveAdv; trackMode({mode: c.customPayMode || 'cash'});
                     }
                 } else if (type === 'settle') {
@@ -9629,7 +9697,7 @@ if (isCloudNewer) {
                     allTx.forEach(t => {
                         if(t && t.date === todayStr && t.type === 'Bounced') { match = true; amount += (Number(t.amount) || 0); }
                     });
-                    if (!isDayEndDoneToday && isActionFromToday && c.status === "Active" && c.emiSettled === 'bounce') {
+                    if (isActuallyToday && isLivePending && c.emiSettled === 'bounce') {
                         match = true; amount += activeEmiAmount;
                     }
                 } else if (type === 'total-risk') {
@@ -9637,84 +9705,76 @@ if (isCloudNewer) {
                     if(c.overdue && c.overdue > 0 && c.status === "Active") { match = true; amount = c.overdue; }
                 } else if (type === 'disburse-today') {
                     title = "Today's Disbursals";
-                    if(c.isApproved && c.approvalDate === todayStr) { match = true; amount = Number(c.principal) || 0; }
+                    if(c.isApproved && c.approvalDate === todayStr) { match = true; amount += (Number(c.principal) || 0); }
+                    if (Array.isArray(c.pastLoans)) {
+                        let seenO = new Set([c.id]);
+                        c.pastLoans.forEach(old => { if (old && old.id && !seenO.has(old.id) && old.approvalDate === todayStr) { seenO.add(old.id); match = true; amount += (Number(old.principal) || 0); } });
+                    }
                 } else if (type === 'disburse-month') {
                     title = "Month's Disbursals";
-                    if(c.isApproved && appDateMonth === selectedMonthVal) { match = true; amount = Number(c.principal) || 0; }
-                } else if (type === 'collect-today') {
-                    title = "Today's Collections";
-                    let hasShortfall = false;
-                    allTx.forEach(t => {
-                        if(!t || !t.type) return;
-                        let txAmt = Number(t.amount) || 0;
-                        let activeDateStr = t.collectedOn || t.date || "";
-                        let isPhysicallyCollectedToday = (activeDateStr === todayStr);
-                        
-                        if(isPhysicallyCollectedToday && t.type === 'Shortfall Penalty') hasShortfall = true;
-
-                        if(isCollectionTxType(t.type) && isPhysicallyCollectedToday) {
-                            match = true; amount += txAmt; trackMode(t); 
-                            if (t.type === 'Direct Settle') { collectionCategory = 'settle'; sumSettle += txAmt; }
-                            else if (t.type.includes('Custom Pay') || t.type.includes('Late Mark')) { collectionCategory = 'partial'; sumPartial += txAmt; }
-                            else if (t.type.includes('Advance')) { collectionCategory = collectionCategory !== 'partial' ? 'advance' : 'partial'; sumAdvance += txAmt; }
-                            else { sumNormal += txAmt; }
-                        }
-                    });
-                    if (!isDayEndDoneToday && isActionFromToday && c.status === "Active") {
-                        if (c.emiSettled === 'received_cash' || c.emiSettled === 'received_upi' || c.emiSettled === 'received' || c.emiSettled === 'online_paid') {
-                            match = true; amount += activeEmiAmount; trackMode({mode: c.emiSettled.includes('upi') || c.emiSettled === 'online_paid' ? 'upi' : 'cash'});
-                            sumNormal += activeEmiAmount;
-                        } else if (liveAdv > 0) {
-                            match = true; amount += liveAdv; trackMode({mode: c.customPayMode || 'cash'});
-                            let totalDue = Math.min(Number(c.outstanding) || 0, activeEmiAmount + (Number(c.overdue) || 0));
-                            if (liveAdv < totalDue) { collectionCategory = 'partial'; sumPartial += liveAdv; }
-                            else { collectionCategory = 'advance'; sumAdvance += liveAdv; }
-                        }
+                    if(c.isApproved && appDateMonth === selectedMonthVal) { match = true; amount += (Number(c.principal) || 0); }
+                    if (Array.isArray(c.pastLoans)) {
+                        let seenO = new Set([c.id]);
+                        c.pastLoans.forEach(old => {
+                            if (!old || !old.id || seenO.has(old.id) || !old.approvalDate || old.approvalDate === "N/A") return;
+                            seenO.add(old.id);
+                            let p = old.approvalDate.split('-');
+                            if (p.length === 3 && `${p[2]}-${p[1]}` === selectedMonthVal) { match = true; amount += (Number(old.principal) || 0); }
+                        });
                     }
-                    if (hasShortfall) collectionCategory = 'partial';
-                    
-                } else if (type === 'collect-month') {
-                    title = "Month's Collections";
-                    let hasShortfall = false;
+                } else if (type === 'collect-today' || type === 'collect-month') {
+                    let isMonthView = (type === 'collect-month');
+                    title = isMonthView ? "Month's Collections" : "Today's Collections";
                     allTx.forEach(t => {
                         if(!t || !t.type) return;
                         let txAmt = Number(t.amount) || 0;
                         let activeDateStr = t.collectedOn || t.date || "";
                         let activeMY = activeDateStr.length >= 10 ? (activeDateStr.substring(6,10) + "-" + activeDateStr.substring(3,5)) : "";
-                        
-                        if(activeMY === selectedMonthVal && t.type === 'Shortfall Penalty') hasShortfall = true;
+                        let inRange = isMonthView ? (activeMY === selectedMonthVal) : (activeDateStr === todayStr);
 
-                        if(isCollectionTxType(t.type) && activeMY === selectedMonthVal) {
-                            match = true; amount += txAmt; trackMode(t); 
-                            if (t.type === 'Direct Settle') { collectionCategory = 'settle'; sumSettle += txAmt; }
-                            else if (t.type.includes('Custom Pay') || t.type.includes('Late Mark')) { collectionCategory = 'partial'; sumPartial += txAmt; }
-                            else if (t.type.includes('Advance')) { collectionCategory = collectionCategory !== 'partial' ? 'advance' : 'partial'; sumAdvance += txAmt; }
-                            else { sumNormal += txAmt; }
+                        if(isCollectionTxType(t.type) && inRange) {
+                            match = true; amount += txAmt; trackMode(t);
+                            if (t.type === 'Direct Settle') { rowSettle += txAmt; sumSettle += txAmt; }
+                            else if (t.type.includes('Custom Pay')) { rowPartial += txAmt; sumPartial += txAmt; }
+                            else if (t.type.includes('Advance')) { rowAdvance += txAmt; sumAdvance += txAmt; }
+                            else { rowNormal += txAmt; sumNormal += txAmt; }
                         }
                     });
-                    
-                    if (!isDayEndDoneToday && isActionFromToday && c.status === "Active") {
-                        let isTodayInSelectedMonth = (todayStr.substring(6,10) + "-" + todayStr.substring(3,5) === selectedMonthVal);
-                        if (isTodayInSelectedMonth) {
-                            if (c.emiSettled === 'received_cash' || c.emiSettled === 'received_upi' || c.emiSettled === 'received' || c.emiSettled === 'online_paid') {
-                                match = true; amount += activeEmiAmount; trackMode({mode: c.emiSettled.includes('upi') || c.emiSettled === 'online_paid' ? 'upi' : 'cash'});
-                                sumNormal += activeEmiAmount;
-                            } else if (liveAdv > 0) {
-                                match = true; amount += liveAdv; trackMode({mode: c.customPayMode || 'cash'});
-                                let totalDue = Math.min(Number(c.outstanding) || 0, activeEmiAmount + (Number(c.overdue) || 0));
-                                if (liveAdv < totalDue) { collectionCategory = 'partial'; sumPartial += liveAdv; }
-                                else { collectionCategory = 'advance'; sumAdvance += liveAdv; }
-                            }    
+                    let liveApplies = isMonthView ? (selectedMonthVal === realTodayMonth) : isActuallyToday;
+                    if (liveApplies && isLivePending) {
+                        if (c.emiSettled === 'received_cash' || c.emiSettled === 'received_upi' || c.emiSettled === 'received' || c.emiSettled === 'online_paid') {
+                            match = true; amount += activeEmiAmount; trackMode({mode: c.emiSettled.includes('upi') || c.emiSettled === 'online_paid' ? 'upi' : 'cash'});
+                            rowNormal += activeEmiAmount; sumNormal += activeEmiAmount;
+                        } else if (liveAdv > 0) {
+                            match = true; amount += liveAdv; trackMode({mode: c.customPayMode || 'cash'});
+                            if (isDueTodayLive && liveAdv < activeEmiAmount) { rowPartial += liveAdv; sumPartial += liveAdv; }
+                            else if (isDueTodayLive && liveAdv === activeEmiAmount) { rowNormal += liveAdv; sumNormal += liveAdv; }
+                            else { rowAdvance += liveAdv; sumAdvance += liveAdv; }
                         }
                     }
-                    
-                    if (hasShortfall) collectionCategory = 'partial';
+                    if (rowSettle > 0 && rowNormal === 0 && rowPartial === 0 && rowAdvance === 0) collectionCategory = 'settle';
+                    else if (rowPartial > 0) collectionCategory = 'partial';
+                    else if (rowAdvance > 0 && rowNormal === 0) collectionCategory = 'advance';
+                    else collectionCategory = 'normal';
                 } else if (type === 'ins-today') {
                     title = "Today's Insurance";
-                    if(c.isApproved && c.approvalDate === todayStr && c.insuranceAmt > 0) { match = true; amount = c.insuranceAmt; }
+                    if(c.isApproved && c.approvalDate === todayStr && c.insuranceAmt > 0) { match = true; amount += (Number(c.insuranceAmt) || 0); }
+                    if (Array.isArray(c.pastLoans)) {
+                        let seenO = new Set([c.id]);
+                        c.pastLoans.forEach(old => { if (old && old.id && !seenO.has(old.id) && old.approvalDate === todayStr && (Number(old.insuranceAmt) || 0) > 0) { seenO.add(old.id); match = true; amount += (Number(old.insuranceAmt) || 0); } });
+                    }
                 } else if (type === 'ins-month') {
                     title = "Month's Insurance";
-                    if(c.isApproved && appDateMonth === selectedMonthVal && c.insuranceAmt > 0) { match = true; amount = c.insuranceAmt; }
+                    if(c.isApproved && appDateMonth === selectedMonthVal && c.insuranceAmt > 0) { match = true; amount += (Number(c.insuranceAmt) || 0); }
+                    if (Array.isArray(c.pastLoans)) {
+                        let seenO = new Set([c.id]);
+                        c.pastLoans.forEach(old => {
+                            if (!old || !old.id || seenO.has(old.id) || !old.approvalDate || old.approvalDate === "N/A" || !(Number(old.insuranceAmt) > 0)) return;
+                            seenO.add(old.id);
+                            let p = old.approvalDate.split('-');
+                            if (p.length === 3 && `${p[2]}-${p[1]}` === selectedMonthVal) { match = true; amount += (Number(old.insuranceAmt) || 0); }
+                        });
+                    }
                 } else if (type === 'active') {
                     title = "Active Accounts";
                     if(c.status === "Active") { match = true; amount = c.outstanding; }
@@ -9800,11 +9860,9 @@ if (isCloudNewer) {
                     // 🌟 NAYA: Imported Badge for Dashboard List
                     let listImportedBadge = (c.customAppDate && c.customAppDate !== "N/A") ? `<span class="bg-indigo-100 text-indigo-700 px-1.5 py-0.5 rounded text-[8px] font-black uppercase shadow-sm ml-1 border border-indigo-200">Imported</span>` : '';
 
-                    // 🌟 NAYA: Universal Staff Tag for ALL Collections & Advances
-                    if (type.includes('collect') || type.includes('advance') || type.includes('settle')) {
-                        // FIX: Agar purana data hai aur naam nahi mila, toh Branch ke naam ko Staff tag bana dega
-                        let finalStaff = actionBy || c.lockedBy || `Staff (${c.branch || 'NA'})`;
-                        
+                    // Add fallback staff tag ONLY if actionBy wasn't already rendered in modeBadges
+                    if (!actionBy && (type.includes('collect') || type.includes('advance') || type.includes('settle'))) {
+                        let finalStaff = c.lockedBy || `Staff (${c.branch || 'NA'})`;
                         amtLabel = `
                         <div class="flex flex-col items-end gap-1">
                             ${amtLabel}
@@ -9816,7 +9874,7 @@ if (isCloudNewer) {
                     // 🛡️ ATOM-LEVEL FIX: Escape Quotes in Attributes! Taki double quotes (") ya single quotes (') wale center names HTML ko corrupt na karein.
                     let safeDomCenter = (c.center || "").replace(/"/g, '&quot;').replace(/'/g, '&#39;');
                     
-                    html += `<div class="dashboard-list-item-row bg-slate-50 p-4 rounded-xl border border-slate-200 mb-2 flex justify-between items-center hover-scale cursor-pointer shadow-sm transition-all hover:bg-slate-100 ${itemClass}" data-center="${safeDomCenter}" data-amt="${amount}" data-plan="${c.planType || 'daily'}" onclick="closeGlobalModal(); showClientFullInfo('${m}')">
+                    html += `<div class="dashboard-list-item-row bg-slate-50 p-4 rounded-xl border border-slate-200 mb-2 flex justify-between items-center hover-scale cursor-pointer shadow-sm transition-all hover:bg-slate-100 ${itemClass}" data-center="${safeDomCenter}" data-amt="${amount}" data-amt-normal="${rowNormal}" data-amt-partial="${rowPartial}" data-amt-advance="${rowAdvance}" data-amt-settle="${rowSettle}" data-plan="${c.planType || 'daily'}" onclick="closeGlobalModal(); showClientFullInfo('${m}')">
                         <div>
                             <p class="text-xs font-black text-slate-800 flex items-center flex-wrap gap-1">${c.name} <span class="text-[8px] bg-blue-50 text-blue-500 px-1.5 py-0.5 rounded-full shadow-sm border border-blue-100">ℹ️ Profile</span> ${listImportedBadge}</p>
                             <p class="text-[9px] text-slate-500 font-bold uppercase mt-1 tracking-widest">${m} | ${c.center}</p>
@@ -9828,7 +9886,6 @@ if (isCloudNewer) {
 
             if(!html) html = `<div class="text-center p-6 bg-slate-50 rounded-2xl border border-slate-200 border-dashed"><p class="text-2xl mb-2">📊</p><p class="text-[9px] text-slate-400 font-bold uppercase">No records found for this category.</p></div>`;
 
-            // 🌟 NAYA: SMART FILTER & MATH SUMMARY UI
             let filterHtml = '';
             let summaryHtml = '';
             
@@ -9838,21 +9895,22 @@ if (isCloudNewer) {
                     <div class="mt-3">
                         <select id="collect-view-filter" onchange="window.applyCollectFilter()" class="w-full p-3 bg-indigo-50 border border-indigo-200 rounded-xl text-xs font-black text-indigo-700 shadow-sm focus:outline-none">
                             <option value="all">📊 All Collections (₹${totalSum.toLocaleString('en-IN')})</option>
-                            <option value="normal_adv">✅ Normal + Advance (₹${(sumNormal+sumAdvance).toLocaleString('en-IN')})</option>
+                            <option value="normal_adv">✅ Normal + Advance + Settle (₹${(sumNormal+sumAdvance+sumSettle).toLocaleString('en-IN')})</option>
                             <option value="normal_part">🌗 Normal + Partial (₹${(sumNormal+sumPartial).toLocaleString('en-IN')})</option>
                             <option value="normal">✅ Only Normal EMIs (₹${sumNormal.toLocaleString('en-IN')})</option>
                             <option value="partial">🌗 Only Partial Paid (₹${sumPartial.toLocaleString('en-IN')})</option>
                             <option value="advance">⏫ Only Advance (₹${sumAdvance.toLocaleString('en-IN')})</option>
+                            <option value="settle">🎯 Only Settlements (₹${sumSettle.toLocaleString('en-IN')})</option>
                         </select>
                     </div>
                 `;
                 
                 summaryHtml = `
                     <div class="grid grid-cols-2 gap-2 mt-4 p-3 bg-slate-100 rounded-xl border border-slate-200 text-center shadow-inner">
-                        <div class="bg-white p-2 rounded-lg border border-slate-200 shadow-sm"><span class="block text-[8px] font-bold text-slate-500 uppercase">Normal EMI</span><span class="font-black text-emerald-600 text-sm">₹${sumNormal.toLocaleString('en-IN')}</span></div>
-                        <div class="bg-white p-2 rounded-lg border border-slate-200 shadow-sm"><span class="block text-[8px] font-bold text-slate-500 uppercase">Partial / Short</span><span class="font-black text-amber-600 text-sm">₹${sumPartial.toLocaleString('en-IN')}</span></div>
-                        <div class="bg-white p-2 rounded-lg border border-slate-200 shadow-sm"><span class="block text-[8px] font-bold text-slate-500 uppercase">Advance Pay</span><span class="font-black text-blue-600 text-sm">₹${sumAdvance.toLocaleString('en-IN')}</span></div>
-                        <div class="bg-white p-2 rounded-lg border border-slate-200 shadow-sm"><span class="block text-[8px] font-bold text-slate-500 uppercase">Settlements</span><span class="font-black text-fuchsia-600 text-sm">₹${sumSettle.toLocaleString('en-IN')}</span></div>
+                        <div class="bg-white p-2 rounded-lg border border-slate-200 shadow-sm"><span class="block text-[8px] font-bold text-slate-500 uppercase">Normal EMI</span><span id="sum-box-normal" class="font-black text-emerald-600 text-sm">₹${sumNormal.toLocaleString('en-IN')}</span></div>
+                        <div class="bg-white p-2 rounded-lg border border-slate-200 shadow-sm"><span class="block text-[8px] font-bold text-slate-500 uppercase">Partial / Short</span><span id="sum-box-partial" class="font-black text-amber-600 text-sm">₹${sumPartial.toLocaleString('en-IN')}</span></div>
+                        <div class="bg-white p-2 rounded-lg border border-slate-200 shadow-sm"><span class="block text-[8px] font-bold text-slate-500 uppercase">Advance Pay</span><span id="sum-box-advance" class="font-black text-blue-600 text-sm">₹${sumAdvance.toLocaleString('en-IN')}</span></div>
+                        <div class="bg-white p-2 rounded-lg border border-slate-200 shadow-sm"><span class="block text-[8px] font-bold text-slate-500 uppercase">Settlements</span><span id="sum-box-settle" class="font-black text-fuchsia-600 text-sm">₹${sumSettle.toLocaleString('en-IN')}</span></div>
                         
                         <div class="col-span-2 bg-gradient-to-r from-slate-900 to-slate-800 p-3 rounded-xl text-white mt-1 shadow-lg flex justify-between items-center">
                             <span class="text-[9px] font-black uppercase tracking-widest text-slate-300">Filtered Viewed Sum:</span>
@@ -9868,7 +9926,6 @@ if (isCloudNewer) {
                         <h3 class="text-lg font-black text-slate-900 uppercase">${title}</h3>
                     </div>
                     ${filterHtml}
-                    <!-- 🌟 NAYA: DAILY/WEEKLY FILTER FOR ALL LISTS -->
                     <div class="mt-2">
                         <select id="modal-plan-filter" onchange="window.applyCollectFilter()" class="w-full p-3 bg-white border border-slate-300 rounded-xl text-xs font-black text-slate-700 shadow-sm focus:outline-none">
                             <option value="all">📅 All Loans (Daily + Weekly)</option>
@@ -9885,49 +9942,48 @@ if (isCloudNewer) {
                 <div class="mt-2 p-3 bg-slate-900 rounded-xl flex justify-between items-center shadow-lg text-white">
                     <span class="text-[10px] font-black uppercase tracking-widest text-slate-300">Filtered Total:</span>
                     <span class="font-black text-xl text-emerald-400" id="collect-total-view">₹0</span>
-                </div>
-                <button onclick="closeGlobalModal()" class="btn-fluid w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-black py-4 rounded-xl text-[10px] uppercase mt-3 shadow-sm transition-colors">Close Window</button>` : ''}
+                </div>` : ''}
+                <button onclick="closeGlobalModal()" class="btn-fluid w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-black py-4 rounded-xl text-[10px] uppercase mt-3 shadow-sm transition-colors">Close Window</button>
             `;
             openGlobalModal(wrapper);
             
-            // 🌟 NAYA: DUAL FILTER LOGIC (Category + Plan + Centre Sync)
             window.applyCollectFilter = function() {
-                let catFilter = document.getElementById('collect-view-filter') ? document.getElementById('collect-view-filter').value : 'all';
+                let isCollectModal = Boolean(document.getElementById('collect-view-filter'));
+                let catFilter = isCollectModal ? document.getElementById('collect-view-filter').value : 'all';
                 let planFilter = document.getElementById('modal-plan-filter') ? document.getElementById('modal-plan-filter').value : 'all';
-                
-                // Read the Global Centre Filter if it exists
                 let centreDropdown = document.querySelector('select[onchange="filterModalListByCentre(this.value)"]');
                 let centreFilter = centreDropdown ? centreDropdown.value : 'ALL';
                 
                 let items = document.querySelectorAll('.dashboard-list-item-row');
-                let visibleSum = 0;
-                let visibleCount = 0;
+                let visibleSum = 0, visibleCount = 0;
+                let dynNormal = 0, dynPartial = 0, dynAdvance = 0, dynSettle = 0;
                 
                 items.forEach(el => {
-                    let isVisible = true;
-                    
-                    // 1. Category Filter Logic
-                    if (document.getElementById('collect-view-filter')) {
-                        if (catFilter === 'normal_adv' && !(el.classList.contains('cat-normal') || el.classList.contains('cat-advance') || el.classList.contains('cat-settle'))) isVisible = false;
-                        else if (catFilter === 'normal_part' && !(el.classList.contains('cat-normal') || el.classList.contains('cat-partial'))) isVisible = false;
-                        else if (catFilter === 'normal' && !el.classList.contains('cat-normal')) isVisible = false;
-                        else if (catFilter === 'partial' && !el.classList.contains('cat-partial')) isVisible = false;
-                        else if (catFilter === 'advance' && !(el.classList.contains('cat-advance') || el.classList.contains('cat-settle'))) isVisible = false;
-                    }
-                    
-                    // 2. Daily/Weekly Plan Logic
-                    if (planFilter !== 'all') {
-                        if (el.getAttribute('data-plan') !== planFilter) isVisible = false;
+                    let planOk = (planFilter === 'all' || el.getAttribute('data-plan') === planFilter);
+                    let centreOk = (centreFilter === 'ALL' || el.getAttribute('data-center') === centreFilter);
+                    if (!planOk || !centreOk) { el.style.display = 'none'; return; }
+
+                    let aN = parseInt(el.getAttribute('data-amt-normal') || 0);
+                    let aP = parseInt(el.getAttribute('data-amt-partial') || 0);
+                    let aA = parseInt(el.getAttribute('data-amt-advance') || 0);
+                    let aS = parseInt(el.getAttribute('data-amt-settle') || 0);
+                    let aTot = parseInt(el.getAttribute('data-amt') || 0);
+
+                    dynNormal += aN; dynPartial += aP; dynAdvance += aA; dynSettle += aS;
+
+                    let matchedAmt = aTot;
+                    if (isCollectModal) {
+                        if (catFilter === 'normal_adv') matchedAmt = aN + aA + aS;
+                        else if (catFilter === 'normal_part') matchedAmt = aN + aP;
+                        else if (catFilter === 'normal') matchedAmt = aN;
+                        else if (catFilter === 'partial') matchedAmt = aP;
+                        else if (catFilter === 'advance') matchedAmt = aA;
+                        else if (catFilter === 'settle') matchedAmt = aS;
                     }
 
-                    // 3. Global Centre Logic Synchronization
-                    if (centreFilter !== 'ALL') {
-                        if (el.getAttribute('data-center') !== centreFilter) isVisible = false;
-                    }
-                    
-                    if (isVisible) {
+                    if (!isCollectModal || catFilter === 'all' || matchedAmt > 0) {
                         el.style.display = 'flex';
-                        visibleSum += parseInt(el.getAttribute('data-amt') || 0);
+                        visibleSum += matchedAmt;
                         visibleCount++;
                     } else {
                         el.style.display = 'none';
@@ -9936,6 +9992,11 @@ if (isCloudNewer) {
                 
                 let sumEl = document.getElementById('collect-total-view');
                 if(sumEl) sumEl.innerText = `₹${visibleSum.toLocaleString('en-IN')}`;
+                const setTxt = (id, val) => { let e = document.getElementById(id); if (e) e.innerText = `₹${val.toLocaleString('en-IN')}`; };
+                setTxt('sum-box-normal', dynNormal);
+                setTxt('sum-box-partial', dynPartial);
+                setTxt('sum-box-advance', dynAdvance);
+                setTxt('sum-box-settle', dynSettle);
 
                 let totalCountEl = document.getElementById('unmarked-total-count-view');
                 let totalAmtEl = document.getElementById('unmarked-total-amt-view');
@@ -10322,7 +10383,7 @@ if (isCloudNewer) {
             Object.keys(serverDb).forEach(m => {
                 if (m === "SYSTEM_SETTINGS") return;
                 let c = serverDb[m];
-                if (!c || c.status !== "Active") return; 
+                if (!c || c.status === "Deleted" || c.status === "Rejected") return;
                 
                 let b = c.branch || "Unknown Branch";
                 let center = c.center || "Unknown Centre";
@@ -10352,36 +10413,52 @@ if (isCloudNewer) {
                     shadeReasons.push(`<span class="text-fuchsia-600 font-black">🔄 Cash Rolling Warning (EMI Bounce aur Advance baar baar ghuma raha hai)</span>`);
                 }
 
-                // 3. GHOST BOUNCE & TODAY'S REPORT TRACKING (AI Enhanced)
+                // 3. GHOST BOUNCE & TODAY'S REPORT TRACKING (100% Synced with Dashboard)
                 let todayBounces = 0;
-                if (c.transactions) {
-                    c.transactions.forEach(t => {
-                        if (t.date === todayStr) {
-                            if (t.type === 'Bounced') {
-                                todayBounces++;
-                                branchAnomalies[b].centres[center].bounceCount++;
-                                globalCollection.bouncedCount++;
-                                globalCollection.bouncedAmt += (c.cycleEmi || 0);
-                            } else if (t.type === 'Received' || t.type === 'Direct Settle') {
-                                globalCollection.cash += t.amount;
-                                globalCollection.total += t.amount;
-                                branchAnomalies[b].centres[center].centerCash += t.amount;
-                                globalCollection.cashClients.push({ name: c.name, id: c.id, amt: t.amount, type: c.planType });
-                            } else if (t.type === 'Online App') {
-                                globalCollection.upi += t.amount;
-                                globalCollection.total += t.amount;
-                                branchAnomalies[b].centres[center].centerUpi += t.amount;
-                                globalCollection.upiClients.push({ name: c.name, id: c.id, amt: t.amount, type: c.planType });
-                            } else if (t.type === 'Advance') {
-                                globalCollection.advance += t.amount;
-                                globalCollection.cash += t.amount; // Advance mostly staff via cash hi leta hai
-                                globalCollection.total += t.amount;
-                                branchAnomalies[b].centres[center].centerCash += t.amount;
-                                globalCollection.cashClients.push({ name: c.name + " (Adv)", id: c.id, amt: t.amount, type: c.planType });
-                            }
+                getAllClientTransactions(c).forEach(t => {
+                    if (!t || !t.type) return;
+                    let activeDate = t.collectedOn || t.date;
+                    let txAmt = Number(t.amount) || 0;
+                    if (t.date === todayStr && t.type === 'Bounced') {
+                        todayBounces++;
+                        branchAnomalies[b].centres[center].bounceCount++;
+                        globalCollection.bouncedCount++;
+                        globalCollection.bouncedAmt += txAmt;
+                    } else if (activeDate === todayStr && isCollectionTxType(t.type)) {
+                        let mType = t.mode || (t.type === 'Online App' ? 'upi' : 'cash');
+                        if (t.type.includes('Advance') || t.type.includes('Custom Pay')) globalCollection.advance += txAmt;
+                        globalCollection.total += txAmt;
+                        if (mType === 'upi') {
+                            globalCollection.upi += txAmt;
+                            branchAnomalies[b].centres[center].centerUpi += txAmt;
+                            globalCollection.upiClients.push({ name: c.name, id: c.id, amt: txAmt, type: c.planType });
+                        } else {
+                            globalCollection.cash += txAmt;
+                            branchAnomalies[b].centres[center].centerCash += txAmt;
+                            globalCollection.cashClients.push({ name: c.name, id: c.id, amt: txAmt, type: c.planType });
                         }
-                    });
+                    }
+                });
+                // Include live pre-Day-End actions too
+                if (c.status === 'Active' && c.tempActionDate === todayStr && c.lastDayEndProcessed !== todayStr) {
+                    let liveEmi = Math.min(Number(c.outstanding) || 0, Number(c.cycleEmi) || 0);
+                    let liveAdv = Math.min(Number(c.outstanding) || 0, Number(c.advancePaid) || 0);
+                    if (c.emiSettled === 'bounce') {
+                        todayBounces++; branchAnomalies[b].centres[center].bounceCount++;
+                        globalCollection.bouncedCount++; globalCollection.bouncedAmt += liveEmi;
+                    } else if (['received', 'received_cash', 'received_upi', 'online_paid'].includes(c.emiSettled)) {
+                        let isUpi = (c.emiSettled === 'received_upi' || c.emiSettled === 'online_paid');
+                        globalCollection.total += liveEmi;
+                        if (isUpi) { globalCollection.upi += liveEmi; branchAnomalies[b].centres[center].centerUpi += liveEmi; globalCollection.upiClients.push({ name: c.name + ' (Live)', id: c.id, amt: liveEmi, type: c.planType }); }
+                        else { globalCollection.cash += liveEmi; branchAnomalies[b].centres[center].centerCash += liveEmi; globalCollection.cashClients.push({ name: c.name + ' (Live)', id: c.id, amt: liveEmi, type: c.planType }); }
+                    } else if (liveAdv > 0) {
+                        let isUpi = (c.customPayMode === 'upi');
+                        globalCollection.advance += liveAdv; globalCollection.total += liveAdv;
+                        if (isUpi) { globalCollection.upi += liveAdv; branchAnomalies[b].centres[center].centerUpi += liveAdv; globalCollection.upiClients.push({ name: c.name + ' (Live)', id: c.id, amt: liveAdv, type: c.planType }); }
+                        else { globalCollection.cash += liveAdv; branchAnomalies[b].centres[center].centerCash += liveAdv; globalCollection.cashClients.push({ name: c.name + ' (Live)', id: c.id, amt: liveAdv, type: c.planType }); }
+                    }
                 }
+                if (c.status !== "Active") return;
 
                 // 4. ADVANCE HOARDING (Hold money, no settlement)
                 if (c.advancePaid > (c.cycleEmi * 2.5)) {
@@ -10680,8 +10757,8 @@ if (isCloudNewer) {
         }
 
         function renderStaffAttendanceCalendar() {
-            let u = localStorage.getItem('opas_sess_id');
-            let staff = staffDb[u];
+            let u = getStaffKey(localStorage.getItem('opas_sess_id'));
+            let staff = u ? staffDb[u] : null;
             if(!staff) return;
 
             let d = new Date(); let year = d.getFullYear(); let month = d.getMonth();
@@ -11064,8 +11141,9 @@ if (isCloudNewer) {
                     return;
                 }
 
-                let u = localStorage.getItem('opas_sess_id');
-                let staff = staffDb[u];
+                let u = getStaffKey(localStorage.getItem('opas_sess_id'));
+                let staff = u ? staffDb[u] : null;
+                if (!staff) return;
 
                 if (!staff.faceDescriptor) {
                     // First time registration
@@ -11104,8 +11182,9 @@ if (isCloudNewer) {
         }
 
         async function openFaceScanner() {
-            let u = localStorage.getItem('opas_sess_id');
-            let staff = staffDb[u];
+            let u = getStaffKey(localStorage.getItem('opas_sess_id'));
+            let staff = u ? staffDb[u] : null;
+            if (!staff) { alert("Staff profile not found."); return; }
             let instruction = staff.faceDescriptor ? "Look directly into the camera to Verify Identity" : "First Time Setup: Registering Permanent Face ID";
             
             // 🌟 IN-APP PERMISSION PROMPT FOR CAMERA
@@ -11190,7 +11269,8 @@ if (isCloudNewer) {
                 clearTimeout(scanTimeout);
                 closeGlobalModal();
                 
-                let u = localStorage.getItem('opas_sess_id');
+                let u = getStaffKey(localStorage.getItem('opas_sess_id'));
+                if (!u || !staffDb[u]) return;
                 let todayStr = formatSysDate(new Date());
                 
                 try {
@@ -11230,8 +11310,8 @@ if (isCloudNewer) {
         // =========================================================================
 
         function renderStaffProfile() {
-            let u = localStorage.getItem('opas_sess_id');
-            let staff = staffDb[u];
+            let u = getStaffKey(localStorage.getItem('opas_sess_id'));
+            let staff = u ? staffDb[u] : null;
             if(!staff) return;
 
             setHtmlSafe('sp-name', staff.name);
@@ -11274,10 +11354,18 @@ if (isCloudNewer) {
                 if(!c || c.branch !== staff.branch) return;
 
                 if(c.isApproved && c.approvalDate === todayStr) disbursed += (c.principal||0);
-                if(c.transactions) {
-                    c.transactions.forEach(t => {
-                        if(t.date === todayStr && ['Received','Online App','Advance','Direct Settle'].includes(t.type)) collected += t.amount;
-                    });
+                getAllClientTransactions(c).forEach(t => {
+                    if (!t || !t.type) return;
+                    let activeDate = t.collectedOn || t.date;
+                    if (activeDate === todayStr && isCollectionTxType(t.type)) collected += (Number(t.amount) || 0);
+                });
+                let isLiveMarked = (c.status === "Active" && c.lastDayEndProcessed !== todayStr && c.tempActionDate === todayStr && Boolean(c.emiSettled || c.advancePaid > 0));
+                if (isLiveMarked) {
+                    if (['received', 'received_cash', 'received_upi', 'online_paid'].includes(c.emiSettled)) {
+                        collected += Math.min(Number(c.outstanding) || 0, Number(c.cycleEmi) || 0);
+                    } else if (c.advancePaid > 0) {
+                        collected += Math.min(Number(c.outstanding) || 0, Number(c.advancePaid) || 0);
+                    }
                 }
                 if(c.status === "Active") {
                    let isDue = false;
@@ -11287,8 +11375,7 @@ if (isCloudNewer) {
                    } else if (!c.nextEmiDate || c.nextEmiDate === "N/A") {
                        isDue = true; 
                    }
-                   // 🚨 CRITICAL FIX: Cap the expected amount to the true remaining debt so Staff can actually hit 100% Efficiency!
-                   if(isDue || c.overdue > 0) expected += Math.min(c.outstanding || 0, (c.cycleEmi || 0) + (c.overdue || 0));
+                   if((isDue || c.overdue > 0) && !isLiveMarked) expected += Math.min(c.outstanding || 0, (c.cycleEmi || 0) + (c.overdue || 0));
                 }
             });
 
@@ -11334,79 +11421,7 @@ if (isCloudNewer) {
             setHtmlSafe('sp-present', presentDays); setHtmlSafe('sp-leaves', leavesTaken);
         }
 
-        /* Removed duplicate renderHeadPayroll to prevent Hoisting Overwrite */
-
-        async function submitLeaveRequest() {
-            let dt = getSafeValue('leave-apply-date');
-            let res = getSafeValue('leave-apply-reason');
-            if(!dt || !res) { alert("Complete details first."); return; }
-
-            let dObj = parseSysDate(dt.split('-').reverse().join('-'));
-            let fDate = formatSysDate(dObj);
-            
-            let u = localStorage.getItem('opas_sess_id');
-            if(!serverDb["SYSTEM_SETTINGS"].leaves) serverDb["SYSTEM_SETTINGS"].leaves = [];
-            
-            // 🛡️ ULTRA-SMART FIX: Pehle cloud se latest data fetch karo, FIR apni leave push karo, aur directly save karo. Isse data erase nahi hoga!
-            await saveSystemSettings();
-            if(!serverDb["SYSTEM_SETTINGS"].leaves) serverDb["SYSTEM_SETTINGS"].leaves = [];
-            
-            serverDb["SYSTEM_SETTINGS"].leaves.push({
-                id: 'LR-' + Date.now(), staffId: u, name: staffDb[u].name,
-                branch: staffDb[u].branch, date: fDate, reason: res, status: 'Pending'
-            });
-            
-            await saveDataToCloud("SYSTEM_SETTINGS");
-            showNotification('Leave Applied', "Application sent to Head for approval.", "🏖️");
-            document.getElementById('leave-apply-date').value = ''; document.getElementById('leave-apply-reason').value = '';
-            renderStaffMyLeaves();
-        }
-
-        // 🚀 FIX: Removed duplicated renderStaffMyLeaves() to prevent hoisting overwrite. Advanced version is running below.
-
-        function renderHeadLeaveRequests() {
-            let leaves = serverDb["SYSTEM_SETTINGS"].leaves || [];
-            let html = ''; let count = 0;
-            
-            leaves.slice().reverse().forEach(l => {
-                if(l.status === 'Pending') {
-                    count++;
-                    html += `<div class="bg-white p-4 rounded-xl border border-amber-200 shadow-sm hover-scale animate-fade">
-                        <div class="flex justify-between items-start mb-2">
-                            <div><p class="text-xs font-black text-slate-900">${l.name}</p><p class="text-[9px] text-amber-600 font-black uppercase tracking-widest mt-0.5 bg-amber-50 px-2 py-0.5 rounded-md inline-block">Req Date: ${l.date}</p></div>
-                            <p class="text-[9px] font-bold text-slate-400 uppercase tracking-widest">${l.branch}</p>
-                        </div>
-                        <p class="text-[10px] text-slate-600 bg-slate-50 p-2 rounded-lg border border-slate-100 italic">"${l.reason}"</p>
-                        <div class="flex gap-2 mt-3 pt-3 border-t border-slate-100">
-                            <button onclick="approveOrRejectLeave('${l.id}', 'Approved')" class="btn-fluid flex-1 bg-emerald-600 text-white font-black py-2.5 rounded-xl text-[10px] uppercase shadow-sm">Approve ✓</button>
-                            <button onclick="approveOrRejectLeave('${l.id}', 'Rejected')" class="btn-fluid flex-1 bg-rose-100 text-rose-600 font-black py-2.5 rounded-xl text-[10px] uppercase">Reject ✕</button>
-                        </div>
-                    </div>`;
-                }
-            });
-            document.getElementById('head-leave-requests-list').innerHTML = html || `<p class='text-[10px] text-slate-400 text-center py-6 bg-slate-50 border border-slate-100 border-dashed rounded-2xl'>All caught up! No pending leaves.</p>`;
-            setHtmlSafe('leave-req-count-badge', count.toString());
-        }
-
-        async function approveOrRejectLeave(id, status) {
-            let leaves = serverDb["SYSTEM_SETTINGS"].leaves || [];
-            let idx = leaves.findIndex(l => l.id === id);
-            if(idx > -1) {
-                leaves[idx].status = status;
-                serverDb["SYSTEM_SETTINGS"].leaves = leaves;
-                await saveSystemSettings();
-                showNotification(`Leave ${status}`, `Staff application has been ${status.toLowerCase()}.`, status === 'Approved' ? '✅' : '❌');
-                renderHeadLeaveRequests();
-                updateLeaveRequestBadge();
-            }
-        }
-
-        function updateLeaveRequestBadge() {
-            let count = 0;
-            let leaves = serverDb["SYSTEM_SETTINGS"]?.leaves || [];
-            leaves.forEach(l => { if(l.status === 'Pending') count++; });
-            setHtmlSafe('leave-req-count-badge', count.toString());
-        }
+        // (Duplicate leave functions removed — unified leave engine exists below)
 
         function executeGpsFetch() {
             let u = localStorage.getItem('opas_sess_id');
@@ -11907,27 +11922,40 @@ if (isCloudNewer) {
                 let dbSnippet = {};
                 let clientCount = 0;
                 let totalActive = 0, totalOut = 0, totalOd = 0;
-                
-                Object.keys(serverDb).forEach(k => {
-                    if (k !== "SYSTEM_SETTINGS" && serverDb[k] && serverDb[k].status === "Active") {
-                        totalActive++;
-                        totalOut += serverDb[k].outstanding || 0;
-                        totalOd += serverDb[k].overdue || 0;
-                        if (clientCount < 20) {
-                            dbSnippet[k] = { name: serverDb[k].name, outstanding: serverDb[k].outstanding || 0, overdue: serverDb[k].overdue || 0 };
-                            clientCount++;
-                        }
-                    }
-                });
+                let staffScopeKey = currentLoggedInRole === 'staff' ? getStaffKey(currentlyLoggedInMobile) : null;
+                let staffScopeBranch = staffScopeKey ? staffDb[staffScopeKey]?.branch : null;
 
-                // 🌟 NAYA: AI Action Intent Matching (Virtual Employee Logic)
+                if (currentLoggedInRole === 'customer') {
+                    let me = serverDb[currentlyLoggedInMobile];
+                    if (me) {
+                        totalActive = me.status === 'Active' ? 1 : 0;
+                        totalOut = me.outstanding || 0;
+                        totalOd = me.overdue || 0;
+                        dbSnippet[currentlyLoggedInMobile] = { name: me.name, outstanding: me.outstanding || 0, overdue: me.overdue || 0, nextEmiDate: me.nextEmiDate };
+                    }
+                } else {
+                    Object.keys(serverDb).forEach(k => {
+                        if (k !== "SYSTEM_SETTINGS" && serverDb[k] && serverDb[k].status === "Active") {
+                            if (staffScopeBranch && !sameStr(serverDb[k].branch, staffScopeBranch)) return;
+                            totalActive++;
+                            totalOut += serverDb[k].outstanding || 0;
+                            totalOd += serverDb[k].overdue || 0;
+                            if (clientCount < 20) {
+                                dbSnippet[k] = { name: serverDb[k].name, outstanding: serverDb[k].outstanding || 0, overdue: serverDb[k].overdue || 0 };
+                                clientCount++;
+                            }
+                        }
+                    });
+                }
+
+                // AI Action Intent Matching (Strictly Staff/Head only + Branch Locked)
                 let intentMatch = userText.toLowerCase();
-                if (intentMatch.includes("jama") || intentMatch.includes("pay") || intentMatch.includes("collect")) {
+                if (currentLoggedInRole !== 'customer' && (intentMatch.includes("jama") || intentMatch.includes("pay") || intentMatch.includes("collect"))) {
                     let foundMobile = null;
                     Object.keys(serverDb).forEach(k => {
                         if (k !== "SYSTEM_SETTINGS" && serverDb[k] && serverDb[k].status === "Active") {
-                            // Find client name in the prompt
-                            if (intentMatch.includes(serverDb[k].name.toLowerCase()) || intentMatch.includes(k)) {
+                            if (staffScopeBranch && !sameStr(serverDb[k].branch, staffScopeBranch)) return;
+                            if (intentMatch.includes((serverDb[k].name || '').toLowerCase()) || intentMatch.includes(k)) {
                                 foundMobile = k;
                             }
                         }
@@ -12120,7 +12148,7 @@ if (isCloudNewer) {
             const c = serverDb[mobile]; if (!c) return;
             
             // Generate Dynamic Variables
-            let totalDueForMsg = Math.min(c.outstanding || 0, c.cycleEmi || 0) + (c.overdue || 0);
+            let totalDueForMsg = Math.min(Number(c.outstanding) || 0, (Number(c.cycleEmi) || 0) + (Number(c.overdue) || 0));
             let staffNameStr = currentLoggedInRole === 'head' ? 'Admin' : (staffDb[localStorage.getItem('opas_sess_id')]?.name || 'Field Staff');
             let branchStr = c.branch || "Branch";
 
@@ -12302,9 +12330,8 @@ if (isCloudNewer) {
             if (currentLoggedInRole !== 'head') return;
             showNotification('Exporting Data', 'Aapki Excel file generate ho rahi hai...', '📊');
             
-            // Create CSV Headers
-            let csvContent = "data:text/csv;charset=utf-8,";
-            csvContent += "Client ID,Name,Mobile,Branch,Centre,Status,Plan,Principal,Total Target,Outstanding,Overdue,Disbursal Date\n";
+            // UTF-8 BOM for clean Excel/Hindi support
+            let csvContent = "\uFEFFClient ID,Name,Mobile,Branch,Centre,Status,Plan,Principal,Total Target,Outstanding,Overdue,Disbursal Date\n";
             
             Object.keys(serverDb).forEach(k => {
                 if(k !== "SYSTEM_SETTINGS" && serverDb[k] && serverDb[k].status !== "Deleted") {
@@ -12329,6 +12356,7 @@ if (isCloudNewer) {
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
         }
 
         // Prevent Memory Leak of QR Timer
@@ -12423,14 +12451,20 @@ if (isCloudNewer) {
                     }
                 }
 
-                // 1. True Yield (Cash in Hand today)
-                if (c.transactions) {
-                    c.transactions.forEach(t => {
-                        let isPhysicallyCollectedToday = (t.collectedOn === todayStr) || (!t.collectedOn && t.date === todayStr);
-                        if (isPhysicallyCollectedToday && ['Received', 'Online App', 'Custom Pay', 'Advance', 'Direct Settle', 'Insurance Fee Deducted (Upfront)'].includes(t.type)) {
-                            totalCashInflow += t.amount;
-                        }
-                    });
+                // 1. True Yield (Cash in Hand today - includes PastLoans, Late Mark & Live pre-Day-End)
+                getAllClientTransactions(c).forEach(t => {
+                    if (!t || !t.type) return;
+                    let isPhysicallyCollectedToday = (t.collectedOn === todayStr) || (!t.collectedOn && t.date === todayStr);
+                    if (isPhysicallyCollectedToday && (isCollectionTxType(t.type) || t.type === 'Insurance Fee Deducted (Upfront)')) {
+                        totalCashInflow += (Number(t.amount) || 0);
+                    }
+                });
+                if (c.status === 'Active' && c.tempActionDate === todayStr && c.lastDayEndProcessed !== todayStr) {
+                    if (['received', 'received_cash', 'received_upi', 'online_paid'].includes(c.emiSettled)) {
+                        totalCashInflow += Math.min(Number(c.outstanding) || 0, Number(c.cycleEmi) || 0);
+                    } else if (c.advancePaid > 0) {
+                        totalCashInflow += Math.min(Number(c.outstanding) || 0, Number(c.advancePaid) || 0);
+                    }
                 }
             });
 
@@ -12514,7 +12548,7 @@ if (isCloudNewer) {
                         </div>
                         <div class="text-right flex flex-col items-end gap-1">
                             <span class="text-xs font-black ${color}">₹${net.toLocaleString()}</span>
-                            ${net < 0 ? '<button class="text-[7px] bg-rose-900 text-rose-300 px-1.5 py-0.5 rounded uppercase font-bold border border-rose-800 hover:bg-rose-700 hidden group-hover:block" onclick="alert(\\\'Bonus Held!\\\')">Hold Bonus 🔒</button>' : ''}
+                            ${net < 0 ? `<button class="text-[7px] bg-rose-900 text-rose-300 px-1.5 py-0.5 rounded uppercase font-bold border border-rose-800 hover:bg-rose-700 hidden group-hover:block" onclick="showNotification('Bonus Held', 'Branch bonus flagged for review.', '🔒')">Hold Bonus 🔒</button>` : ''}
                         </div>
                     </div>`;
                 }
