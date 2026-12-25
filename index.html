@@ -2591,7 +2591,7 @@
                         loanPlans = serverDb["SYSTEM_SETTINGS"].loanPlans || loanPlans;
                         // Push offline cashbook entries once online & merged
                         if (localStorage.getItem('opas_cb_dirty') === '1' && navigator.onLine) {
-                            saveDataToCloud("SYSTEM_SETTINGS").then(() => localStorage.removeItem('opas_cb_dirty')).catch(() => {});
+                            saveDataToCloud("SYSTEM_SETTINGS").then(ok => { if (ok) localStorage.removeItem('opas_cb_dirty'); }).catch(() => {});
                         }
                     }
                     document.getElementById('cloud-status').innerText = "☁️ Data Synced!";
@@ -2632,10 +2632,9 @@
                 if (serverDb[mobileNumber]) serverDb[mobileNumber].lastUpdated = Date.now();
                 await localforage.setItem('opas_local_db', serverDb);
                 
-                // 🛡️ ULTRA-SMART FIX: Agar net nahi hai, toh API call block kardo aur locally save karke turant return karo. No App Freezing!
                 if (!navigator.onLine) {
                     document.getElementById('cloud-status').innerText = "⚠️ Saved Locally (Pending Cloud)"; 
-                    return; 
+                    return false; 
                 }
 
                 document.getElementById('cloud-status').innerText = "☁️ Syncing...";
@@ -2658,8 +2657,10 @@
                 if (!response.ok) throw new Error("Server Reject");
 
                 document.getElementById('cloud-status').innerText = "☁️ Data Synced!";
+                return true;
             } catch (error) { 
                 document.getElementById('cloud-status').innerText = "⚠️ Saved Locally (Pending Cloud)"; 
+                return false;
             }
         }
 
@@ -3307,16 +3308,13 @@
                             silentHeadRadar(); // Pehli baar turant check kare
                             
                         } else if (role === 'staff') {
-                            let staff = staffDb[id];
-                            // 🛡️ CRITICAL FIX: Case-Insensitive check to prevent fake deletions
-                            if (!staff) {
-                                let realKey = Object.keys(staffDb).find(k => k.toLowerCase() === id.toLowerCase());
-                                if (realKey) staff = staffDb[realKey];
-                            }
+                            let realKey = getStaffKey(id);
+                            let staff = realKey ? staffDb[realKey] : null;
                             
                             if(staff) {
                                 currentLoggedInRole = 'staff'; 
-                                currentlyLoggedInMobile = id; // 🚀 FIX: Store Staff ID in global session state
+                                currentlyLoggedInMobile = realKey;
+                                localStorage.setItem('opas_sess_id', realKey);
                                 const df = document.getElementById('dashboard-active-branch-select');
                                 const lf = document.getElementById('ledger-active-branch-select');
                                 const sf = document.getElementById('settle-branch-filter'); 
@@ -4640,7 +4638,7 @@
                 if (c && c.status === "Active") {
                     // 🛡️ SECURITY FIX: Cross-Branch Data Leak Prevented!
                     // Agar client ki branch dropdown wali branch se match nahi karti, toh usko search mein aane hi mat do.
-                    if (branch && branch !== "ALL" && c.branch !== branch) return;
+                    if (branch && branch !== "ALL" && !sameStr(c.branch, branch)) return;
 
                     let safeName = (c.name || "").toString().toLowerCase();
                     let safeId = (c.id || "").toString().toLowerCase();
@@ -4648,11 +4646,10 @@
                     let matchesSearch = false;
                     if (searchQ) {
                         if (safeName.includes(searchQ) || safeId.includes(searchQ) || m.includes(searchQ)) matchesSearch = true;
-                        else return; // If search is active and doesn't match, drop it
+                        else return;
                     }
 
-                    // 🌟 BUG FIX 1: Bypass Center filter if Staff is actively typing a name in Search Box!
-                    let matchCentre = matchesSearch ? true : (c.center === center);
+                    let matchCentre = matchesSearch ? true : (!center || sameStr(c.center, center));
                     if (!matchCentre) return;
                     
                     // 🛡️ FUNCTIONAL FIX: Outstanding already includes principal + interest balance
@@ -11369,10 +11366,8 @@
             
             let todayStr = formatSysDate(d);
             // 🛡️ ULTRA-SMART FIX: Agar Admin ne Unpaid Leave approve ki hai, toh bhi Camera Button hamesha hide rehna chahiye!
-            let hasApprovedLeaveToday = false;
-            if (serverDb["SYSTEM_SETTINGS"].leaves) {
-                hasApprovedLeaveToday = serverDb["SYSTEM_SETTINGS"].leaves.some(l => l.staffId === u && l.status === 'Approved' && l.date === todayStr);
-            }
+            let sysLeaves = ensureSystemSettings().leaves || [];
+            let hasApprovedLeaveToday = sysLeaves.some(l => sameStr(l.staffId, u) && l.status === 'Approved' && l.date === todayStr);
 
             if((staff.attendance && staff.attendance[todayStr]) || hasApprovedLeaveToday) {
                 document.getElementById('btn-mark-attendance').classList.add('hidden');
@@ -13500,9 +13495,10 @@
                 if (!cb[branch]) cb[branch] = {};
                 cb[branch][sysDate] = entryObj;
                 serverDb["SYSTEM_SETTINGS"].cashbook = cb;
+                serverDb["SYSTEM_SETTINGS"].lastUpdated = Date.now();
                 await localforage.setItem('opas_local_db', serverDb);
 
-                // 2. Cloud merge + push (safe for multi-branch simultaneous writes)
+                // 2. Cloud merge + push (only marks synced if server genuinely returns 200 OK)
                 let syncedOnline = false;
                 if (navigator.onLine) {
                     try {
@@ -13517,9 +13513,13 @@
                                     serverDb["SYSTEM_SETTINGS"].cashbook = mergeCashbookObjects(cld["SYSTEM_SETTINGS"].cashbook, serverDb["SYSTEM_SETTINGS"].cashbook);
                                 }
                             }
-                            await saveDataToCloud("SYSTEM_SETTINGS");
-                            localStorage.removeItem('opas_cb_dirty');
-                            syncedOnline = true;
+                            const pushed = await saveDataToCloud("SYSTEM_SETTINGS");
+                            if (pushed) {
+                                localStorage.removeItem('opas_cb_dirty');
+                                syncedOnline = true;
+                            } else {
+                                localStorage.setItem('opas_cb_dirty', '1');
+                            }
                         } else {
                             localStorage.setItem('opas_cb_dirty', '1');
                         }
