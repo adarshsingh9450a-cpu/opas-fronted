@@ -504,6 +504,18 @@
                         </div>
                     </div>
 
+                    <!-- Active Clients Ko Total Kitna Bata Hai (Before EMI Deduction) -->
+                    <div class="grid grid-cols-2 gap-2 text-center">
+                        <div class="bg-blue-950/60 border border-blue-500/30 p-2.5 rounded-xl">
+                            <span class="block text-[7px] font-bold text-blue-300 uppercase">Active Bata Hua Loan (Original)</span>
+                            <span class="text-xs font-black text-white" id="ge-active-sanctioned">₹0</span>
+                        </div>
+                        <div class="bg-slate-800/60 border border-slate-700 p-2.5 rounded-xl">
+                            <span class="block text-[7px] font-bold text-slate-400 uppercase">Active Kul Payable (Byaj Sahit)</span>
+                            <span class="text-xs font-black text-amber-300" id="ge-active-total-payable">₹0</span>
+                        </div>
+                    </div>
+
                     <!-- Bank Balance & Bahar Ka Karz (Asli Net Worth Ke Liye) -->
                     <div class="bg-slate-800/50 border border-slate-700 p-3 rounded-2xl space-y-2">
                         <div class="flex justify-between items-center">
@@ -825,8 +837,15 @@
 
                     <!-- Sub Metrics Grid -->
                     <div class="grid grid-cols-2 gap-3">
+                        <div class="col-span-2 glass-card p-4 rounded-3xl border-blue-200 bg-blue-50/40 flex justify-between items-center hover-scale">
+                            <div>
+                                <p class="text-blue-600 font-black uppercase text-[9px]">Active Bata Hua Loan (Original Mool)</p>
+                                <p class="text-[8px] font-bold text-slate-500 mt-0.5" id="head-active-total-payable">Byaj Sahit Kul: ₹0</p>
+                            </div>
+                            <p class="text-xl font-black text-blue-700" id="head-active-sanctioned">₹0</p>
+                        </div>
                         <div class="glass-card p-4 rounded-3xl border-indigo-100 bg-indigo-50/30 text-center hover-scale">
-                            <p class="text-indigo-500 font-bold uppercase text-[9px] mb-1">Capital Deployed</p>
+                            <p class="text-indigo-500 font-bold uppercase text-[9px] mb-1">Remaining Mool (Field)</p>
                             <p class="text-lg font-black text-indigo-700" id="head-capital-deployed">₹0</p>
                         </div>
                         <div class="glass-card p-4 rounded-3xl border-emerald-100 bg-emerald-50/30 text-center hover-scale">
@@ -6742,6 +6761,8 @@
                 if(currentLoggedInRole === 'head') {
                     let totalOut = 0;
                     let capitalDeployed = 0;
+                    let activeSanctionedPrincipal = 0;
+                    let activeTotalPayable = 0;
                     let totalNpa = 0;
                     let expectedToday = 0;
                     let realMonthlyProfit = 0;
@@ -6761,6 +6782,8 @@
                         if(activeFilter === "ALL" || sameStr(c.branch, activeFilter)) {
                             if(c.status === "Active") {
                                 totalOut += (c.outstanding || 0);
+                                activeSanctionedPrincipal += (Number(c.principal) || 0);
+                                activeTotalPayable += (Number(c.totalPayable) || 0);
                                 totalNpa += (c.overdue || 0);
                                 
                                 // Exact Capital in Field (Mool)
@@ -6807,6 +6830,8 @@
                     let collectionEfficiency = rawEfficiency.toFixed(1);
 
                     setHtmlSafe('head-total-outstanding', `₹${totalOut.toLocaleString('en-IN')}`);
+                    setHtmlSafe('head-active-sanctioned', `₹${Math.round(activeSanctionedPrincipal).toLocaleString('en-IN')}`);
+                    setHtmlSafe('head-active-total-payable', `Byaj Sahit Kul: ₹${Math.round(activeTotalPayable).toLocaleString('en-IN')}`);
                     setHtmlSafe('head-capital-deployed', `₹${Math.round(capitalDeployed).toLocaleString('en-IN')}`);
 
                     // Separate Company Asli Net Worth = Asli Mool + Office Cash + Bank/Assets - Bahar Ka Karz
@@ -14476,7 +14501,7 @@
 
                 // 1. LIVE DATABASE SCAN — ZERO GUESSWORK
                 let activeOutstanding = 0, principalInField = 0, totalOd = 0;
-                let roiWeighted = 0, insSum = 0, cycleWeighted = 0, principalSum = 0, activeCount = 0;
+                let roiWeighted = 0, insSum = 0, cycleWeighted = 0, principalSum = 0, totalPayableSum = 0, activeCount = 0;
                 let planMix = {}, centreMap = {}, referralCounts = {}, goldmine = [];
 
                 Object.keys(serverDb).forEach(m => {
@@ -14507,6 +14532,7 @@
                         else principalInField += out;
                         totalOd += od;
                         principalSum += prin;
+                        totalPayableSum += totPay;
                         roiWeighted += roi * prin;
                         insSum += ins;
                         cycleWeighted += cycleW * prin;
@@ -14647,6 +14673,8 @@
                 setHtmlSafe('ge-real-principal', formatINRCompact(principalInField));
                 setHtmlSafe('ge-real-interest', formatINRCompact(pendingInterestInField));
                 setHtmlSafe('ge-safe-networth', formatINRCompact(safeNetWorth));
+                setHtmlSafe('ge-active-sanctioned', formatINRCompact(principalSum));
+                setHtmlSafe('ge-active-total-payable', formatINRCompact(totalPayableSum));
                 setHtmlSafe('ge-exact-time', durInfo.text);
                 setHtmlSafe('ge-target-date', durInfo.dateStr);
                 setHtmlSafe('ge-req-daily-disb', `₹${recommendedDailyDisb.toLocaleString('en-IN')}`);
