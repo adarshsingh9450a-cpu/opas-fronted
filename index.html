@@ -474,17 +474,17 @@
                         <span id="ge-active-clients-pill" class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[9px] font-black px-2.5 py-1 rounded-lg">0 Active Clients</span>
                     </div>
 
-                    <!-- Real Breakdown from Database -->
+                    <!-- 2 ALAG CARDS: TOTAL OUTSTANDING vs COMPANY ASLI NET WORTH -->
                     <div class="grid grid-cols-2 gap-2.5">
-                        <div class="bg-slate-800/90 p-3 rounded-2xl border border-slate-700">
-                            <span class="block text-[8px] font-bold text-slate-400 uppercase">Abhi Ki Asli Net Worth</span>
-                            <span class="text-lg font-black text-white" id="ge-curr-val">₹0</span>
-                            <span class="block text-[8px] text-emerald-400 font-bold mt-0.5" id="ge-curr-aum">Baaki: ₹0 + Cash: ₹0</span>
+                        <div class="bg-indigo-950/80 p-3 rounded-2xl border border-indigo-500/40">
+                            <span class="block text-[8px] font-black text-indigo-300 uppercase">📦 Total Outstanding</span>
+                            <span class="text-lg font-black text-white" id="ge-curr-outstanding">₹0</span>
+                            <span class="block text-[8px] text-indigo-200 font-bold mt-0.5" id="ge-curr-out-sub">Mool: ₹0 + Byaj: ₹0</span>
                         </div>
-                        <div class="bg-emerald-950/60 p-3 rounded-2xl border border-emerald-500/40">
-                            <span class="block text-[8px] font-bold text-emerald-300 uppercase">Aapka Target</span>
-                            <span class="text-lg font-black text-emerald-300" id="ge-target-val-lbl">₹2.00 Cr</span>
-                            <span class="block text-[8px] text-cyan-300 font-bold mt-0.5" id="ge-target-aum-lbl">Baaki Gap: ₹0</span>
+                        <div class="bg-emerald-950/80 p-3 rounded-2xl border border-emerald-500/40">
+                            <span class="block text-[8px] font-black text-emerald-300 uppercase">🏛️ Asli Net Worth</span>
+                            <span class="text-lg font-black text-emerald-300" id="ge-curr-val">₹0</span>
+                            <span class="block text-[8px] text-cyan-300 font-bold mt-0.5" id="ge-curr-aum">Assets: ₹0 − Karz: ₹0</span>
                         </div>
                     </div>
 
@@ -495,13 +495,40 @@
                             <span class="text-[11px] font-black text-white" id="ge-real-principal">₹0</span>
                         </div>
                         <div class="bg-slate-800/60 border border-slate-700 p-2 rounded-xl">
-                            <span class="block text-[7px] font-bold text-slate-400 uppercase">Bacha Byaj</span>
+                            <span class="block text-[7px] font-bold text-slate-400 uppercase">Bacha Byaj (Future)</span>
                             <span class="text-[11px] font-black text-cyan-300" id="ge-real-interest">₹0</span>
                         </div>
                         <div class="bg-slate-800/60 border border-slate-700 p-2 rounded-xl">
                             <span class="block text-[7px] font-bold text-slate-400 uppercase">Safe Net Worth</span>
                             <span class="text-[11px] font-black text-emerald-400" id="ge-safe-networth">₹0</span>
                         </div>
+                    </div>
+
+                    <!-- Bank Balance & Bahar Ka Karz (Asli Net Worth Ke Liye) -->
+                    <div class="bg-slate-800/50 border border-slate-700 p-3 rounded-2xl space-y-2">
+                        <div class="flex justify-between items-center">
+                            <span class="text-[8px] font-black text-slate-300 uppercase tracking-widest">🏦 Net Worth Balance Sheet (Optional)</span>
+                            <button type="button" onclick="saveNetWorthBalanceSheet()" class="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-black px-2.5 py-1 rounded-lg text-[8px] uppercase">💾 Save</button>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-[7px] font-bold text-emerald-300 uppercase mb-1">Bank Balance + Assets (₹)</label>
+                                <input type="number" id="ge-bs-bank" min="0" value="0" oninput="renderGrowthEngine()" placeholder="0" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-black text-emerald-300 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-[7px] font-bold text-rose-300 uppercase mb-1">Bahar Ka Karz / Loan (₹)</label>
+                                <input type="number" id="ge-bs-debt" min="0" value="0" oninput="renderGrowthEngine()" placeholder="0" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-black text-rose-300 focus:outline-none">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Selected Outstanding Target Banner -->
+                    <div class="bg-slate-800/70 border border-cyan-500/30 px-3.5 py-2.5 rounded-2xl flex justify-between items-center">
+                        <div>
+                            <span class="block text-[8px] font-bold text-cyan-300 uppercase">🎯 Total Outstanding Target</span>
+                            <span class="text-[9px] font-bold text-slate-400" id="ge-target-aum-lbl">Baaki Gap: ₹0</span>
+                        </div>
+                        <span class="text-lg font-black text-cyan-300" id="ge-target-val-lbl">₹2.00 Cr</span>
                     </div>
 
                     <!-- Target Selector (Direct Real Rupees, No 2x Confusion) -->
@@ -518,8 +545,22 @@
                             <label class="text-[9px] font-black text-slate-400 uppercase shrink-0">Target (Lakhs ₹):</label>
                             <input type="number" id="ge-target-lakhs" value="200" min="10" max="50000" oninput="document.getElementById('ge-target-slider').value=Math.min(2500, this.value||10); renderGrowthEngine();" class="flex-1 bg-slate-900 border border-emerald-500/40 rounded-lg px-3 py-2 text-xs font-black text-emerald-300 focus:outline-none">
                         </div>
-                        <input type="range" id="ge-target-slider" min="50" max="2500" step="25" value="200" oninput="document.getElementById('ge-target-lakhs').value=this.value; renderGrowthEngine();" class="w-full accent-emerald-400">
+                                               <input type="range" id="ge-target-slider" min="50" max="2500" step="25" value="200" oninput="document.getElementById('ge-target-lakhs').value=this.value; renderGrowthEngine();" class="w-full accent-emerald-400">
+                        <div class="pt-2 border-t border-slate-700/60">
+                            <label class="text-[8px] font-black text-cyan-300 uppercase tracking-widest block mb-1.5">⏱️ Kitne Time Mein Pahuchna Hai?</label>
+                            <div class="grid grid-cols-3 gap-1.5">
+                                <button type="button" onclick="setGrowthTargetMonths(0)" data-ge-mo="0" class="ge-mo-btn bg-emerald-500 text-slate-950 text-[9px] font-black py-1.5 rounded-lg">Auto (Apna Cash)</button>
+                                <button type="button" onclick="setGrowthTargetMonths(3)" data-ge-mo="3" class="ge-mo-btn bg-slate-800 text-slate-200 text-[9px] font-black py-1.5 rounded-lg border border-slate-700">3 Mahine</button>
+                                <button type="button" onclick="setGrowthTargetMonths(6)" data-ge-mo="6" class="ge-mo-btn bg-slate-800 text-slate-200 text-[9px] font-black py-1.5 rounded-lg border border-slate-700">6 Mahine</button>
+                                <button type="button" onclick="setGrowthTargetMonths(9)" data-ge-mo="9" class="ge-mo-btn bg-slate-800 text-slate-200 text-[9px] font-black py-1.5 rounded-lg border border-slate-700">9 Mahine</button>
+                                <button type="button" onclick="setGrowthTargetMonths(12)" data-ge-mo="12" class="ge-mo-btn bg-slate-800 text-slate-200 text-[9px] font-black py-1.5 rounded-lg border border-slate-700">12 Mahine</button>
+                                <button type="button" onclick="setGrowthTargetMonths(18)" data-ge-mo="18" class="ge-mo-btn bg-slate-800 text-slate-200 text-[9px] font-black py-1.5 rounded-lg border border-slate-700">18 Mahine</button>
+                            </div>
+                            <input type="hidden" id="ge-target-months" value="0">
+                            <p id="ge-fund-needed-pill" class="text-[8px] font-black text-emerald-300 mt-2 text-center"></p>
+                        </div>
                     </div>
+
 
                     <!-- Exact Time, Clients & Daily Disbursal Result -->
                     <div class="bg-gradient-to-r from-indigo-950 to-slate-900 border border-indigo-500/40 p-4 rounded-2xl space-y-3">
@@ -558,8 +599,8 @@
                     <h3 class="text-[10px] text-cyan-400 font-black uppercase tracking-widest border-b border-slate-800 pb-2">2. Speed Check (Badal Kar Dekhein)</h3>
                     <div class="grid grid-cols-2 gap-3 text-[9px]">
                         <div>
-                            <div class="flex justify-between font-bold text-slate-300 mb-1"><span>Wapas Loan %</span><span id="ge-lbl-reinv" class="text-emerald-400">95%</span></div>
-                            <input type="range" id="ge-sim-reinv" min="50" max="100" value="95" oninput="document.getElementById('ge-lbl-reinv').innerText=this.value+'%'; renderGrowthEngine();" class="w-full accent-emerald-400">
+                            <div class="flex justify-between font-bold text-slate-300 mb-1"><span>Wapas Loan %</span><span id="ge-lbl-reinv" class="text-emerald-400">100%</span></div>
+                            <input type="range" id="ge-sim-reinv" min="50" max="100" value="100" oninput="document.getElementById('ge-lbl-reinv').innerText=this.value+'%'; renderGrowthEngine();" class="w-full accent-emerald-400">
                         </div>
                         <div>
                             <div class="flex justify-between font-bold text-slate-300 mb-1"><span>Naya Paisa/Mahina</span><span id="ge-lbl-fund" class="text-cyan-400">₹0</span></div>
@@ -754,12 +795,23 @@
                             <div class="absolute -top-10 -right-10 w-32 h-32 bg-white/10 rounded-full blur-2xl animate-pulse"></div>
                             <div class="relative z-10 flex justify-between items-end">
                                 <div>
-                                    <p class="text-[10px] text-purple-300 font-black uppercase mb-1">Total Active Outstanding</p>
+                                    <p class="text-[10px] text-purple-300 font-black uppercase mb-1">Total Active Outstanding (Loan Book)</p>
                                     <h3 class="text-4xl font-black mt-1 text-white" id="head-total-outstanding">₹0</h3>
                                     <div class="mt-3 inline-block bg-white/10 border border-white/20 px-3 py-1.5 rounded-lg backdrop-blur-sm">
                                         <p class="text-[9px] text-emerald-300 font-black uppercase" id="head-monthly-profit">Projected Monthly Profit: ₹0</p>
                                     </div>
                                 </div>
+                            </div>
+                        </div>
+                        <div onclick="routePanelSection('growth-engine')" class="bg-gradient-to-br from-emerald-950 via-teal-900 to-slate-900 text-white p-5 rounded-3xl shadow-lg border border-emerald-500/30 relative overflow-hidden hover-scale cursor-pointer">
+                            <div class="absolute -top-8 -right-8 w-28 h-28 bg-emerald-400/20 rounded-full blur-2xl"></div>
+                            <div class="relative z-10 flex justify-between items-start">
+                                <div>
+                                    <p class="text-[10px] text-emerald-300 font-black uppercase mb-1">🏛️ Company Asli Net Worth (Equity)</p>
+                                    <h3 class="text-3xl font-black mt-1 text-white" id="head-real-networth">₹0</h3>
+                                    <p class="text-[9px] text-emerald-200/90 font-bold mt-1.5" id="head-networth-breakdown">Asli Mool + Office Cash + Bank − Karz</p>
+                                </div>
+                                <span class="text-[8px] font-black uppercase bg-white/10 border border-white/20 px-2.5 py-1 rounded-lg text-emerald-300">Edit Bank/Karz →</span>
                             </div>
                         </div>
                         <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white p-5 rounded-3xl shadow-lg relative overflow-hidden hover-scale">
@@ -2800,6 +2852,11 @@
                             let lGp = serverDb["SYSTEM_SETTINGS"].growthPlan;
                             if (!lGp || (cGp.updatedAt || 0) >= (lGp.updatedAt || 0)) serverDb["SYSTEM_SETTINGS"].growthPlan = cGp;
                         }
+                        if (cloudData["SYSTEM_SETTINGS"].balanceSheet) {
+                            let cBs = cloudData["SYSTEM_SETTINGS"].balanceSheet;
+                            let lBs = serverDb["SYSTEM_SETTINGS"].balanceSheet;
+                            if (!lBs || (cBs.updatedAt || 0) >= (lBs.updatedAt || 0)) serverDb["SYSTEM_SETTINGS"].balanceSheet = cBs;
+                        }
                         if (cloudData["SYSTEM_SETTINGS"].allowStaffEdit !== undefined) serverDb["SYSTEM_SETTINGS"].allowStaffEdit = cloudData["SYSTEM_SETTINGS"].allowStaffEdit;
                         if (cloudData["SYSTEM_SETTINGS"].hidePostingTracker !== undefined) serverDb["SYSTEM_SETTINGS"].hidePostingTracker = cloudData["SYSTEM_SETTINGS"].hidePostingTracker;
                         if (cloudData["SYSTEM_SETTINGS"].cashbook || serverDb["SYSTEM_SETTINGS"].cashbook) {
@@ -2823,6 +2880,7 @@
             let leaves = serverDb["SYSTEM_SETTINGS"].leaves || [];
             let allowBind = serverDb["SYSTEM_SETTINGS"].allowStaffBinding || false;
             let savedGrowthPlan = serverDb["SYSTEM_SETTINGS"].growthPlan || null;
+            let savedBalanceSheet = serverDb["SYSTEM_SETTINGS"].balanceSheet || { bankAssets: 0, liabilities: 0, updatedAt: 0 };
             let allowEdit = serverDb["SYSTEM_SETTINGS"].allowStaffEdit || false;
             let hideTracker = serverDb["SYSTEM_SETTINGS"].hidePostingTracker || false;
             let cbStore = serverDb["SYSTEM_SETTINGS"].cashbook || {};
@@ -2830,7 +2888,7 @@
             serverDb["SYSTEM_SETTINGS"] = { 
                 branches: branchList, centres: centreList, staff: staffDb, loanPlans: loanPlans, 
                 branchCoords: serverDb["SYSTEM_SETTINGS"].branchCoords, companyUpi: currentUpi,
-                bonusConfig: bConfig, branchStats: bStats, leaves: leaves, allowStaffBinding: allowBind, growthPlan: savedGrowthPlan,
+                bonusConfig: bConfig, branchStats: bStats, leaves: leaves, allowStaffBinding: allowBind, growthPlan: savedGrowthPlan, balanceSheet: savedBalanceSheet,
                 allowStaffEdit: allowEdit, hidePostingTracker: hideTracker, cashbook: cbStore, lastUpdated: Date.now()
             };
             await saveDataToCloud("SYSTEM_SETTINGS");
@@ -6750,6 +6808,25 @@
 
                     setHtmlSafe('head-total-outstanding', `₹${totalOut.toLocaleString('en-IN')}`);
                     setHtmlSafe('head-capital-deployed', `₹${Math.round(capitalDeployed).toLocaleString('en-IN')}`);
+
+                    // Separate Company Asli Net Worth = Asli Mool + Office Cash + Bank/Assets - Bahar Ka Karz
+                    let headSys = ensureSystemSettings();
+                    let cbMapH = headSys.cashbook || {};
+                    let headOfficeCash = 0;
+                    Object.keys(cbMapH).forEach(bName => {
+                        if (activeFilter !== "ALL" && !sameStr(bName, activeFilter)) return;
+                        let bObj = cbMapH[bName] || {};
+                        let dKeys = Object.keys(bObj).filter(dk => bObj[dk] && !bObj[dk].deleted).sort((a, b) => parseSysDate(b) - parseSysDate(a));
+                        if (dKeys.length > 0) headOfficeCash += Math.max(0, Number(bObj[dKeys[0]].closingBalance) || 0);
+                    });
+                    let bsH = headSys.balanceSheet || { bankAssets: 0, liabilities: 0 };
+                    let headBank = activeFilter === "ALL" ? (Number(bsH.bankAssets) || 0) : 0;
+                    let headDebt = activeFilter === "ALL" ? (Number(bsH.liabilities) || 0) : 0;
+                    let headNetWorth = Math.round(capitalDeployed) + headOfficeCash + headBank - headDebt;
+                    setHtmlSafe('head-real-networth', `${headNetWorth < 0 ? '-' : ''}₹${Math.abs(headNetWorth).toLocaleString('en-IN')}`);
+                    setHtmlSafe('head-networth-breakdown', activeFilter === "ALL"
+                        ? `Mool ₹${Math.round(capitalDeployed).toLocaleString('en-IN')} + Cash ₹${headOfficeCash.toLocaleString('en-IN')} + Bank ₹${headBank.toLocaleString('en-IN')} − Karz ₹${headDebt.toLocaleString('en-IN')}`
+                        : `Branch Mool ₹${Math.round(capitalDeployed).toLocaleString('en-IN')} + Branch Cash ₹${headOfficeCash.toLocaleString('en-IN')}`);
                     setHtmlSafe('head-monthly-profit', `Projected Monthly Profit: ₹${Math.round(realMonthlyProfit).toLocaleString('en-IN')}`);
                     
                     let cashflowSign = netCashflow >= 0 ? "+" : "-";
@@ -13937,8 +14014,9 @@
                 sys.growthPlan = {
                     enabled: false,
                     targetLakhs: 200,
+                    targetMonths: 0,
                     dailyDisbursalTarget: 0,
-                    reinvestPct: 95,
+                    reinvestPct: 100,
                     monthlyFreshFund: 0,
                     startDate: formatSysDate(new Date()),
                     updatedAt: 0
@@ -14262,6 +14340,18 @@
             renderGrowthEngine();
         }
 
+        function setGrowthTargetMonths(mo) {
+            let el = document.getElementById('ge-target-months');
+            if (el) el.value = mo;
+            document.querySelectorAll('.ge-mo-btn').forEach(b => {
+                let isSel = parseInt(b.getAttribute('data-ge-mo')) === mo;
+                b.className = isSel
+                    ? 'ge-mo-btn bg-emerald-500 text-slate-950 text-[9px] font-black py-1.5 rounded-lg shadow-sm'
+                    : 'ge-mo-btn bg-slate-800 text-slate-200 text-[9px] font-black py-1.5 rounded-lg border border-slate-700';
+            });
+            renderGrowthEngine();
+        }
+
         function initGrowthEngineInputs() {
             let gp = getGrowthPlanConfig();
             let inp = document.getElementById('ge-target-lakhs');
@@ -14271,16 +14361,39 @@
 
             if (inp) inp.value = gp.targetLakhs || 200;
             if (sld) sld.value = Math.min(2500, gp.targetLakhs || 200);
-            if (reinv) { reinv.value = gp.reinvestPct || 95; setHtmlSafe('ge-lbl-reinv', (gp.reinvestPct || 95) + '%'); }
+            let defReinv = gp.enabled ? (gp.reinvestPct || 100) : 100;
+            if (reinv) { reinv.value = defReinv; setHtmlSafe('ge-lbl-reinv', defReinv + '%'); }
             if (fund) { fund.value = gp.monthlyFreshFund || 0; setHtmlSafe('ge-lbl-fund', '₹' + Number(gp.monthlyFreshFund || 0).toLocaleString('en-IN')); }
+            let bs = ensureSystemSettings().balanceSheet || { bankAssets: 0, liabilities: 0 };
+            let bsBank = document.getElementById('ge-bs-bank');
+            let bsDebt = document.getElementById('ge-bs-debt');
+            if (bsBank) bsBank.value = bs.bankAssets || 0;
+            if (bsDebt) bsDebt.value = bs.liabilities || 0;
+            setGrowthTargetMonths(gp.targetMonths || 0);
             window.geNpaTouched = false;
         }
 
-        // Pure Database-Anchored Compounding (Day-1 matches actual DB 30-day average collection!)
-        function simulateDaysToNetWorth(startAum, officeCash, targetNetWorth, realDailyColRate, avgRoi, monthlyOpex, reinvestPct, monthlyFreshFund, currentParPct, simNpaPct) {
+        async function saveNetWorthBalanceSheet() {
+            if (currentLoggedInRole !== 'head') return;
+            let bankAssets = Math.max(0, Math.round(parseFloat(getSafeValue('ge-bs-bank')) || 0));
+            let liabilities = Math.max(0, Math.round(parseFloat(getSafeValue('ge-bs-debt')) || 0));
+            let sys = ensureSystemSettings();
+            sys.balanceSheet = { bankAssets, liabilities, updatedAt: Date.now() };
+            await localforage.setItem('opas_local_db', serverDb);
+            try { await saveSystemSettings(); } catch (e) { await saveDataToCloud("SYSTEM_SETTINGS"); }
+            renderGrowthEngine();
+            refreshHeadDashboardStats();
+            showNotification('Balance Sheet Saved ✅', `Bank ₹${bankAssets.toLocaleString('en-IN')} | Karz ₹${liabilities.toLocaleString('en-IN')}`, '🏛️');
+        }
+
+        // Exact Microfinance Compounding (Includes Upfront Insurance Deduction — Net Cash Out = Principal * (1 - insRate))
+        function simulateDaysToNetWorth(startAum, officeCash, targetNetWorth, realDailyColRate, avgRoi, avgInsPct, monthlyOpex, reinvestPct, monthlyFreshFund, currentParPct, simNpaPct) {
+            let insRate = Math.min(0.15, Math.max(0, (Number(avgInsPct) || 0) / 100));
+            let netDisbDiv = Math.max(0.85, 1 - insRate);
             let currentNet = startAum + officeCash;
             if (currentNet >= targetNetWorth) {
-                return { reached: true, workingDays: 0, day1Disb: Math.round(((startAum * realDailyColRate) * (reinvestPct / 100)) / 500) * 500 };
+                let d1 = Math.max(0, ((startAum * realDailyColRate) - (monthlyOpex / 26)) * (reinvestPct / 100)) / netDisbDiv;
+                return { reached: true, workingDays: 0, day1Disb: Math.round(d1 / 500) * 500 };
             }
             if (startAum <= 0 && monthlyFreshFund <= 0) {
                 return { reached: false, stalled: true, workingDays: -1, day1Disb: 0 };
@@ -14292,11 +14405,13 @@
             let npaAdj = (100 - simNpaPct) / Math.max(1, 100 - currentParPct);
             let simAum = startAum;
             let day1Disb = 0;
-            let maxWorkingDays = 3120; // 10 yrs cap
+            let maxWorkingDays = 3120;
 
             for (let d = 1; d <= maxWorkingDays; d++) {
                 let dailyCol = simAum * realDailyColRate * npaAdj;
-                let dailyDisb = Math.max(0, (dailyCol - dailyOpex) * (reinvestPct / 100) + dailyFresh);
+                let cashForLoans = Math.max(0, (dailyCol - dailyOpex) * (reinvestPct / 100) + dailyFresh);
+                // Upfront insurance stays with company, so same cash disburses Principal = cash / (1 - insRate)
+                let dailyDisb = cashForLoans / netDisbDiv;
                 if (d === 1) day1Disb = dailyDisb;
 
                 let nextAum = simAum - dailyCol + (dailyDisb * (1 + r));
@@ -14309,6 +14424,32 @@
                 }
             }
             return { reached: false, stalled: false, workingDays: maxWorkingDays, day1Disb };
+        }
+
+        // Exact Binary Search Solver: Given desired Months (e.g. 6 Mo), calculate exact Daily Disbursal & Extra Fund needed
+        function solveForDesiredMonths(targetMonths, startAum, officeCash, targetNetWorth, realDailyColRate, avgRoi, avgInsPct, monthlyOpex, reinvestPct, baseFreshFund, currentParPct, simNpaPct) {
+            let organic = simulateDaysToNetWorth(startAum, officeCash, targetNetWorth, realDailyColRate, avgRoi, avgInsPct, monthlyOpex, reinvestPct, baseFreshFund, currentParPct, simNpaPct);
+            if (!targetMonths || targetMonths <= 0) {
+                return { ...organic, extraFundNeededMonthly: 0, extraFundNeededTotal: 0, organicDays: organic.workingDays };
+            }
+            let desiredWorkingDays = Math.max(15, Math.round(targetMonths * 26));
+            if (organic.reached && organic.workingDays <= desiredWorkingDays) {
+                return { ...organic, extraFundNeededMonthly: 0, extraFundNeededTotal: 0, organicDays: organic.workingDays, alreadyFaster: true };
+            }
+
+            let gap = Math.max(100000, targetNetWorth - (startAum + officeCash));
+            let lo = baseFreshFund;
+            let hi = baseFreshFund + (gap / Math.max(1, targetMonths)) * 2;
+            for (let iter = 0; iter < 32; iter++) {
+                let mid = (lo + hi) / 2;
+                let test = simulateDaysToNetWorth(startAum, officeCash, targetNetWorth, realDailyColRate, avgRoi, avgInsPct, monthlyOpex, reinvestPct, mid, currentParPct, simNpaPct);
+                if (test.reached && test.workingDays <= desiredWorkingDays) hi = mid;
+                else lo = mid;
+            }
+            let reqMonthlyFund = Math.ceil(hi / 5000) * 5000;
+            let solved = simulateDaysToNetWorth(startAum, officeCash, targetNetWorth, realDailyColRate, avgRoi, avgInsPct, monthlyOpex, reinvestPct, reqMonthlyFund, currentParPct, simNpaPct);
+            let extraMonthly = Math.max(0, reqMonthlyFund - baseFreshFund);
+            return { ...solved, extraFundNeededMonthly: extraMonthly, extraFundNeededTotal: Math.round(extraMonthly * targetMonths), organicDays: organic.workingDays };
         }
 
         function formatWorkingDaysDuration(workingDays) {
@@ -14335,7 +14476,7 @@
 
                 // 1. LIVE DATABASE SCAN — ZERO GUESSWORK
                 let activeOutstanding = 0, principalInField = 0, totalOd = 0;
-                let roiWeighted = 0, cycleWeighted = 0, principalSum = 0, activeCount = 0;
+                let roiWeighted = 0, insSum = 0, cycleWeighted = 0, principalSum = 0, activeCount = 0;
                 let planMix = {}, centreMap = {}, referralCounts = {}, goldmine = [];
 
                 Object.keys(serverDb).forEach(m => {
@@ -14354,7 +14495,9 @@
                         let od = Number(c.overdue) || 0;
                         let prin = Number(c.principal) || 0;
                         let totPay = Number(c.totalPayable) || 0;
-                        let roi = Number(c.roi) || 0;
+                        // Real effective interest directly from client's actual totalPayable & principal
+                        let roi = (prin > 0 && totPay > prin) ? (((totPay - prin) / prin) * 100) : (Number(c.roi) || 0);
+                        let ins = Number(c.insuranceAmt) || 0;
                         let dur = Number(c.duration) || 1;
                         let isWeekly = (c.planType || 'daily').includes('weekly');
                         let cycleW = isWeekly ? dur * 6 : dur;
@@ -14365,6 +14508,7 @@
                         totalOd += od;
                         principalSum += prin;
                         roiWeighted += roi * prin;
+                        insSum += ins;
                         cycleWeighted += cycleW * prin;
 
                         let pKey = c.planName || (isWeekly ? 'Weekly' : 'Daily');
@@ -14393,6 +14537,7 @@
 
                 let pendingInterestInField = Math.max(0, activeOutstanding - principalInField);
                 let avgRoi = principalSum > 0 ? (roiWeighted / principalSum) : 0;
+                let avgInsPct = principalSum > 0 ? ((insSum / principalSum) * 100) : 0;
                 let avgCycleDays = principalSum > 0 ? (cycleWeighted / principalSum) : 100;
                 let avgTicket = activeCount > 0 ? Math.round(principalSum / activeCount) : 0;
                 let avgOutPerClient = activeCount > 0 ? Math.round(activeOutstanding / activeCount) : 0;
@@ -14434,9 +14579,17 @@
                     if (latestDates.length > 0) totalOfficeCash += Math.max(0, Number(bCb[latestDates[0]].closingBalance) || 0);
                 });
 
-                // 100% REAL NET WORTH (Active Field Outstanding + Office Cash)
-                let currentNetWorth = activeOutstanding + totalOfficeCash;
-                let safeNetWorth = Math.max(0, (activeOutstanding - totalOd) + totalOfficeCash);
+                // 100% SEPARATE ACCOUNTING:
+                // 1) Total Active Outstanding = Asli Mool + Bacha Byaj (Loan Book)
+                // 2) Company Asli Net Worth   = (Asli Mool + Office Cash + Bank/Assets) - Bahar Ka Karz
+                let bsSaved = ensureSystemSettings().balanceSheet || { bankAssets: 0, liabilities: 0 };
+                let bsBankEl = document.getElementById('ge-bs-bank');
+                let bsDebtEl = document.getElementById('ge-bs-debt');
+                let bankAssets = bsBankEl ? Math.max(0, parseFloat(bsBankEl.value) || 0) : (Number(bsSaved.bankAssets) || 0);
+                let liabilities = bsDebtEl ? Math.max(0, parseFloat(bsDebtEl.value) || 0) : (Number(bsSaved.liabilities) || 0);
+                let totalAssetsReal = Math.round(principalInField) + totalOfficeCash + bankAssets;
+                let currentNetWorth = totalAssetsReal - liabilities;
+                let safeNetWorth = Math.max(0, Math.round(principalInField - totalOd) + totalOfficeCash + bankAssets - liabilities);
 
                 if (!window.geNpaTouched) {
                     let npaEl = document.getElementById('ge-sim-npa');
@@ -14446,8 +14599,9 @@
                 }
 
                 let targetLakhs = Math.max(10, parseFloat(getSafeValue('ge-target-lakhs')) || 200);
+                let targetMonths = parseInt(getSafeValue('ge-target-months')) || 0;
                 let targetNetWorth = targetLakhs * 100000;
-                let reinvestPct = parseFloat(getSafeValue('ge-sim-reinv')) || 95;
+                let reinvestPct = parseFloat(getSafeValue('ge-sim-reinv')) || 100;
                 let monthlyFreshFund = parseFloat(getSafeValue('ge-sim-fund')) || 0;
                 let simNpaPct = parseFloat(getSafeValue('ge-sim-npa'));
                 if (isNaN(simNpaPct)) simNpaPct = currentParPct;
@@ -14459,8 +14613,9 @@
                     ? (totalAvgDailyCol / activeOutstanding)
                     : (avgCycleDays > 0 ? 1 / avgCycleDays : 0);
 
-                let sim = simulateDaysToNetWorth(activeOutstanding, totalOfficeCash, targetNetWorth, realDailyColRate, avgRoi, simOpex, reinvestPct, monthlyFreshFund, currentParPct, simNpaPct);
-                let simZeroNpa = simulateDaysToNetWorth(activeOutstanding, totalOfficeCash, targetNetWorth, realDailyColRate, avgRoi, simOpex, reinvestPct, monthlyFreshFund, currentParPct, 0);
+                // Target tracks Total Active Outstanding (Loan Book: e.g. ₹1.11 Cr -> ₹2.00 Cr)
+                let sim = solveForDesiredMonths(targetMonths, activeOutstanding, 0, targetNetWorth, realDailyColRate, avgRoi, avgInsPct, simOpex, reinvestPct, monthlyFreshFund, currentParPct, simNpaPct);
+                let simZeroNpa = simulateDaysToNetWorth(activeOutstanding, 0, targetNetWorth, realDailyColRate, avgRoi, avgInsPct, simOpex, reinvestPct, monthlyFreshFund + (sim.extraFundNeededMonthly || 0), currentParPct, 0);
 
                 let durInfo = formatWorkingDaysDuration(sim.workingDays);
                 let recommendedDailyDisb = Math.max(0, Math.round((sim.day1Disb || 0) / 500) * 500);
@@ -14468,14 +14623,27 @@
                 let reqTotalClients = avgOutPerClient > 0 ? Math.ceil(targetNetWorth / avgOutPerClient) : 0;
                 let extraClientsNeeded = Math.max(0, reqTotalClients - activeCount);
 
-                window.geLastCalculated = { targetLakhs, recommendedDailyDisb, reinvestPct, monthlyFreshFund };
+                let fundPill = document.getElementById('ge-fund-needed-pill');
+                if (fundPill) {
+                    if (targetMonths > 0 && sim.extraFundNeededMonthly > 0) {
+                        fundPill.innerText = `⚡ ${targetMonths} Mahine ke liye +${formatINRCompact(sim.extraFundNeededMonthly)}/Mahina extra fund chahiye (Avg Byaj ${avgRoi.toFixed(1)}% + Ins ${avgInsPct.toFixed(1)}%)`;
+                        fundPill.className = 'text-[8px] font-black text-amber-300 mt-2 text-center';
+                    } else {
+                        fundPill.innerText = `✅ Apne Paiso Se Ho Jayega (0 Extra Fund) • Live Avg Byaj ${avgRoi.toFixed(1)}% + Ins ${avgInsPct.toFixed(1)}%`;
+                        fundPill.className = 'text-[8px] font-black text-emerald-300 mt-2 text-center';
+                    }
+                }
 
-                // Bind Section 1 (Asli Net Worth)
+                window.geLastCalculated = { targetLakhs, targetMonths, recommendedDailyDisb, reinvestPct, monthlyFreshFund: monthlyFreshFund + (sim.extraFundNeededMonthly || 0) };
+
+                // Bind Section 1 (Separate Total Outstanding & Company Asli Net Worth)
                 setHtmlSafe('ge-active-clients-pill', `${activeCount.toLocaleString('en-IN')} Active Clients`);
+                setHtmlSafe('ge-curr-outstanding', formatINRCompact(activeOutstanding));
+                setHtmlSafe('ge-curr-out-sub', `Mool: ${formatINRCompact(principalInField)} + Byaj: ${formatINRCompact(pendingInterestInField)}`);
                 setHtmlSafe('ge-curr-val', formatINRCompact(currentNetWorth));
-                setHtmlSafe('ge-curr-aum', `Baaki: ${formatINRCompact(activeOutstanding)} + Cash: ${formatINRCompact(totalOfficeCash)}`);
+                setHtmlSafe('ge-curr-aum', `Assets: ${formatINRCompact(totalAssetsReal)} − Karz: ${formatINRCompact(liabilities)}`);
                 setHtmlSafe('ge-target-val-lbl', formatINRCompact(targetNetWorth));
-                setHtmlSafe('ge-target-aum-lbl', `Gap: ${formatINRCompact(Math.max(0, targetNetWorth - currentNetWorth))}`);
+                setHtmlSafe('ge-target-aum-lbl', `Outstanding Gap: ${formatINRCompact(Math.max(0, targetNetWorth - activeOutstanding))}`);
                 setHtmlSafe('ge-real-principal', formatINRCompact(principalInField));
                 setHtmlSafe('ge-real-interest', formatINRCompact(pendingInterestInField));
                 setHtmlSafe('ge-safe-networth', formatINRCompact(safeNetWorth));
@@ -14595,16 +14763,16 @@
                 }).join('');
                 document.getElementById('ge-goldmine-zone').innerHTML = goldHtml || `<p class="text-[9px] text-slate-500 text-center py-3">Agle 15 din mein koi loan khatam nahi ho raha.</p>`;
 
-                // Bind Section 9 (Crores Tak Ka Safar — 100% Real Net Worth)
+                // Bind Section 9 (Crores Tak Ka Safar — Total Active Outstanding)
                 let milestones = [50, 100, 150, 200, 300, 500, 1000, 2500];
                 document.getElementById('ge-milestones-zone').innerHTML = milestones.map(ml => {
                     let mVal = ml * 100000;
-                    let pct = Math.min(100, Math.round((currentNetWorth / mVal) * 100));
+                    let pct = Math.min(100, Math.round((activeOutstanding / mVal) * 100));
                     let done = pct >= 100;
                     return `
                     <div class="bg-slate-800/70 p-2.5 rounded-xl border ${done ? 'border-emerald-500/40' : 'border-slate-700'}">
                         <div class="flex justify-between text-[9px] font-black mb-1">
-                            <span class="${done ? 'text-emerald-400' : 'text-white'}">${done ? '🏆 ' : '🎯 '}${formatINRCompact(mVal)} Asli Net Worth</span>
+                            <span class="${done ? 'text-emerald-400' : 'text-white'}">${done ? '🏆 ' : '🎯 '}${formatINRCompact(mVal)} Total Outstanding</span>
                             <span class="${done ? 'text-emerald-400' : 'text-cyan-300'}">${pct}%</span>
                         </div>
                         <div class="w-full bg-slate-900 rounded-full h-1.5"><div class="${done ? 'bg-emerald-400' : 'bg-gradient-to-r from-purple-500 to-cyan-400'} h-1.5 rounded-full" style="width:${pct}%"></div></div>
@@ -14712,6 +14880,7 @@
             sys.growthPlan = {
                 enabled: true,
                 targetLakhs: calc.targetLakhs,
+                targetMonths: calc.targetMonths || 0,
                 dailyDisbursalTarget: calc.recommendedDailyDisb,
                 reinvestPct: calc.reinvestPct,
                 monthlyFreshFund: calc.monthlyFreshFund,
@@ -14814,7 +14983,8 @@
                     <table class="w-full border-collapse border-2 border-slate-900 text-left">
                         <tr class="bg-slate-100"><th class="border border-slate-800 p-3">Details</th><th class="border border-slate-800 p-3 text-right">Asli Live Value</th></tr>
                         <tr><td class="border border-slate-800 p-3 font-bold">Total Active Clients</td><td class="border border-slate-800 p-3 text-right font-black">${document.getElementById('ge-active-clients-pill')?.innerText || '-'}</td></tr>
-                        <tr><td class="border border-slate-800 p-3 font-bold">Abhi Ki Asli Net Worth (Field + Cash)</td><td class="border border-slate-800 p-3 text-right font-black">${document.getElementById('ge-curr-val')?.innerText || '-'} (${document.getElementById('ge-curr-aum')?.innerText || ''})</td></tr>
+                        <tr><td class="border border-slate-800 p-3 font-bold">Total Active Outstanding (Loan Book)</td><td class="border border-slate-800 p-3 text-right font-black">${document.getElementById('ge-curr-outstanding')?.innerText || '-'} (${document.getElementById('ge-curr-out-sub')?.innerText || ''})</td></tr>
+                        <tr><td class="border border-slate-800 p-3 font-bold">Company Asli Net Worth (Equity)</td><td class="border border-slate-800 p-3 text-right font-black">${document.getElementById('ge-curr-val')?.innerText || '-'} (${document.getElementById('ge-curr-aum')?.innerText || ''})</td></tr>
                         <tr><td class="border border-slate-800 p-3 font-bold">Asli Mool / Bacha Byaj / Safe Net Worth</td><td class="border border-slate-800 p-3 text-right font-bold">${document.getElementById('ge-real-principal')?.innerText || '-'} / ${document.getElementById('ge-real-interest')?.innerText || '-'} / ${document.getElementById('ge-safe-networth')?.innerText || '-'}</td></tr>
                         <tr><td class="border border-slate-800 p-3 font-bold">Aapka Target & Baaki Gap</td><td class="border border-slate-800 p-3 text-right font-black">${document.getElementById('ge-target-val-lbl')?.innerText || '-'} (${document.getElementById('ge-target-aum-lbl')?.innerText || ''})</td></tr>
                         <tr><td class="border border-slate-800 p-3 font-bold">Real Speed Se Time & Date</td><td class="border border-slate-800 p-3 text-right font-black">${document.getElementById('ge-exact-time')?.innerText || '-'} (${document.getElementById('ge-target-date')?.innerText || '-'})</td></tr>
