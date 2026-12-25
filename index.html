@@ -3314,6 +3314,10 @@
                 kycPanel.addEventListener('change', saveKycDraft);
             }
 
+            // Silent Render Pre-Wake: App khulte hi server jaga do (0MB load)
+            if (navigator.onLine) {
+                fetch(API_URL.replace('/api/clients', '/'), { mode: 'no-cors' }).catch(() => {});
+            }
             await loadDataFromCloud(); 
             runOpasAutoHealer(); // 🌟 TRIGGER THE HEALER TO FIX DATA AUTOMATICALLY
             syncSetupDropdowns();
@@ -9738,12 +9742,14 @@
                     staffData = staffDb[realKey];
                 }
 
-                // Backend /api/login call with Render cold-start retry & case fallback
+                // Backend /api/login call with Render cold-start support & real error reporting
                 let backendData = { success: false };
                 let serverUnreachable = !navigator.onLine;
-                const tryBackendLogin = async (uname) => {
+                let serverFailReason = !navigator.onLine ? 'Internet Off' : '';
+
+                const tryBackendLogin = async (uname, timeoutMs = 45000) => {
                     const controller = new AbortController();
-                    const tid = setTimeout(() => controller.abort(), 25000);
+                    const tid = setTimeout(() => controller.abort(), timeoutMs);
                     try {
                         const res = await fetch(API_URL.replace('/clients', '/login'), {
                             method: 'POST',
@@ -9752,29 +9758,50 @@
                             signal: controller.signal
                         });
                         clearTimeout(tid);
-                        if (res.status >= 500) return { unreachable: true };
                         const ct = res.headers.get('content-type') || '';
-                        if (!ct.includes('application/json')) return { unreachable: true };
+                        if (res.status >= 500) {
+                            let errTxt = `Server HTTP ${res.status}`;
+                            if (ct.includes('application/json')) {
+                                try { const j = await res.json(); if (j.message) errTxt += ` (${j.message})`; } catch (e) {}
+                            }
+                            return { unreachable: true, status: res.status, reason: errTxt };
+                        }
+                        if (!ct.includes('application/json')) {
+                            return { unreachable: true, status: res.status, reason: `Non-JSON Response (${res.status})` };
+                        }
                         const data = await res.json();
                         return { unreachable: false, data };
                     } catch (err) {
                         clearTimeout(tid);
-                        return { unreachable: true };
+                        return {
+                            unreachable: true,
+                            reason: err.name === 'AbortError' ? 'Server Timeout (45s)' : `Network/CORS Error (${err.message || 'Failed'})`
+                        };
                     }
                 };
 
                 if (navigator.onLine) {
-                    let attempt = await tryBackendLogin(rawU);
-                    if (attempt.unreachable) {
-                        if (btn) btn.innerText = "Waking Server... ⏳";
-                        await new Promise(r => setTimeout(r, 2500));
-                        attempt = await tryBackendLogin(rawU);
+                    let sec = 0;
+                    let wakeTick = setInterval(() => {
+                        sec++;
+                        if (btn && sec >= 3) btn.innerText = `Waking Server (${sec}s)... ⏳`;
+                    }, 1000);
+
+                    let attempt = await tryBackendLogin(rawU, 45000);
+                    // Only retry once if Render returned 502/503 (mid-boot)
+                    if (attempt.unreachable && (attempt.status === 502 || attempt.status === 503)) {
+                        if (btn) btn.innerText = "Server Booting, Retrying... ⏳";
+                        await new Promise(r => setTimeout(r, 3000));
+                        attempt = await tryBackendLogin(rawU, 30000);
                     }
                     if (!attempt.unreachable && !attempt.data?.success && rawU !== u) {
-                        let lowerAttempt = await tryBackendLogin(u);
+                        let lowerAttempt = await tryBackendLogin(u, 15000);
                         if (!lowerAttempt.unreachable && lowerAttempt.data?.success) attempt = lowerAttempt;
                     }
+                    clearInterval(wakeTick);
+
                     serverUnreachable = attempt.unreachable;
+                    serverFailReason = attempt.reason || '';
                     if (!attempt.unreachable && attempt.data) backendData = attempt.data;
                 }
 
@@ -9865,7 +9892,7 @@
                         showDashboard('head');
                         syncSetupDropdowns();
                     } else {
-                        showNotification('Server Offline ⚠️', 'Server connect nahi ho paa raha (Internet ya Render sleep issue). 10-15 sec baad retry karein.', '📡');
+                        showNotification('Server Error ⚠️', `Connect fail: ${serverFailReason || 'Server unreachable'}.`, '📡');
                     }
                     if (btn) { btn.innerText = oldText; btn.disabled = false; }
 
