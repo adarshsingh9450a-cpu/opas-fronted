@@ -457,61 +457,75 @@
                 </div>
             </div>
 
-            <!-- ========================================================================= -->
-            <!-- 📈 OPAS CRORES GROWTH, VALUATION SCALER & 15-TOOLKIT HUB (HEAD ONLY)      -->
+                        <!-- ========================================================================= -->
+            <!-- 📈 OPAS ASLI NET WORTH, GROWTH & HISAAB HUB (100% DATABASE SYNCED)        -->
             <!-- ========================================================================= -->
             <div id="view-node-growth-engine" class="view-panel hidden animate-slide-up space-y-4 bg-slate-950 -mx-4 -mt-4 px-4 pt-6 pb-20 min-h-screen text-white">
                 <div class="text-center mb-2 relative">
                     <div class="absolute top-0 left-1/2 -translate-x-1/2 w-56 h-40 bg-emerald-500/20 rounded-full blur-[50px] pointer-events-none"></div>
-                    <h2 class="text-xl font-black uppercase tracking-widest bg-clip-text text-transparent bg-gradient-to-r from-emerald-400 via-cyan-300 to-indigo-400 relative z-10">OPAS Crores Growth Engine</h2>
-                    <p class="text-[9px] font-bold text-slate-400 tracking-widest uppercase mt-1 relative z-10">Cashbook-Verified Valuation • Auto Target • 15 Growth Scales</p>
+                    <h2 class="text-xl font-black uppercase tracking-widest bg-clip-text text-transparent bg-gradient-to-r from-emerald-400 via-cyan-300 to-indigo-400 relative z-10">OPAS Asli Net Worth & Growth</h2>
+                    <p class="text-[9px] font-bold text-slate-400 tracking-widest uppercase mt-1 relative z-10">100% Live Database Data • Zero Andaza • Cashbook Synced</p>
                 </div>
 
-                <!-- 1. EXPECTED VALUATION SCALER & EXACT TIME CALCULATOR -->
+                <!-- 1. ASLI NET WORTH & TARGET CALCULATOR (ZERO TUKKA) -->
                 <div class="bg-slate-900 border border-emerald-500/30 p-5 rounded-3xl shadow-2xl space-y-4 relative overflow-hidden">
                     <div class="flex justify-between items-center border-b border-slate-800 pb-2">
-                        <h3 class="text-[10px] text-emerald-400 font-black uppercase tracking-widest">1. Expected Valuation Scaler</h3>
-                        <select id="ge-val-mode" onchange="renderGrowthEngine()" class="bg-slate-800 text-cyan-300 text-[9px] font-black uppercase px-2.5 py-1 rounded-lg border border-slate-700 focus:outline-none">
-                            <option value="aum">AUM Multiple (2x)</option>
-                            <option value="pe">Profit P/E (10x)</option>
-                        </select>
+                        <h3 class="text-[10px] text-emerald-400 font-black uppercase tracking-widest">1. Asli Net Worth (Live Database)</h3>
+                        <span id="ge-active-clients-pill" class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[9px] font-black px-2.5 py-1 rounded-lg">0 Active Clients</span>
                     </div>
 
+                    <!-- Real Breakdown from Database -->
                     <div class="grid grid-cols-2 gap-2.5">
-                        <div class="bg-slate-800/80 p-3 rounded-2xl border border-slate-700">
-                            <span class="block text-[8px] font-bold text-slate-400 uppercase">Current Live Valuation</span>
+                        <div class="bg-slate-800/90 p-3 rounded-2xl border border-slate-700">
+                            <span class="block text-[8px] font-bold text-slate-400 uppercase">Abhi Ki Asli Net Worth</span>
                             <span class="text-lg font-black text-white" id="ge-curr-val">₹0</span>
-                            <span class="block text-[8px] text-emerald-400 font-bold mt-0.5" id="ge-curr-aum">AUM: ₹0</span>
+                            <span class="block text-[8px] text-emerald-400 font-bold mt-0.5" id="ge-curr-aum">Baaki: ₹0 + Cash: ₹0</span>
                         </div>
                         <div class="bg-emerald-950/60 p-3 rounded-2xl border border-emerald-500/40">
-                            <span class="block text-[8px] font-bold text-emerald-300 uppercase">Target Valuation</span>
-                            <span class="text-lg font-black text-emerald-300" id="ge-target-val-lbl">₹1.00 Cr</span>
-                            <span class="block text-[8px] text-cyan-300 font-bold mt-0.5" id="ge-target-aum-lbl">Req AUM: ₹50L</span>
+                            <span class="block text-[8px] font-bold text-emerald-300 uppercase">Aapka Target</span>
+                            <span class="text-lg font-black text-emerald-300" id="ge-target-val-lbl">₹2.00 Cr</span>
+                            <span class="block text-[8px] text-cyan-300 font-bold mt-0.5" id="ge-target-aum-lbl">Baaki Gap: ₹0</span>
                         </div>
                     </div>
 
-                    <!-- Quick Crores Presets + Manual Input + Slider -->
+                    <!-- 3-Part Real Money Breakdown -->
+                    <div class="grid grid-cols-3 gap-2 text-center">
+                        <div class="bg-slate-800/60 border border-slate-700 p-2 rounded-xl">
+                            <span class="block text-[7px] font-bold text-slate-400 uppercase">Asli Mool (Field)</span>
+                            <span class="text-[11px] font-black text-white" id="ge-real-principal">₹0</span>
+                        </div>
+                        <div class="bg-slate-800/60 border border-slate-700 p-2 rounded-xl">
+                            <span class="block text-[7px] font-bold text-slate-400 uppercase">Bacha Byaj</span>
+                            <span class="text-[11px] font-black text-cyan-300" id="ge-real-interest">₹0</span>
+                        </div>
+                        <div class="bg-slate-800/60 border border-slate-700 p-2 rounded-xl">
+                            <span class="block text-[7px] font-bold text-slate-400 uppercase">Safe Net Worth</span>
+                            <span class="text-[11px] font-black text-emerald-400" id="ge-safe-networth">₹0</span>
+                        </div>
+                    </div>
+
+                    <!-- Target Selector (Direct Real Rupees, No 2x Confusion) -->
                     <div class="space-y-2.5 bg-slate-800/40 p-3.5 rounded-2xl border border-slate-800">
                         <div class="flex flex-wrap gap-1.5 justify-between">
-                            <button type="button" onclick="setGrowthPresetVal(50)" class="flex-1 bg-slate-800 hover:bg-emerald-600 text-[9px] font-black py-1.5 rounded-lg border border-slate-700">₹50L</button>
-                            <button type="button" onclick="setGrowthPresetVal(100)" class="flex-1 bg-slate-800 hover:bg-emerald-600 text-[9px] font-black py-1.5 rounded-lg border border-slate-700">₹1 Cr</button>
+                            <button type="button" onclick="setGrowthPresetVal(150)" class="flex-1 bg-slate-800 hover:bg-emerald-600 text-[9px] font-black py-1.5 rounded-lg border border-slate-700">₹1.5Cr</button>
+                            <button type="button" onclick="setGrowthPresetVal(200)" class="flex-1 bg-slate-800 hover:bg-emerald-600 text-[9px] font-black py-1.5 rounded-lg border border-slate-700">₹2 Cr</button>
+                            <button type="button" onclick="setGrowthPresetVal(300)" class="flex-1 bg-slate-800 hover:bg-emerald-600 text-[9px] font-black py-1.5 rounded-lg border border-slate-700">₹3 Cr</button>
                             <button type="button" onclick="setGrowthPresetVal(500)" class="flex-1 bg-slate-800 hover:bg-emerald-600 text-[9px] font-black py-1.5 rounded-lg border border-slate-700">₹5 Cr</button>
                             <button type="button" onclick="setGrowthPresetVal(1000)" class="flex-1 bg-slate-800 hover:bg-emerald-600 text-[9px] font-black py-1.5 rounded-lg border border-slate-700">₹10 Cr</button>
                             <button type="button" onclick="setGrowthPresetVal(2500)" class="flex-1 bg-slate-800 hover:bg-emerald-600 text-[9px] font-black py-1.5 rounded-lg border border-slate-700">₹25 Cr</button>
-                            <button type="button" onclick="setGrowthPresetVal(5000)" class="flex-1 bg-slate-800 hover:bg-emerald-600 text-[9px] font-black py-1.5 rounded-lg border border-slate-700">₹50 Cr</button>
                         </div>
                         <div class="flex items-center gap-2">
-                            <label class="text-[9px] font-black text-slate-400 uppercase shrink-0">Custom (Lakhs ₹):</label>
-                            <input type="number" id="ge-target-lakhs" value="100" min="10" max="50000" oninput="document.getElementById('ge-target-slider').value=Math.min(5000, this.value||10); renderGrowthEngine();" class="flex-1 bg-slate-900 border border-emerald-500/40 rounded-lg px-3 py-2 text-xs font-black text-emerald-300 focus:outline-none">
+                            <label class="text-[9px] font-black text-slate-400 uppercase shrink-0">Target (Lakhs ₹):</label>
+                            <input type="number" id="ge-target-lakhs" value="200" min="10" max="50000" oninput="document.getElementById('ge-target-slider').value=Math.min(2500, this.value||10); renderGrowthEngine();" class="flex-1 bg-slate-900 border border-emerald-500/40 rounded-lg px-3 py-2 text-xs font-black text-emerald-300 focus:outline-none">
                         </div>
-                        <input type="range" id="ge-target-slider" min="25" max="5000" step="25" value="100" oninput="document.getElementById('ge-target-lakhs').value=this.value; renderGrowthEngine();" class="w-full accent-emerald-400">
+                        <input type="range" id="ge-target-slider" min="50" max="2500" step="25" value="200" oninput="document.getElementById('ge-target-lakhs').value=this.value; renderGrowthEngine();" class="w-full accent-emerald-400">
                     </div>
 
-                    <!-- Exact Time & Daily Disbursal Result -->
+                    <!-- Exact Time, Clients & Daily Disbursal Result -->
                     <div class="bg-gradient-to-r from-indigo-950 to-slate-900 border border-indigo-500/40 p-4 rounded-2xl space-y-3">
                         <div class="flex justify-between items-center border-b border-white/10 pb-2.5">
                             <div>
-                                <span class="block text-[8px] font-bold text-indigo-300 uppercase tracking-widest">Exact Time Needed</span>
+                                <span class="block text-[8px] font-bold text-indigo-300 uppercase tracking-widest">Kitna Time Lagega (Real Speed)</span>
                                 <span class="text-lg font-black text-white" id="ge-exact-time">Calculating...</span>
                             </div>
                             <div class="text-right">
@@ -521,60 +535,63 @@
                         </div>
                         <div class="grid grid-cols-2 gap-2 text-center">
                             <div class="bg-white/5 p-2.5 rounded-xl border border-white/10">
-                                <span class="block text-[8px] font-bold text-emerald-300 uppercase">Daily Disbursal Needed</span>
+                                <span class="block text-[8px] font-bold text-emerald-300 uppercase">Roz Kitna Loan Baatna Hai</span>
                                 <span class="text-base font-black text-emerald-400" id="ge-req-daily-disb">₹0</span>
+                                <span class="block text-[7px] text-slate-400 font-bold mt-0.5" id="ge-curr-daily-disb-sub">Abhi Avg: ₹0/din</span>
                             </div>
                             <div class="bg-white/5 p-2.5 rounded-xl border border-white/10">
-                                <span class="block text-[8px] font-bold text-amber-300 uppercase">Daily Files Needed</span>
-                                <span class="text-base font-black text-amber-300" id="ge-req-daily-files">0 Files/Day</span>
+                                <span class="block text-[8px] font-bold text-amber-300 uppercase">Kitne Extra Clients Chahiye</span>
+                                <span class="text-base font-black text-amber-300" id="ge-req-extra-clients">0 Clients</span>
+                                <span class="block text-[7px] text-slate-400 font-bold mt-0.5" id="ge-req-daily-files">0 Files/Din</span>
                             </div>
                         </div>
                         <div class="flex gap-2 pt-1">
-                            <button type="button" onclick="lockGrowthPlanToSystem()" class="flex-1 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-black py-3 rounded-xl text-[10px] uppercase tracking-wider shadow-lg transition-all">🔒 Lock Target & Auto-Sync Staff</button>
+                            <button type="button" onclick="lockGrowthPlanToSystem()" class="flex-1 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-black py-3 rounded-xl text-[10px] uppercase tracking-wider shadow-lg transition-all">🔒 Target Lock Karo (Staff Sync)</button>
                             <button type="button" onclick="disableGrowthPlanLock()" id="ge-unlock-btn" class="hidden bg-rose-500/20 hover:bg-rose-500/40 text-rose-300 border border-rose-500/40 font-black px-3 rounded-xl text-[9px] uppercase">Unlock</button>
                         </div>
-                        <p id="ge-lock-status" class="text-[8px] font-bold text-slate-400 text-center uppercase tracking-wider">Not locked yet — Staff currently using Yesterday Multiplier</p>
+                        <p id="ge-lock-status" class="text-[8px] font-bold text-slate-400 text-center uppercase tracking-wider">Abhi Target Lock Nahi Hai</p>
                     </div>
                 </div>
 
-                <!-- 2. WHAT-IF GROWTH SIMULATOR (4 LIVE LEVERS) -->
+                <!-- 2. SPEED CHECK (APNE HISAAB SE BADAL KAR DEKHEIN) -->
                 <div class="bg-slate-900 border border-slate-800 p-4 rounded-3xl space-y-3">
-                    <h3 class="text-[10px] text-cyan-400 font-black uppercase tracking-widest border-b border-slate-800 pb-2">2. What-If Growth Simulator (Speed Levers)</h3>
+                    <h3 class="text-[10px] text-cyan-400 font-black uppercase tracking-widest border-b border-slate-800 pb-2">2. Speed Check (Badal Kar Dekhein)</h3>
                     <div class="grid grid-cols-2 gap-3 text-[9px]">
                         <div>
-                            <div class="flex justify-between font-bold text-slate-300 mb-1"><span>Re-Invest %</span><span id="ge-lbl-reinv" class="text-emerald-400">85%</span></div>
-                            <input type="range" id="ge-sim-reinv" min="30" max="100" value="85" oninput="document.getElementById('ge-lbl-reinv').innerText=this.value+'%'; renderGrowthEngine();" class="w-full accent-emerald-400">
+                            <div class="flex justify-between font-bold text-slate-300 mb-1"><span>Wapas Loan %</span><span id="ge-lbl-reinv" class="text-emerald-400">95%</span></div>
+                            <input type="range" id="ge-sim-reinv" min="50" max="100" value="95" oninput="document.getElementById('ge-lbl-reinv').innerText=this.value+'%'; renderGrowthEngine();" class="w-full accent-emerald-400">
                         </div>
                         <div>
-                            <div class="flex justify-between font-bold text-slate-300 mb-1"><span>Fresh Fund/Mo</span><span id="ge-lbl-fund" class="text-cyan-400">₹0</span></div>
+                            <div class="flex justify-between font-bold text-slate-300 mb-1"><span>Naya Paisa/Mahina</span><span id="ge-lbl-fund" class="text-cyan-400">₹0</span></div>
                             <input type="range" id="ge-sim-fund" min="0" max="1000000" step="25000" value="0" oninput="document.getElementById('ge-lbl-fund').innerText='₹'+Number(this.value).toLocaleString('en-IN'); renderGrowthEngine();" class="w-full accent-cyan-400">
                         </div>
                         <div>
-                            <div class="flex justify-between font-bold text-slate-300 mb-1"><span>Expected NPA %</span><span id="ge-lbl-npa" class="text-rose-400">Auto</span></div>
+                            <div class="flex justify-between font-bold text-slate-300 mb-1"><span>Overdue % (Live)</span><span id="ge-lbl-npa" class="text-rose-400">Auto</span></div>
                             <input type="range" id="ge-sim-npa" min="0" max="20" step="0.5" value="2" oninput="document.getElementById('ge-lbl-npa').innerText=this.value+'%'; window.geNpaTouched=true; renderGrowthEngine();" class="w-full accent-rose-400">
                         </div>
                         <div>
-                            <div class="flex justify-between font-bold text-slate-300 mb-1"><span>Add New Staff</span><span id="ge-lbl-staff" class="text-amber-400">+0</span></div>
-                            <input type="range" id="ge-sim-staff" min="0" max="20" value="0" oninput="document.getElementById('ge-lbl-staff').innerText='+'+this.value; renderGrowthEngine();" class="w-full accent-amber-400">
+                            <div class="flex justify-between font-bold text-slate-300 mb-1"><span>Extra Staff Add</span><span id="ge-lbl-staff" class="text-amber-400">+0</span></div>
+                            <input type="range" id="ge-sim-staff" min="0" max="15" value="0" oninput="document.getElementById('ge-lbl-staff').innerText='+'+this.value; renderGrowthEngine();" class="w-full accent-amber-400">
                         </div>
                     </div>
+                    <p id="ge-salary-warn" class="hidden text-[8px] font-bold text-amber-300 bg-amber-500/10 border border-amber-500/30 p-2 rounded-xl text-center"></p>
                 </div>
 
-                <!-- 3. DAILY PACE, CATCH-UP DEFICIT & NPA DRAG -->
+                <!-- 3 & 4. IS MAHINE KA HISAAB + OVERDUE SE NUKSAAN -->
                 <div class="grid grid-cols-2 gap-3">
                     <div class="bg-slate-900 border border-slate-800 p-4 rounded-3xl">
-                        <h3 class="text-[9px] text-amber-400 font-black uppercase tracking-widest mb-2">3. Monthly Pace & Catch-Up</h3>
-                        <p class="text-lg font-black" id="ge-pace-badge">On Track</p>
-                        <p class="text-[9px] font-bold text-slate-400 mt-1" id="ge-pace-detail">MTD: ₹0 / ₹0</p>
+                        <h3 class="text-[9px] text-amber-400 font-black uppercase tracking-widest mb-2">3. Is Mahine Ka Loan</h3>
+                        <p class="text-base font-black" id="ge-pace-badge">On Track</p>
+                        <p class="text-[9px] font-bold text-slate-400 mt-1" id="ge-pace-detail">Baanta: ₹0 / ₹0</p>
                     </div>
                     <div class="bg-slate-900 border border-rose-900/50 p-4 rounded-3xl">
-                        <h3 class="text-[9px] text-rose-400 font-black uppercase tracking-widest mb-2">4. NPA Growth Drag</h3>
-                        <p class="text-lg font-black text-rose-400" id="ge-npa-drag">0 Months Lost</p>
-                        <p class="text-[9px] font-bold text-slate-400 mt-1" id="ge-npa-drag-sub">Blocked Capital: ₹0</p>
+                        <h3 class="text-[9px] text-rose-400 font-black uppercase tracking-widest mb-2">4. Overdue Se Late</h3>
+                        <p class="text-base font-black text-rose-400" id="ge-npa-drag">0 Din Late</p>
+                        <p class="text-[9px] font-bold text-slate-400 mt-1" id="ge-npa-drag-sub">Ruka Paisa: ₹0</p>
                     </div>
                 </div>
 
-                <!-- 5. CASHBOOK vs APP RECONCILIATION AUDIT & IDLE CASH LEAKAGE -->
+                <!-- 5 & 6. CASHBOOK vs APP HISAAB MILANA + OFFICE RUKA CASH -->
                 <div class="bg-slate-900 border border-amber-500/30 p-4 rounded-3xl space-y-3">
                     <div class="flex justify-between items-center border-b border-slate-800 pb-2">
                         <h3 class="text-[10px] text-amber-400 font-black uppercase tracking-widest">5. Cashbook vs App Hisaab Audit</h3>
@@ -583,73 +600,76 @@
                     <div id="ge-recon-zone" class="space-y-2 max-h-[28vh] overflow-y-auto pr-1"></div>
                     <div class="bg-rose-950/50 border border-rose-500/30 p-3 rounded-2xl flex justify-between items-center">
                         <div>
-                            <span class="block text-[8px] font-black text-rose-300 uppercase tracking-widest">6. Idle Cash Sitting in Branches</span>
-                            <span class="text-[9px] text-slate-300 font-bold" id="ge-idle-sub">Un-deployed cash loses daily interest</span>
+                            <span class="block text-[8px] font-black text-rose-300 uppercase tracking-widest">6. Office Mein Ruka Hua Cash</span>
+                            <span class="text-[9px] text-slate-300 font-bold" id="ge-idle-sub">Loan mein lagao toh byaj badhega</span>
                         </div>
                         <span class="text-base font-black text-rose-400" id="ge-idle-cash">₹0</span>
                     </div>
                 </div>
 
-                <!-- 7. BRANCH-WISE AUTO TARGET SPLITTER (AVG COLL + DISB + CATCH-UP) -->
+                <!-- 7. HAR BRANCH KA ROZ KA LOAN TARGET -->
                 <div class="bg-slate-900 border border-slate-800 p-4 rounded-3xl space-y-3">
-                    <h3 class="text-[10px] text-indigo-400 font-black uppercase tracking-widest border-b border-slate-800 pb-2">7. Branch Target Splitter & Catch-Up</h3>
+                    <h3 class="text-[10px] text-indigo-400 font-black uppercase tracking-widest border-b border-slate-800 pb-2">7. Har Branch Ka Roz Ka Target</h3>
                     <div id="ge-branch-split-zone" class="space-y-2.5 max-h-[34vh] overflow-y-auto pr-1"></div>
                 </div>
 
-                <!-- 8. AUTO-RENEWAL GOLDMINE & CREDIT LADDER -->
+                <!-- 8. JALD KHATAM HONE WALE ACCHE CLIENTS -->
                 <div class="bg-slate-900 border border-emerald-800/60 p-4 rounded-3xl space-y-3">
                     <div class="flex justify-between items-center border-b border-slate-800 pb-2">
-                        <h3 class="text-[10px] text-emerald-400 font-black uppercase tracking-widest">8. Renewal Goldmine & Credit Ladder</h3>
+                        <h3 class="text-[10px] text-emerald-400 font-black uppercase tracking-widest">8. Jald Khatam Hone Wale Acche Clients</h3>
                         <span id="ge-goldmine-count" class="text-[8px] font-black bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded">0 Ready</span>
                     </div>
                     <div id="ge-goldmine-zone" class="space-y-2 max-h-[30vh] overflow-y-auto pr-1"></div>
                 </div>
 
-                <!-- 9. CRORES MILESTONE ROADMAP -->
+                <!-- 9. CRORES TAK KA SAFAR -->
                 <div class="bg-slate-900 border border-slate-800 p-4 rounded-3xl space-y-3">
-                    <h3 class="text-[10px] text-purple-400 font-black uppercase tracking-widest border-b border-slate-800 pb-2">9. Crores Milestone Roadmap</h3>
+                    <h3 class="text-[10px] text-purple-400 font-black uppercase tracking-widest border-b border-slate-800 pb-2">9. Crores Tak Ka Safar (Asli Net Worth)</h3>
                     <div id="ge-milestones-zone" class="space-y-2"></div>
                 </div>
 
-                <!-- 10. 30 / 60 / 90-DAY CASHFLOW & FUNDING FORECAST -->
+                <!-- 10. AGLE 30 / 60 / 90 DIN KI AAMDANI -->
                 <div class="bg-slate-900 border border-slate-800 p-4 rounded-3xl space-y-3">
-                    <h3 class="text-[10px] text-cyan-400 font-black uppercase tracking-widest border-b border-slate-800 pb-2">10. 30 / 60 / 90-Day Forecast</h3>
+                    <h3 class="text-[10px] text-cyan-400 font-black uppercase tracking-widest border-b border-slate-800 pb-2">10. Agle 30 / 60 / 90 Din Ki Aamdani</h3>
                     <div id="ge-forecast-zone" class="grid grid-cols-3 gap-2 text-center"></div>
                 </div>
 
-                <!-- 11. STAFF ROI & PROFITABILITY LEADERBOARD -->
+                <!-- 11. STAFF KHARCHA VS KAMAI REPORT -->
                 <div class="bg-slate-900 border border-slate-800 p-4 rounded-3xl space-y-3">
-                    <h3 class="text-[10px] text-amber-400 font-black uppercase tracking-widest border-b border-slate-800 pb-2">11. Staff ROI & Profitability</h3>
+                    <h3 class="text-[10px] text-amber-400 font-black uppercase tracking-widest border-b border-slate-800 pb-2">11. Staff Kharcha vs Kamai Report</h3>
                     <div id="ge-staff-roi-zone" class="space-y-2 max-h-[28vh] overflow-y-auto pr-1"></div>
                 </div>
 
-                <!-- 12 & 13. CENTRE DENSITY SCANNER + NEW BRANCH READINESS -->
+                <!-- 12 & 13. BADE VS CHHOTE CENTRES + NAYI BRANCH TAIYARI -->
                 <div class="grid grid-cols-1 gap-3">
                     <div class="bg-slate-900 border border-slate-800 p-4 rounded-3xl space-y-2">
-                        <h3 class="text-[10px] text-fuchsia-400 font-black uppercase tracking-widest border-b border-slate-800 pb-2">12. Centre Density (Power vs Weak)</h3>
-                        <div id="ge-centre-density-zone" class="space-y-2 max-h-[25vh] overflow-y-auto pr-1"></div>
+                        <h3 class="text-[10px] text-fuchsia-400 font-black uppercase tracking-widest border-b border-slate-800 pb-2">12. Bade Centres vs Chhote Centres</h3>
+                        <div id="ge-centre-density-zone" class="space-y-2 max-h-[28vh] overflow-y-auto pr-1"></div>
                     </div>
                     <div class="bg-slate-900 border border-slate-800 p-4 rounded-3xl space-y-2">
-                        <h3 class="text-[10px] text-blue-400 font-black uppercase tracking-widest border-b border-slate-800 pb-2">13. New Branch Expansion Meter</h3>
+                        <h3 class="text-[10px] text-blue-400 font-black uppercase tracking-widest border-b border-slate-800 pb-2">13. Nayi Branch Kholne Ki Taiyari</h3>
                         <div id="ge-branch-ready-zone" class="space-y-2"></div>
                     </div>
                 </div>
 
-                <!-- 14. BEST PLAN MIX OPTIMIZER + ZERO-COST REFERRAL TRACKER -->
+                <!-- 14 & 15. SABSE ACHHA PLAN + REFERRAL CLIENTS -->
                 <div class="grid grid-cols-1 gap-3">
                     <div class="bg-slate-900 border border-slate-800 p-4 rounded-3xl space-y-2">
-                        <h3 class="text-[10px] text-emerald-400 font-black uppercase tracking-widest border-b border-slate-800 pb-2">14. Best Plan Mix Optimizer</h3>
+                        <h3 class="text-[10px] text-emerald-400 font-black uppercase tracking-widest border-b border-slate-800 pb-2">14. Sabse Achha Chalne Wala Plan (Real Data)</h3>
                         <div id="ge-plan-opt-zone" class="space-y-2"></div>
                     </div>
                     <div class="bg-slate-900 border border-slate-800 p-4 rounded-3xl space-y-2">
-                        <h3 class="text-[10px] text-amber-300 font-black uppercase tracking-widest border-b border-slate-800 pb-2">15. Top Zero-Cost Client Referrers</h3>
+                        <h3 class="text-[10px] text-amber-300 font-black uppercase tracking-widest border-b border-slate-800 pb-2">15. Purane Clients Se Aaye Naye Customers</h3>
                         <div id="ge-referral-zone" class="space-y-2"></div>
                     </div>
                 </div>
 
-                <!-- 1-CLICK EXECUTIVE GROWTH PITCH SHEET -->
-                <button type="button" onclick="printExecutiveGrowthPitch()" class="btn-fluid w-full bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white font-black py-4 rounded-2xl text-xs uppercase tracking-widest shadow-xl">🖨️ Print Investor / Bank Growth Pitch Sheet</button>
+                <!-- PRINT COMPANY REPORT -->
+                <button type="button" onclick="printExecutiveGrowthPitch()" class="btn-fluid w-full bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white font-black py-4 rounded-2xl text-xs uppercase tracking-widest shadow-xl">🖨️ Company Report Print Karein</button>
             </div>
+
+
+                
 
             <div id="view-node-dashboard" class="view-panel space-y-4 animate-fade hidden">
                 <div class="glass-card p-4 rounded-2xl flex flex-col gap-3 shadow-sm border border-slate-200 hover-scale">
@@ -1023,15 +1043,31 @@
                                 <input type="number" id="cb-opening-bal" value="0" min="0" oninput="recalcCashbookMath()" placeholder="0 (NILL)" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm font-black text-slate-900 focus:outline-none focus:border-emerald-400">
                             </div>
 
-                            <!-- Daily & Weekly Coll -->
+                            <!-- Essential Microfinance Receipts -->
                             <div class="grid grid-cols-2 gap-2">
-                                <div class="bg-white p-3 rounded-xl border border-emerald-100">
+                                <div class="bg-white p-2.5 rounded-xl border border-emerald-100">
                                     <label class="text-[9px] font-black text-emerald-700 uppercase block mb-1">Daily Coll. (₹)</label>
                                     <input type="number" id="cb-daily-coll" value="" min="0" oninput="recalcCashbookMath()" placeholder="0" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg text-sm font-black text-emerald-700 focus:outline-none">
                                 </div>
-                                <div class="bg-white p-3 rounded-xl border border-emerald-100">
+                                <div class="bg-white p-2.5 rounded-xl border border-emerald-100">
                                     <label class="text-[9px] font-black text-emerald-700 uppercase block mb-1">Weekly Coll. (₹)</label>
                                     <input type="number" id="cb-weekly-coll" value="" min="0" oninput="recalcCashbookMath()" placeholder="0" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg text-sm font-black text-emerald-700 focus:outline-none">
+                                </div>
+                                <div class="bg-white p-2.5 rounded-xl border border-amber-200">
+                                    <label class="text-[9px] font-black text-amber-700 uppercase block mb-1">Today Settlement (₹)</label>
+                                    <input type="number" id="cb-settle-amt" value="" min="0" oninput="recalcCashbookMath()" placeholder="0" class="w-full p-2 bg-amber-50/40 border border-amber-200 rounded-lg text-sm font-black text-amber-700 focus:outline-none">
+                                </div>
+                                <div class="bg-white p-2.5 rounded-xl border border-indigo-200">
+                                    <label class="text-[9px] font-black text-indigo-700 uppercase block mb-1">Insurance / File Fee</label>
+                                    <input type="number" id="cb-ins-amt" value="" min="0" oninput="recalcCashbookMath()" placeholder="0" class="w-full p-2 bg-indigo-50/40 border border-indigo-200 rounded-lg text-sm font-black text-indigo-700 focus:outline-none">
+                                </div>
+                                <div class="bg-white p-2.5 rounded-xl border border-blue-200">
+                                    <label class="text-[9px] font-black text-blue-700 uppercase block mb-1">Advance / Penalty</label>
+                                    <input type="number" id="cb-adv-amt" value="" min="0" oninput="recalcCashbookMath()" placeholder="0" class="w-full p-2 bg-blue-50/40 border border-blue-200 rounded-lg text-sm font-black text-blue-700 focus:outline-none">
+                                </div>
+                                <div class="bg-white p-2.5 rounded-xl border border-slate-200">
+                                    <label class="text-[9px] font-black text-slate-700 uppercase block mb-1">HO / Bank Se Aaya</label>
+                                    <input type="number" id="cb-ho-in" value="" min="0" oninput="recalcCashbookMath()" placeholder="0" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg text-sm font-black text-slate-800 focus:outline-none">
                                 </div>
                             </div>
 
@@ -1040,24 +1076,38 @@
 
                             <div class="bg-emerald-900 text-white p-3 rounded-xl flex justify-between items-center text-[10px] font-black uppercase">
                                 <div>
-                                    <span class="text-emerald-300 block text-[8px]">Total Coll: <span id="cb-calc-rec-total">₹0</span></span>
+                                    <span class="text-emerald-300 block text-[8px]">Aaj Aaya Total: <span id="cb-calc-rec-total">₹0</span></span>
                                     <span>Grand Total (Receipts)</span>
                                 </div>
                                 <span class="text-lg text-emerald-300" id="cb-calc-rec-grand">₹0</span>
                             </div>
                         </div>
 
-                        <!-- RIGHT BOOK PAGE: PAYMENTS (भुगतान / जमा) -->
+                        <!-- RIGHT BOOK PAGE: PAYMENTS (भुगतान / खर्च) -->
                         <div class="bg-rose-50/50 border-2 border-rose-200 rounded-2xl p-4 space-y-3">
                             <div class="flex justify-between items-center border-b border-rose-200 pb-2">
-                                <h4 class="text-[10px] font-black uppercase tracking-widest text-rose-800">📤 PAYMENTS (भुगतान / Deposit)</h4>
+                                <h4 class="text-[10px] font-black uppercase tracking-widest text-rose-800">📤 PAYMENTS (गया पैसा / खर्च)</h4>
                                 <button type="button" onclick="addCashbookRow('payment')" class="bg-rose-600 hover:bg-rose-700 text-white text-[9px] font-black px-2.5 py-1 rounded-lg uppercase shadow-sm">+ Add Row</button>
                             </div>
 
-                            <!-- UPI Deposit -->
-                            <div class="bg-white p-3 rounded-xl border border-rose-100">
-                                <label class="text-[9px] font-black text-blue-700 uppercase block mb-1">UPI Deposit (₹)</label>
-                                <input type="number" id="cb-upi-deposit" value="" min="0" oninput="recalcCashbookMath()" placeholder="0" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm font-black text-blue-700 focus:outline-none">
+                            <!-- Essential Microfinance Payments -->
+                            <div class="grid grid-cols-2 gap-2">
+                                <div class="bg-white p-2.5 rounded-xl border border-blue-200">
+                                    <label class="text-[9px] font-black text-blue-700 uppercase block mb-1">UPI Deposit (₹)</label>
+                                    <input type="number" id="cb-upi-deposit" value="" min="0" oninput="recalcCashbookMath()" placeholder="0" class="w-full p-2 bg-blue-50/40 border border-blue-200 rounded-lg text-sm font-black text-blue-700 focus:outline-none">
+                                </div>
+                                <div class="bg-white p-2.5 rounded-xl border border-rose-200">
+                                    <label class="text-[9px] font-black text-rose-700 uppercase block mb-1">Cash Loan Diya (₹)</label>
+                                    <input type="number" id="cb-cash-disb" value="" min="0" oninput="recalcCashbookMath()" placeholder="0" class="w-full p-2 bg-rose-50/40 border border-rose-200 rounded-lg text-sm font-black text-rose-700 focus:outline-none">
+                                </div>
+                                <div class="bg-white p-2.5 rounded-xl border border-purple-200">
+                                    <label class="text-[9px] font-black text-purple-700 uppercase block mb-1">Bank / HO Deposit</label>
+                                    <input type="number" id="cb-bank-dep" value="" min="0" oninput="recalcCashbookMath()" placeholder="0" class="w-full p-2 bg-purple-50/40 border border-purple-200 rounded-lg text-sm font-black text-purple-700 focus:outline-none">
+                                </div>
+                                <div class="bg-white p-2.5 rounded-xl border border-slate-200">
+                                    <label class="text-[9px] font-black text-slate-700 uppercase block mb-1">Branch Kharcha (₹)</label>
+                                    <input type="number" id="cb-branch-exp" value="" min="0" oninput="recalcCashbookMath()" placeholder="0" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg text-sm font-black text-slate-800 focus:outline-none">
+                                </div>
                             </div>
 
                             <!-- Extra Payments Container -->
@@ -13264,8 +13314,8 @@
             } catch (e) { console.error("Cashbook Init Error:", e); }
         }
 
-        function computeAppCashbookReference(branch, sysDateStr) {
-            let dailyColl = 0, weeklyColl = 0, upiColl = 0;
+             function computeAppCashbookReference(branch, sysDateStr) {
+            let dailyColl = 0, weeklyColl = 0, settleAmt = 0, insAmt = 0, advAmt = 0, upiColl = 0;
             let realTodayStr = formatSysDate(new Date());
             let isActuallyToday = (sysDateStr === realTodayStr);
 
@@ -13275,33 +13325,46 @@
                 if (!c || c.status === 'Deleted' || c.status === 'Rejected') return;
                 if (branch && branch !== 'ALL' && !sameStr(c.branch, branch)) return;
 
+                // Today's Insurance from newly approved loans + archived loans approved on same day
+                if (c.isApproved && c.approvalDate === sysDateStr) insAmt += (Number(c.insuranceAmt) || 0);
+                if (Array.isArray(c.pastLoans)) {
+                    let seenOld = new Set([c.id]);
+                    c.pastLoans.forEach(old => {
+                        if (old && old.id && !seenOld.has(old.id) && old.approvalDate === sysDateStr) {
+                            seenOld.add(old.id);
+                            insAmt += (Number(old.insuranceAmt) || 0);
+                        }
+                    });
+                }
+
                 let isWeekly = (c.planType || 'daily').includes('weekly');
                 getAllClientTransactions(c).forEach(t => {
                     if (!t || !t.type || !isCollectionTxType(t.type)) return;
                     let actDate = t.collectedOn || t.date;
                     if (actDate !== sysDateStr) return;
                     let amt = Number(t.amount) || 0;
-                    if (isWeekly) weeklyColl += amt; else dailyColl += amt;
+                    if (t.type === 'Direct Settle') settleAmt += amt;
+                    else if (t.type === 'Advance' || t.type === 'Advance (Pre-Settle)' || t.type === 'Custom Pay' || t.type.includes('Custom Pay (Late Mark)')) advAmt += amt;
+                    else if (isWeekly) weeklyColl += amt;
+                    else dailyColl += amt;
+
                     let mType = t.mode || (t.type === 'Online App' ? 'upi' : 'cash');
                     if (mType === 'upi') upiColl += amt;
                 });
 
                 if (isActuallyToday && c.status === 'Active' && c.tempActionDate === realTodayStr && c.lastDayEndProcessed !== realTodayStr) {
-                    let amt = 0, isUpi = false;
                     if (['received', 'received_cash', 'received_upi', 'online_paid'].includes(c.emiSettled)) {
-                        amt = getEffectiveCycleEmi(c);
-                        isUpi = (c.emiSettled === 'received_upi' || c.emiSettled === 'online_paid');
-                    } else if (c.advancePaid > 0) {
-                        amt = Math.min(Number(c.outstanding) || 0, Number(c.advancePaid) || 0);
-                        isUpi = (c.customPayMode === 'upi');
-                    }
-                    if (amt > 0) {
+                        let amt = getEffectiveCycleEmi(c);
                         if (isWeekly) weeklyColl += amt; else dailyColl += amt;
-                        if (isUpi) upiColl += amt;
+                        if (c.emiSettled === 'received_upi' || c.emiSettled === 'online_paid') upiColl += amt;
+                    } else if (c.advancePaid > 0) {
+                        let amt = Math.min(Number(c.outstanding) || 0, Number(c.advancePaid) || 0);
+                        advAmt += amt;
+                        if (c.customPayMode === 'upi') upiColl += amt;
                     }
                 }
             });
-            return { dailyColl, weeklyColl, upiColl };
+            return { dailyColl, weeklyColl, settleAmt, insAmt, advAmt, upiColl };
         }
 
         function addCashbookRow(side, label = '', amt = '') {
@@ -13311,7 +13374,7 @@
             let row = document.createElement('div');
             row.className = `cb-extra-row-${side} flex gap-2 items-center bg-white p-2 rounded-xl border ${side === 'receipt' ? 'border-emerald-100' : 'border-rose-100'}`;
             row.innerHTML = `
-                <input type="text" value="${escapeCbHtml(label)}" placeholder="${side === 'receipt' ? 'Particular (e.g. Insurance/HO Cash)' : 'Particular (e.g. Bank Deposit/Exp.)'}" class="cb-row-label flex-1 p-2 bg-slate-50 border border-slate-200 rounded-lg text-[10px] font-bold focus:outline-none">
+                <input type="text" value="${escapeCbHtml(label)}" placeholder="${side === 'receipt' ? 'Koi Aur Aamdani' : 'Koi Aur Kharcha / Jama'}" class="cb-row-label flex-1 p-2 bg-slate-50 border border-slate-200 rounded-lg text-[10px] font-bold focus:outline-none">
                 <input type="number" min="0" value="${amt !== '' ? amt : ''}" oninput="recalcCashbookMath()" placeholder="₹0" class="cb-row-amt w-24 p-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-black text-right focus:outline-none">
                 <button type="button" onclick="this.parentElement.remove(); recalcCashbookMath();" class="w-7 h-7 bg-rose-50 hover:bg-rose-500 hover:text-white text-rose-600 rounded-lg font-black text-xs shrink-0">✕</button>
             `;
@@ -13323,9 +13386,8 @@
             let isoDate = getSafeValue('cb-entry-date');
             let sysDate = isoToSysDate(isoDate);
 
-            // Show live App Reference (read-only helper)
             let ref = computeAppCashbookReference(branch, sysDate);
-            setHtmlSafe('cb-app-ref-text', `Daily: ₹${ref.dailyColl.toLocaleString('en-IN')} | Weekly: ₹${ref.weeklyColl.toLocaleString('en-IN')} | UPI: ₹${ref.upiColl.toLocaleString('en-IN')}`);
+            setHtmlSafe('cb-app-ref-text', `Daily: ₹${ref.dailyColl.toLocaleString('en-IN')} | Weekly: ₹${ref.weeklyColl.toLocaleString('en-IN')} | Settle: ₹${ref.settleAmt.toLocaleString('en-IN')} | Ins: ₹${ref.insAmt.toLocaleString('en-IN')} | Adv: ₹${ref.advAmt.toLocaleString('en-IN')} | UPI: ₹${ref.upiColl.toLocaleString('en-IN')}`);
 
             let cb = getCashbookStore();
             let existing = (cb[branch] && cb[branch][sysDate] && !cb[branch][sysDate].deleted) ? cb[branch][sysDate] : null;
@@ -13336,13 +13398,21 @@
             if (payZone) payZone.innerHTML = '';
 
             let banner = document.getElementById('cb-existing-banner');
+            const setCbVal = (id, v) => { let el = document.getElementById(id); if (el) el.value = v; };
 
             if (existing) {
-                document.getElementById('cb-opening-bal').value = existing.openingBalance || 0;
-                document.getElementById('cb-daily-coll').value = existing.dailyColl || '';
-                document.getElementById('cb-weekly-coll').value = existing.weeklyColl || '';
-                document.getElementById('cb-upi-deposit').value = existing.upiDeposit || '';
-                document.getElementById('cb-remarks').value = existing.remarks || '';
+                setCbVal('cb-opening-bal', existing.openingBalance || 0);
+                setCbVal('cb-daily-coll', existing.dailyColl || '');
+                setCbVal('cb-weekly-coll', existing.weeklyColl || '');
+                setCbVal('cb-settle-amt', existing.settleAmt || '');
+                setCbVal('cb-ins-amt', existing.insAmt || '');
+                setCbVal('cb-adv-amt', existing.advAmt || '');
+                setCbVal('cb-ho-in', existing.hoCashIn || '');
+                setCbVal('cb-upi-deposit', existing.upiDeposit || '');
+                setCbVal('cb-cash-disb', existing.cashDisbursal || '');
+                setCbVal('cb-bank-dep', existing.bankDeposit || '');
+                setCbVal('cb-branch-exp', existing.branchExpense || '');
+                setCbVal('cb-remarks', existing.remarks || '');
                 (existing.extraReceipts || []).forEach(r => addCashbookRow('receipt', r.label, r.amount));
                 (existing.extraPayments || []).forEach(p => addCashbookRow('payment', p.label, p.amount));
                 if (banner) {
@@ -13350,11 +13420,8 @@
                     banner.classList.remove('hidden');
                 }
             } else {
-                document.getElementById('cb-opening-bal').value = 0;
-                document.getElementById('cb-daily-coll').value = '';
-                document.getElementById('cb-weekly-coll').value = '';
-                document.getElementById('cb-upi-deposit').value = '';
-                document.getElementById('cb-remarks').value = '';
+                setCbVal('cb-opening-bal', 0);
+                ['cb-daily-coll', 'cb-weekly-coll', 'cb-settle-amt', 'cb-ins-amt', 'cb-adv-amt', 'cb-ho-in', 'cb-upi-deposit', 'cb-cash-disb', 'cb-bank-dep', 'cb-branch-exp', 'cb-remarks'].forEach(id => setCbVal(id, ''));
                 if (banner) banner.classList.add('hidden');
             }
             recalcCashbookMath();
@@ -13364,11 +13431,15 @@
             let branch = getSafeValue('cb-entry-branch');
             let sysDate = isoToSysDate(getSafeValue('cb-entry-date'));
             let ref = computeAppCashbookReference(branch, sysDate);
-            document.getElementById('cb-daily-coll').value = ref.dailyColl || 0;
-            document.getElementById('cb-weekly-coll').value = ref.weeklyColl || 0;
-            document.getElementById('cb-upi-deposit').value = ref.upiColl || 0;
+            const setCbVal = (id, v) => { let el = document.getElementById(id); if (el) el.value = v || 0; };
+            setCbVal('cb-daily-coll', ref.dailyColl);
+            setCbVal('cb-weekly-coll', ref.weeklyColl);
+            setCbVal('cb-settle-amt', ref.settleAmt);
+            setCbVal('cb-ins-amt', ref.insAmt);
+            setCbVal('cb-adv-amt', ref.advAmt);
+            setCbVal('cb-upi-deposit', ref.upiColl);
             recalcCashbookMath();
-            showNotification('Auto-Filled ⚡', 'App totals fill ho gaye — ab aap manually adjust kar sakte hain.', '📒');
+            showNotification('App Se Bhar Gaya ⚡', 'Daily, Weekly, Settlement, Insurance, Advance aur UPI fill ho gaye — ab manually check kar lein.', '📒');
         }
 
         function setCashbookOpening(mode) {
@@ -13396,10 +13467,19 @@
         }
 
         function recalcCashbookMath() {
-            let opening = Math.max(0, parseFloat(getSafeValue('cb-opening-bal')) || 0);
-            let daily = Math.max(0, parseFloat(getSafeValue('cb-daily-coll')) || 0);
-            let weekly = Math.max(0, parseFloat(getSafeValue('cb-weekly-coll')) || 0);
-            let upi = Math.max(0, parseFloat(getSafeValue('cb-upi-deposit')) || 0);
+            const num = (id) => Math.max(0, parseFloat(getSafeValue(id)) || 0);
+            let opening = num('cb-opening-bal');
+            let daily = num('cb-daily-coll');
+            let weekly = num('cb-weekly-coll');
+            let settleAmt = num('cb-settle-amt');
+            let insAmt = num('cb-ins-amt');
+            let advAmt = num('cb-adv-amt');
+            let hoCashIn = num('cb-ho-in');
+
+            let upi = num('cb-upi-deposit');
+            let cashDisbursal = num('cb-cash-disb');
+            let bankDeposit = num('cb-bank-dep');
+            let branchExpense = num('cb-branch-exp');
 
             let extraRecSum = 0;
             document.querySelectorAll('.cb-extra-row-receipt').forEach(r => {
@@ -13410,9 +13490,11 @@
                 extraPaySum += Math.max(0, parseFloat(r.querySelector('.cb-row-amt')?.value) || 0);
             });
 
-            let totalRec = Math.round(daily + weekly + extraRecSum);
+            // Pure Client Collection (for apples-to-apples Cashbook vs App audit — excludes HO Cash & Insurance)
+            let clientCollectionTotal = Math.round(daily + weekly + settleAmt + advAmt);
+            let totalRec = Math.round(daily + weekly + settleAmt + insAmt + advAmt + hoCashIn + extraRecSum);
             let grandRec = Math.round(opening + totalRec);
-            let totalPay = Math.round(upi + extraPaySum);
+            let totalPay = Math.round(upi + cashDisbursal + bankDeposit + branchExpense + extraPaySum);
             let closing = Math.round(grandRec - totalPay);
             let grandPay = Math.round(totalPay + closing);
 
@@ -13425,7 +13507,7 @@
                 closeEl.className = closing < 0 ? 'text-xl text-rose-400 font-black' : 'text-xl text-cyan-300 font-black';
             }
             setHtmlSafe('cb-calc-pay-grand', `₹${grandPay.toLocaleString('en-IN')}`);
-            return { opening, daily, weekly, upi, totalRec, grandRec, totalPay, closing, grandPay };
+            return { opening, daily, weekly, settleAmt, insAmt, advAmt, hoCashIn, upi, cashDisbursal, bankDeposit, branchExpense, clientCollectionTotal, totalRec, grandRec, totalPay, closing, grandPay };
         }
 
         async function saveCashbookEntry(event) {
@@ -13475,9 +13557,17 @@
                     openingBalance: Math.round(math.opening),
                     dailyColl: Math.round(math.daily),
                     weeklyColl: Math.round(math.weekly),
+                    settleAmt: Math.round(math.settleAmt),
+                    insAmt: Math.round(math.insAmt),
+                    advAmt: Math.round(math.advAmt),
+                    hoCashIn: Math.round(math.hoCashIn),
                     extraReceipts: extraReceipts,
                     upiDeposit: Math.round(math.upi),
+                    cashDisbursal: Math.round(math.cashDisbursal),
+                    bankDeposit: Math.round(math.bankDeposit),
+                    branchExpense: Math.round(math.branchExpense),
                     extraPayments: extraPayments,
+                    clientCollectionTotal: math.clientCollectionTotal,
                     totalReceipts: math.totalRec,
                     grandTotal: math.grandRec,
                     totalPayments: math.totalPay,
@@ -13490,7 +13580,6 @@
                     deleted: false
                 };
 
-                // 1. Save immediately in local memory + LocalForage (offline-safe)
                 let cb = getCashbookStore();
                 if (!cb[branch]) cb[branch] = {};
                 cb[branch][sysDate] = entryObj;
@@ -13498,7 +13587,6 @@
                 serverDb["SYSTEM_SETTINGS"].lastUpdated = Date.now();
                 await localforage.setItem('opas_local_db', serverDb);
 
-                // 2. Cloud merge + push (only marks synced if server genuinely returns 200 OK)
                 let syncedOnline = false;
                 if (navigator.onLine) {
                     try {
@@ -13599,7 +13687,7 @@
         function getFilteredCashbookEntries() {
             let isStaff = (currentLoggedInRole === 'staff');
             let branchFilter = isStaff ? getStaffAssignedBranch() : (getSafeValue('cb-reg-branch') || 'ALL');
-            let monthFilter = getSafeValue('cb-reg-month'); // YYYY-MM or ""
+            let monthFilter = getSafeValue('cb-reg-month');
             let q = getSafeValue('cb-reg-search').trim().toLowerCase();
 
             let cb = getCashbookStore();
@@ -13622,7 +13710,6 @@
                 });
             });
 
-            // Newest date first
             list.sort((a, b) => parseSysDate(b.date) - parseSysDate(a.date));
             return list;
         }
@@ -13641,16 +13728,27 @@
                 lifeClosing += (Number(e.closingBalance) || 0);
 
                 let safeB = escapeCbHtml(e.branch).replace(/'/g, "\\'");
+                const optRow = (lbl, val, cls) => (Number(val) || 0) > 0
+                    ? `<div class="flex justify-between text-[10px] py-1 border-b border-slate-100"><span class="text-slate-600 font-bold">${lbl}</span><span class="font-black ${cls}">₹${Number(val).toLocaleString('en-IN')}</span></div>`
+                    : '';
+
                 let recRows = `
                     <div class="flex justify-between text-[10px] py-1 border-b border-slate-100"><span class="text-slate-500 font-bold">Opening Bal</span><span class="font-black text-slate-700">${(Number(e.openingBalance) || 0) > 0 ? '₹' + Number(e.openingBalance).toLocaleString('en-IN') : 'NILL'}</span></div>
                     <div class="flex justify-between text-[10px] py-1 border-b border-slate-100"><span class="text-slate-600 font-bold">Daily Coll.</span><span class="font-black text-emerald-700">₹${(Number(e.dailyColl) || 0).toLocaleString('en-IN')}</span></div>
                     <div class="flex justify-between text-[10px] py-1 border-b border-slate-100"><span class="text-slate-600 font-bold">Weekly Coll.</span><span class="font-black text-emerald-700">₹${(Number(e.weeklyColl) || 0).toLocaleString('en-IN')}</span></div>
+                    ${optRow('Settlement', e.settleAmt, 'text-amber-700')}
+                    ${optRow('Insurance Fee', e.insAmt, 'text-indigo-700')}
+                    ${optRow('Advance/OD', e.advAmt, 'text-blue-700')}
+                    ${optRow('HO/Bank Cash', e.hoCashIn, 'text-slate-700')}
                     ${(e.extraReceipts || []).map(r => `<div class="flex justify-between text-[10px] py-1 border-b border-slate-100"><span class="text-slate-600 font-bold truncate pr-1">${escapeCbHtml(r.label)}</span><span class="font-black text-emerald-700">₹${(Number(r.amount) || 0).toLocaleString('en-IN')}</span></div>`).join('')}
                     <div class="flex justify-between text-[10px] py-1 bg-emerald-50/70 px-1.5 rounded mt-1"><span class="font-black text-emerald-800">Total</span><span class="font-black text-emerald-800">₹${(Number(e.totalReceipts) || 0).toLocaleString('en-IN')}</span></div>
                 `;
 
                 let payRows = `
                     <div class="flex justify-between text-[10px] py-1 border-b border-slate-100"><span class="text-slate-600 font-bold">UPI Deposit</span><span class="font-black text-blue-700">₹${(Number(e.upiDeposit) || 0).toLocaleString('en-IN')}</span></div>
+                    ${optRow('Cash Loan Diya', e.cashDisbursal, 'text-rose-700')}
+                    ${optRow('Bank/HO Dep.', e.bankDeposit, 'text-purple-700')}
+                    ${optRow('Branch Kharcha', e.branchExpense, 'text-slate-700')}
                     ${(e.extraPayments || []).map(p => `<div class="flex justify-between text-[10px] py-1 border-b border-slate-100"><span class="text-slate-600 font-bold truncate pr-1">${escapeCbHtml(p.label)}</span><span class="font-black text-rose-600">₹${(Number(p.amount) || 0).toLocaleString('en-IN')}</span></div>`).join('')}
                     <div class="flex justify-between text-[10px] py-1 bg-rose-50/70 px-1.5 rounded mt-1"><span class="font-black text-rose-700">Total</span><span class="font-black text-rose-700">₹${(Number(e.totalPayments) || 0).toLocaleString('en-IN')}</span></div>
                     <div class="flex justify-between text-[10px] py-1 bg-cyan-50 px-1.5 rounded mt-1 border border-cyan-200"><span class="font-black text-cyan-800">Closing Bal</span><span class="font-black text-cyan-900">₹${(Number(e.closingBalance) || 0).toLocaleString('en-IN')}</span></div>
@@ -13724,7 +13822,6 @@
             if (!confirm(`⚠️ Delete Cashbook entry for ${branch} (${sysDate})?`)) return;
             let cb = getCashbookStore();
             if (cb[branch] && cb[branch][sysDate]) {
-                // Tombstone prevents offline devices from resurrecting deleted entries
                 cb[branch][sysDate] = { deleted: true, updatedAt: Date.now() };
                 await localforage.setItem('opas_local_db', serverDb);
                 if (navigator.onLine) {
@@ -13741,12 +13838,12 @@
         function exportCashbookCSV() {
             let entries = getFilteredCashbookEntries();
             if (entries.length === 0) { alert("Export karne ke liye koi Cashbook entry nahi hai."); return; }
-            let csv = "\uFEFFDate,Branch,Opening Balance,Daily Coll,Weekly Coll,Extra Receipts,Total Receipts,Grand Total,UPI Deposit,Extra Payments,Total Payments,Closing Balance,Submitted By,Remarks\n";
+            let csv = "\uFEFFDate,Branch,Opening Balance,Daily Coll,Weekly Coll,Direct Settlement,Insurance Fee,Advance/Penalty,HO Cash In,Extra Receipts,Total Receipts,Grand Total,UPI Deposit,Cash Disbursal,Bank/HO Deposit,Branch Expense,Extra Payments,Total Payments,Closing Balance,Submitted By,Remarks\n";
             entries.forEach(e => {
                 let exR = (e.extraReceipts || []).map(x => `${x.label}:${x.amount}`).join(' | ').replace(/,/g, ' ');
                 let exP = (e.extraPayments || []).map(x => `${x.label}:${x.amount}`).join(' | ').replace(/,/g, ' ');
                 let rem = (e.remarks || '').replace(/,/g, ' ');
-                csv += `${e.date},${(e.branch || '').replace(/,/g, '')},${e.openingBalance || 0},${e.dailyColl || 0},${e.weeklyColl || 0},${exR},${e.totalReceipts || 0},${e.grandTotal || 0},${e.upiDeposit || 0},${exP},${e.totalPayments || 0},${e.closingBalance || 0},${(e.submittedBy || '').replace(/,/g, '')},${rem}\n`;
+                csv += `${e.date},${(e.branch || '').replace(/,/g, '')},${e.openingBalance || 0},${e.dailyColl || 0},${e.weeklyColl || 0},${e.settleAmt || 0},${e.insAmt || 0},${e.advAmt || 0},${e.hoCashIn || 0},${exR},${e.totalReceipts || 0},${e.grandTotal || 0},${e.upiDeposit || 0},${e.cashDisbursal || 0},${e.bankDeposit || 0},${e.branchExpense || 0},${exP},${e.totalPayments || 0},${e.closingBalance || 0},${(e.submittedBy || '').replace(/,/g, '')},${rem}\n`;
             });
             let blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
             let url = URL.createObjectURL(blob);
@@ -13770,8 +13867,8 @@
             let rows = entries.map(e => `
                 <table class="w-full border-collapse border-2 border-slate-900 text-[11px] mb-4">
                     <tr class="bg-slate-100">
-                        <th colspan="2" class="border border-slate-800 p-2 text-left">RECEIPTS — ${e.date} (${escapeCbHtml(e.branch)})</th>
-                        <th colspan="2" class="border border-slate-800 p-2 text-left">PAYMENTS — Sign: ${escapeCbHtml(e.submittedBy || '')}</th>
+                        <th colspan="2" class="border border-slate-800 p-2 text-left">RECEIPTS (जमा) — ${e.date} (${escapeCbHtml(e.branch)})</th>
+                        <th colspan="2" class="border border-slate-800 p-2 text-left">PAYMENTS (भुगतान) — Sign: ${escapeCbHtml(e.submittedBy || '')}</th>
                     </tr>
                     <tr>
                         <td class="border border-slate-800 p-2">Opening Balance</td>
@@ -13780,21 +13877,27 @@
                         <td class="border border-slate-800 p-2 text-right font-bold">₹${(Number(e.upiDeposit) || 0).toLocaleString('en-IN')}</td>
                     </tr>
                     <tr>
-                        <td class="border border-slate-800 p-2">Daily Coll. / Weekly Coll.</td>
+                        <td class="border border-slate-800 p-2">Daily + Weekly Coll.</td>
                         <td class="border border-slate-800 p-2 text-right font-bold">₹${(Number(e.dailyColl) || 0).toLocaleString('en-IN')} + ₹${(Number(e.weeklyColl) || 0).toLocaleString('en-IN')}</td>
-                        <td class="border border-slate-800 p-2">Other Payments</td>
-                        <td class="border border-slate-800 p-2 text-right">${(e.extraPayments || []).map(p => `${escapeCbHtml(p.label)}: ₹${p.amount}`).join(', ') || '-'}</td>
+                        <td class="border border-slate-800 p-2">Cash Loan / Bank Dep.</td>
+                        <td class="border border-slate-800 p-2 text-right font-bold">₹${(Number(e.cashDisbursal) || 0).toLocaleString('en-IN')} / ₹${(Number(e.bankDeposit) || 0).toLocaleString('en-IN')}</td>
                     </tr>
                     <tr>
-                        <td class="border border-slate-800 p-2">Other Receipts</td>
-                        <td class="border border-slate-800 p-2 text-right">${(e.extraReceipts || []).map(r => `${escapeCbHtml(r.label)}: ₹${r.amount}`).join(', ') || '-'}</td>
+                        <td class="border border-slate-800 p-2">Settlement / Insurance / Adv.</td>
+                        <td class="border border-slate-800 p-2 text-right font-bold">₹${(Number(e.settleAmt) || 0).toLocaleString('en-IN')} / ₹${(Number(e.insAmt) || 0).toLocaleString('en-IN')} / ₹${(Number(e.advAmt) || 0).toLocaleString('en-IN')}</td>
+                        <td class="border border-slate-800 p-2">Branch Kharcha / Other</td>
+                        <td class="border border-slate-800 p-2 text-right">₹${(Number(e.branchExpense) || 0).toLocaleString('en-IN')} ${(e.extraPayments || []).length ? '| ' + e.extraPayments.map(p => `${escapeCbHtml(p.label)}: ₹${p.amount}`).join(', ') : ''}</td>
+                    </tr>
+                    <tr>
+                        <td class="border border-slate-800 p-2">HO Cash / Other Receipts</td>
+                        <td class="border border-slate-800 p-2 text-right">₹${(Number(e.hoCashIn) || 0).toLocaleString('en-IN')} ${(e.extraReceipts || []).length ? '| ' + e.extraReceipts.map(r => `${escapeCbHtml(r.label)}: ₹${r.amount}`).join(', ') : ''}</td>
                         <td class="border border-slate-800 p-2 font-bold">Total Payments</td>
                         <td class="border border-slate-800 p-2 text-right font-bold">₹${(Number(e.totalPayments) || 0).toLocaleString('en-IN')}</td>
                     </tr>
                     <tr>
                         <td class="border border-slate-800 p-2 font-bold">Total Receipts</td>
                         <td class="border border-slate-800 p-2 text-right font-bold">₹${(Number(e.totalReceipts) || 0).toLocaleString('en-IN')}</td>
-                        <td class="border border-slate-800 p-2 font-bold">Closing Balance</td>
+                        <td class="border border-slate-800 p-2 font-bold">Closing Balance (Cash)</td>
                         <td class="border border-slate-800 p-2 text-right font-black">₹${(Number(e.closingBalance) || 0).toLocaleString('en-IN')}</td>
                     </tr>
                     <tr class="bg-slate-100 font-black">
@@ -13814,9 +13917,10 @@
                 window.onafterprint = () => restoreFromPrintView();
             }, 500);
         }
+   
 
-        // =========================================================================
-        // 📈 OPAS CRORES GROWTH, VALUATION SCALER, AUTO CATCH-UP & 15-TOOLKIT ENGINE
+            // =========================================================================
+        // 📈 OPAS ASLI NET WORTH, GROWTH & HISAAB ENGINE (100% REAL DATABASE DATA)
         // =========================================================================
         function formatINRCompact(val) {
             let n = Number(val) || 0;
@@ -13832,10 +13936,9 @@
             if (!sys.growthPlan) {
                 sys.growthPlan = {
                     enabled: false,
-                    targetLakhs: 100,
-                    valMode: 'aum',
+                    targetLakhs: 200,
                     dailyDisbursalTarget: 0,
-                    reinvestPct: 85,
+                    reinvestPct: 95,
                     monthlyFreshFund: 0,
                     startDate: formatSysDate(new Date()),
                     updatedAt: 0
@@ -13844,7 +13947,14 @@
             return sys.growthPlan;
         }
 
-        // Ground Truth Collection Helper: Cashbook (Primary) + App Ledger (Fallback + Audit Diff)
+        function getCashbookClientCollection(cbEntry) {
+            if (!cbEntry || cbEntry.deleted) return 0;
+            if (cbEntry.clientCollectionTotal !== undefined) return Number(cbEntry.clientCollectionTotal) || 0;
+            let base = (Number(cbEntry.dailyColl) || 0) + (Number(cbEntry.weeklyColl) || 0) + (Number(cbEntry.settleAmt) || 0) + (Number(cbEntry.advAmt) || 0);
+            return base > 0 ? base : (Number(cbEntry.totalReceipts) || 0);
+        }
+
+        // Ground Truth Collection Helper: Cashbook Client Collection (Primary) + App Ledger (Fallback + Audit Diff)
         function getTruthCollectionForBranchDate(branch, sysDateStr) {
             let appTotal = 0, appUpi = 0, appCash = 0;
             let realTodayStr = formatSysDate(new Date());
@@ -13879,7 +13989,6 @@
                 }
             });
 
-            // Check Cashbook (Ground Truth)
             let cbStore = ensureSystemSettings().cashbook || {};
             let cbBranchKey = Object.keys(cbStore).find(k => sameStr(k, branch));
             let cbEntry = (cbBranchKey && cbStore[cbBranchKey] && cbStore[cbBranchKey][sysDateStr] && !cbStore[cbBranchKey][sysDateStr].deleted)
@@ -13887,12 +13996,12 @@
                 : null;
 
             if (cbEntry) {
-                let cbRec = Number(cbEntry.totalReceipts) || 0;
+                let cbCol = getCashbookClientCollection(cbEntry);
                 return {
                     source: 'cashbook',
-                    truthTotal: cbRec,
+                    truthTotal: cbCol,
                     appTotal,
-                    diff: cbRec - appTotal,
+                    diff: cbCol - appTotal,
                     closingBalance: Number(cbEntry.closingBalance) || 0,
                     upi: Number(cbEntry.upiDeposit) || 0
                 };
@@ -13928,7 +14037,7 @@
             return sum;
         }
 
-        // Single-Pass Fast Branch Performance Weights (500x faster on 600+ clients, Cashbook-first)
+        // Single-Pass Fast Branch Performance Weights (Cashbook-first, 100% Real DB Averages)
         function getAllBranchPerformanceWeights(refDateObj = new Date()) {
             let ref = new Date(refDateObj); ref.setHours(0, 0, 0, 0);
             let normB = (s) => (s || '').toString().trim().toLowerCase();
@@ -13961,7 +14070,6 @@
                 stats[b] = { branch: b, avgDailyCol: 0, avgDailyDisb: 0, col30d: 0, disb30d: 0, activeClients: 0, activeAum: 0, overdue: 0, staffCount: 0, score: 0, weight: 0 };
             });
 
-            // Single pass over serverDb
             Object.keys(serverDb).forEach(m => {
                 if (m === 'SYSTEM_SETTINGS') return;
                 let c = serverDb[m];
@@ -14006,7 +14114,6 @@
                 }
             });
 
-            // Single pass over staffDb
             Object.keys(staffDb).forEach(u => {
                 let s = staffDb[u];
                 if (s && s.branch) {
@@ -14015,7 +14122,6 @@
                 }
             });
 
-            // Overlay Cashbook as Ground Truth
             let cbStore = ensureSystemSettings().cashbook || {};
             Object.keys(cbStore).forEach(b => {
                 let nb = normB(b);
@@ -14023,7 +14129,7 @@
                 let bObj = cbStore[b] || {};
                 workingDates.forEach(dStr => {
                     if (bObj[dStr] && !bObj[dStr].deleted) {
-                        cbColByDay[nb][dStr] = Number(bObj[dStr].totalReceipts) || 0;
+                        cbColByDay[nb][dStr] = getCashbookClientCollection(bObj[dStr]);
                     }
                 });
             });
@@ -14056,18 +14162,18 @@
             return { branches, stats };
         }
 
-        // SINGLE SOURCE OF TRUTH: Branch Daily Disbursal Target + Fast Single-Pass Catch-Up Carry-Forward
+        // SINGLE SOURCE OF TRUTH: Branch Daily Disbursal Target + Automatic Carry-Forward Catch-Up
         function getBranchDailyTargetInfo(branch, targetDateObj = new Date(), precomputedPerf = null) {
             let tDate = new Date(targetDateObj); tDate.setHours(0, 0, 0, 0);
             let targetStr = formatSysDate(tDate);
             let sys = ensureSystemSettings();
             let gp = getGrowthPlanConfig();
             let bConfig = sys.bonusConfig || { enabled: true, minCollectionPct: 85, bonusAmount: 80, targetMultiplier: 1.0 };
+            let perf = precomputedPerf || getAllBranchPerformanceWeights(tDate);
+            let bKey = Object.keys(perf.stats).find(k => sameStr(k, branch));
+            let weight = bKey ? perf.stats[bKey].weight : (1 / Math.max(1, perf.branches.length));
 
             if (gp.enabled && (Number(gp.dailyDisbursalTarget) || 0) > 0) {
-                let perf = precomputedPerf || getAllBranchPerformanceWeights(tDate);
-                let bKey = Object.keys(perf.stats).find(k => sameStr(k, branch));
-                let weight = bKey ? perf.stats[bKey].weight : (1 / Math.max(1, perf.branches.length));
                 let baseTarget = Math.max(500, Math.round((gp.dailyDisbursalTarget * weight) / 500) * 500);
 
                 let monthStart = new Date(tDate.getFullYear(), tDate.getMonth(), 1);
@@ -14082,7 +14188,6 @@
                     cursor.setDate(cursor.getDate() + 1);
                 }
 
-                // Single scan for MTD Disbursal (before today + today)
                 let actualDisbBefore = 0, actualDisbToday = 0;
                 Object.keys(serverDb).forEach(m => {
                     if (m === 'SYSTEM_SETTINGS') return;
@@ -14108,7 +14213,7 @@
                 let aheadBy = Math.max(0, actualDisbBefore - expectedBefore);
 
                 return {
-                    modeLabel: 'Auto Growth Plan',
+                    modeLabel: 'Locked Target',
                     baseTarget,
                     catchUp,
                     aheadBy,
@@ -14119,7 +14224,7 @@
                 };
             }
 
-            // Fallback Mode: Cashbook-First Yesterday Collection × Multiplier
+            // Fallback Mode: Cashbook-First Yesterday Collection × Multiplier (with real Branch % Share)
             let yCollected = 0;
             for (let back = 1; back <= 3; back++) {
                 let yDate = new Date(tDate); yDate.setDate(yDate.getDate() - back);
@@ -14132,20 +14237,20 @@
                     break;
                 }
             }
+            if (yCollected === 0 && bKey && perf.stats[bKey]) yCollected = perf.stats[bKey].avgDailyCol || 0;
             let mul = bConfig.targetMultiplier !== undefined ? parseFloat(bConfig.targetMultiplier) : 1.0;
             if (isNaN(mul)) mul = 1.0;
             let baseTarget = Math.round((yCollected * mul) / 500) * 500;
-            if (baseTarget === 0 && mul > 0 && bConfig.enabled) baseTarget = 10000;
 
             return {
-                modeLabel: 'Collection Multiplier',
+                modeLabel: 'Kal Ki Collection Se',
                 baseTarget,
                 catchUp: 0,
                 aheadBy: 0,
                 finalTarget: baseTarget,
                 expectedMtd: baseTarget,
-                actualMtd: getBranchDisbursalOnDate(branch, formatSysDate(tDate)),
-                weightPct: 100
+                actualMtd: getBranchDisbursalOnDate(branch, targetStr),
+                weightPct: Math.round(weight * 100)
             };
         }
 
@@ -14153,7 +14258,7 @@
             let inp = document.getElementById('ge-target-lakhs');
             let sld = document.getElementById('ge-target-slider');
             if (inp) inp.value = lakhs;
-            if (sld) sld.value = Math.min(5000, lakhs);
+            if (sld) sld.value = Math.min(2500, lakhs);
             renderGrowthEngine();
         }
 
@@ -14161,65 +14266,62 @@
             let gp = getGrowthPlanConfig();
             let inp = document.getElementById('ge-target-lakhs');
             let sld = document.getElementById('ge-target-slider');
-            let mode = document.getElementById('ge-val-mode');
             let reinv = document.getElementById('ge-sim-reinv');
             let fund = document.getElementById('ge-sim-fund');
 
-            if (inp) inp.value = gp.targetLakhs || 100;
-            if (sld) sld.value = Math.min(5000, gp.targetLakhs || 100);
-            if (mode) mode.value = gp.valMode || 'aum';
-            if (reinv) { reinv.value = gp.reinvestPct || 85; setHtmlSafe('ge-lbl-reinv', (gp.reinvestPct || 85) + '%'); }
+            if (inp) inp.value = gp.targetLakhs || 200;
+            if (sld) sld.value = Math.min(2500, gp.targetLakhs || 200);
+            if (reinv) { reinv.value = gp.reinvestPct || 95; setHtmlSafe('ge-lbl-reinv', (gp.reinvestPct || 95) + '%'); }
             if (fund) { fund.value = gp.monthlyFreshFund || 0; setHtmlSafe('ge-lbl-fund', '₹' + Number(gp.monthlyFreshFund || 0).toLocaleString('en-IN')); }
             window.geNpaTouched = false;
         }
 
-        function simulateDaysToTarget(startAum, targetValuation, valMode, valMultiple, avgRoi, avgCycleDays, monthlyOpex, reinvestPct, monthlyFreshFund, npaPct) {
-            let r = Math.max(0.05, avgRoi / 100);
-            let cycle = Math.max(25, avgCycleDays);
-            let dailyOpex = monthlyOpex / 26;
-            let dailyFresh = monthlyFreshFund / 26;
-            let simAum = Math.max(10000, startAum);
-
-            const evalVal = (aum) => {
-                if (valMode === 'aum') return aum * valMultiple;
-                let mProfit = (aum * r / (cycle / 26)) - monthlyOpex - (aum * (npaPct / 100) * 0.05);
-                return Math.max(0, mProfit * 12 * valMultiple);
-            };
-
-            if (evalVal(simAum) >= targetValuation) {
-                return { reached: true, workingDays: 0, day1Disb: Math.round(((simAum / cycle) * (reinvestPct / 100)) / 500) * 500, endAum: simAum };
+        // Pure Database-Anchored Compounding (Day-1 matches actual DB 30-day average collection!)
+        function simulateDaysToNetWorth(startAum, officeCash, targetNetWorth, realDailyColRate, avgRoi, monthlyOpex, reinvestPct, monthlyFreshFund, currentParPct, simNpaPct) {
+            let currentNet = startAum + officeCash;
+            if (currentNet >= targetNetWorth) {
+                return { reached: true, workingDays: 0, day1Disb: Math.round(((startAum * realDailyColRate) * (reinvestPct / 100)) / 500) * 500 };
+            }
+            if (startAum <= 0 && monthlyFreshFund <= 0) {
+                return { reached: false, stalled: true, workingDays: -1, day1Disb: 0 };
             }
 
+            let r = avgRoi / 100;
+            let dailyOpex = monthlyOpex / 26;
+            let dailyFresh = monthlyFreshFund / 26;
+            let npaAdj = (100 - simNpaPct) / Math.max(1, 100 - currentParPct);
+            let simAum = startAum;
             let day1Disb = 0;
-            let maxWorkingDays = 3120; // 10 years cap
+            let maxWorkingDays = 3120; // 10 yrs cap
+
             for (let d = 1; d <= maxWorkingDays; d++) {
-                let dailyCol = (simAum / cycle) * Math.max(0.5, 1 - (npaPct / 100));
+                let dailyCol = simAum * realDailyColRate * npaAdj;
                 let dailyDisb = Math.max(0, (dailyCol - dailyOpex) * (reinvestPct / 100) + dailyFresh);
                 if (d === 1) day1Disb = dailyDisb;
 
                 let nextAum = simAum - dailyCol + (dailyDisb * (1 + r));
                 if (nextAum <= simAum + 1 && dailyFresh <= 0) {
-                    return { reached: false, stalled: true, workingDays: -1, day1Disb, endAum: simAum };
+                    return { reached: false, stalled: true, workingDays: -1, day1Disb };
                 }
                 simAum = nextAum;
-                if (evalVal(simAum) >= targetValuation) {
-                    return { reached: true, workingDays: d, day1Disb, endAum: simAum };
+                if ((simAum + officeCash) >= targetNetWorth) {
+                    return { reached: true, workingDays: d, day1Disb };
                 }
             }
-            return { reached: false, stalled: false, workingDays: maxWorkingDays, day1Disb, endAum: simAum };
+            return { reached: false, stalled: false, workingDays: maxWorkingDays, day1Disb };
         }
 
         function formatWorkingDaysDuration(workingDays) {
-            if (workingDays === 0) return { text: 'Already Achieved 🎉', dateStr: formatSysDate(new Date()) };
-            if (workingDays < 0) return { text: 'Stalled (Add Fund / Cut NPA)', dateStr: 'Not Reaching' };
+            if (workingDays === 0) return { text: 'Target Poora Hai 🎉', dateStr: formatSysDate(new Date()) };
+            if (workingDays < 0) return { text: 'Wapas Loan % Badhao', dateStr: 'Speed Kam Hai' };
             let calDays = Math.ceil(workingDays * (7 / 6));
             let years = Math.floor(calDays / 365);
             let months = Math.floor((calDays % 365) / 30);
             let days = (calDays % 365) % 30;
             let parts = [];
-            if (years > 0) parts.push(`${years} Yr`);
-            if (months > 0) parts.push(`${months} Mo`);
-            if (days > 0 || parts.length === 0) parts.push(`${days} Days`);
+            if (years > 0) parts.push(`${years} Saal`);
+            if (months > 0) parts.push(`${months} Mahine`);
+            if (days > 0 || parts.length === 0) parts.push(`${days} Din`);
             let targetD = new Date();
             targetD.setDate(targetD.getDate() + calDays);
             return { text: parts.join(' '), dateStr: formatSysDate(targetD) };
@@ -14231,12 +14333,10 @@
                 let todayObj = new Date(); todayObj.setHours(0, 0, 0, 0);
                 let todayStr = formatSysDate(todayObj);
 
-                // 1. Gather Live Portfolio Metrics
-                let currentAum = 0, totalOd = 0, roiWeighted = 0, cycleWeighted = 0, principalSum = 0, activeCount = 0;
-                let planMix = {};
-                let centreMap = {};
-                let referralCounts = {};
-                let goldmine = [];
+                // 1. LIVE DATABASE SCAN — ZERO GUESSWORK
+                let activeOutstanding = 0, principalInField = 0, totalOd = 0;
+                let roiWeighted = 0, cycleWeighted = 0, principalSum = 0, activeCount = 0;
+                let planMix = {}, centreMap = {}, referralCounts = {}, goldmine = [];
 
                 Object.keys(serverDb).forEach(m => {
                     if (m === 'SYSTEM_SETTINGS') return;
@@ -14252,19 +14352,21 @@
                         activeCount++;
                         let out = Number(c.outstanding) || 0;
                         let od = Number(c.overdue) || 0;
-                        let prin = Number(c.principal) || 10000;
-                        let roi = Number(c.roi) || 20;
-                        let dur = Number(c.duration) || 100;
+                        let prin = Number(c.principal) || 0;
+                        let totPay = Number(c.totalPayable) || 0;
+                        let roi = Number(c.roi) || 0;
+                        let dur = Number(c.duration) || 1;
                         let isWeekly = (c.planType || 'daily').includes('weekly');
                         let cycleW = isWeekly ? dur * 6 : dur;
 
-                        currentAum += out;
+                        activeOutstanding += out;
+                        if (totPay > 0 && prin > 0) principalInField += (out / totPay) * prin;
+                        else principalInField += out;
                         totalOd += od;
                         principalSum += prin;
                         roiWeighted += roi * prin;
                         cycleWeighted += cycleW * prin;
 
-                        // Plan Mix Optimizer Data
                         let pKey = c.planName || (isWeekly ? 'Weekly' : 'Daily');
                         if (!planMix[pKey]) planMix[pKey] = { count: 0, aum: 0, od: 0, roiSum: 0, cycleW };
                         planMix[pKey].count++;
@@ -14272,41 +14374,70 @@
                         planMix[pKey].od += od;
                         planMix[pKey].roiSum += roi;
 
-                        // Centre Density Data
                         let cKey = `${c.branch || 'NA'} • ${c.center || 'NA'}`;
                         if (!centreMap[cKey]) centreMap[cKey] = { branch: c.branch, center: c.center, count: 0, aum: 0, od: 0 };
                         centreMap[cKey].count++;
                         centreMap[cKey].aum += out;
                         centreMap[cKey].od += od;
 
-                        // Auto-Renewal Goldmine & Credit Ladder (finishing in <= 15 days + low overdue)
                         let remEmis = Math.max(0, dur - (Number(c.emisPaidCount) || 0));
                         let remDays = isWeekly ? remEmis * 7 : remEmis;
                         let bounceCount = (c.transactions || []).filter(t => t.type === 'Bounced').length;
                         if (remDays <= 15 && od <= (Number(c.cycleEmi) || 0) && bounceCount <= 2) {
                             let cyclesDone = (c.pastLoans ? c.pastLoans.length : 0) + 1;
-                            let ladderMul = cyclesDone >= 3 ? 2.0 : (cyclesDone === 2 ? 1.5 : 1.25);
-                            let nextSlab = Math.round((prin * ladderMul) / 5000) * 5000;
-                            if (nextSlab <= prin) nextSlab = prin + 5000;
-                            goldmine.push({ mobile: m, name: c.name, branch: c.branch, center: c.center, remDays, prin, nextSlab, cyclesDone });
+                            let nextSlab = Math.max(prin + 5000, Math.round((prin * (cyclesDone >= 2 ? 1.5 : 1.25)) / 5000) * 5000);
+                            goldmine.push({ mobile: m, name: c.name, branch: c.branch, center: c.center, remDays, prin, nextSlab });
                         }
                     }
                 });
 
-                let avgRoi = principalSum > 0 ? (roiWeighted / principalSum) : 20;
+                let pendingInterestInField = Math.max(0, activeOutstanding - principalInField);
+                let avgRoi = principalSum > 0 ? (roiWeighted / principalSum) : 0;
                 let avgCycleDays = principalSum > 0 ? (cycleWeighted / principalSum) : 100;
-                let avgTicket = activeCount > 0 ? Math.round(principalSum / activeCount) : 10000;
-                let currentParPct = currentAum > 0 ? (totalOd / currentAum) * 100 : 2;
+                let avgTicket = activeCount > 0 ? Math.round(principalSum / activeCount) : 0;
+                let avgOutPerClient = activeCount > 0 ? Math.round(activeOutstanding / activeCount) : 0;
+                let currentParPct = activeOutstanding > 0 ? (totalOd / activeOutstanding) * 100 : 0;
 
+                // Staff Salaries directly from staffDb (flag missing salaries honestly)
                 let staffKeys = Object.keys(staffDb);
-                let monthlyOpex = 0;
+                let monthlyOpex = 0, zeroSalStaff = [];
                 staffKeys.forEach(u => {
                     let s = staffDb[u];
-                    if (s) monthlyOpex += (Number(s.baseSalary) || 0) + (Number(s.meshAllow) || 0) + (Number(s.petrolAllow) || 0);
+                    if (!s) return;
+                    let sal = (Number(s.baseSalary) || 0) + (Number(s.meshAllow) || 0) + (Number(s.petrolAllow) || 0);
+                    monthlyOpex += sal;
+                    if (sal === 0) zeroSalStaff.push(s.name || u);
                 });
-                let avgStaffCost = staffKeys.length > 0 ? Math.round(monthlyOpex / staffKeys.length) : 12000;
+                let paidStaffCount = staffKeys.length - zeroSalStaff.length;
+                let avgStaffCost = paidStaffCount > 0 ? Math.round(monthlyOpex / paidStaffCount) : 0;
 
-                // Sync default NPA slider once on open
+                let salWarn = document.getElementById('ge-salary-warn');
+                if (salWarn) {
+                    if (zeroSalStaff.length > 0) {
+                        salWarn.innerText = `⚠️ ${zeroSalStaff.join(', ')} ki salary ₹0 hai — Manage Staff me dal dein taaki hisaab 100% accurate rahe.`;
+                        salWarn.classList.remove('hidden');
+                    } else {
+                        salWarn.classList.add('hidden');
+                    }
+                }
+
+                // Latest Cashbook Closing Balance (Real Cash in Office)
+                let perf = getAllBranchPerformanceWeights(todayObj);
+                let cbStore = ensureSystemSettings().cashbook || {};
+                let totalOfficeCash = 0, totalAvgDailyCol = 0, totalAvgDailyDisb = 0;
+                perf.branches.forEach(b => {
+                    totalAvgDailyCol += (perf.stats[b]?.avgDailyCol || 0);
+                    totalAvgDailyDisb += (perf.stats[b]?.avgDailyDisb || 0);
+                    let cbKey = Object.keys(cbStore).find(k => sameStr(k, b));
+                    let bCb = cbKey ? (cbStore[cbKey] || {}) : {};
+                    let latestDates = Object.keys(bCb).filter(d => bCb[d] && !bCb[d].deleted).sort((a, x) => parseSysDate(x) - parseSysDate(a));
+                    if (latestDates.length > 0) totalOfficeCash += Math.max(0, Number(bCb[latestDates[0]].closingBalance) || 0);
+                });
+
+                // 100% REAL NET WORTH (Active Field Outstanding + Office Cash)
+                let currentNetWorth = activeOutstanding + totalOfficeCash;
+                let safeNetWorth = Math.max(0, (activeOutstanding - totalOd) + totalOfficeCash);
+
                 if (!window.geNpaTouched) {
                     let npaEl = document.getElementById('ge-sim-npa');
                     let roundedPar = Math.min(20, Math.round(currentParPct * 2) / 2);
@@ -14314,94 +14445,93 @@
                     setHtmlSafe('ge-lbl-npa', roundedPar.toFixed(1) + '%');
                 }
 
-                // Read Scaler & What-If Controls
-                let targetLakhs = Math.max(10, parseFloat(getSafeValue('ge-target-lakhs')) || 100);
-                let targetValuation = targetLakhs * 100000;
-                let valMode = getSafeValue('ge-val-mode') || 'aum';
-                let valMultiple = valMode === 'aum' ? 2.0 : 10.0;
-                let reinvestPct = parseFloat(getSafeValue('ge-sim-reinv')) || 85;
+                let targetLakhs = Math.max(10, parseFloat(getSafeValue('ge-target-lakhs')) || 200);
+                let targetNetWorth = targetLakhs * 100000;
+                let reinvestPct = parseFloat(getSafeValue('ge-sim-reinv')) || 95;
                 let monthlyFreshFund = parseFloat(getSafeValue('ge-sim-fund')) || 0;
                 let simNpaPct = parseFloat(getSafeValue('ge-sim-npa'));
                 if (isNaN(simNpaPct)) simNpaPct = currentParPct;
                 let extraStaff = parseInt(getSafeValue('ge-sim-staff')) || 0;
                 let simOpex = monthlyOpex + (extraStaff * avgStaffCost);
-                // Extra staff boosts organic reinvestment capacity slightly (field reach)
-                let effReinvest = Math.min(100, reinvestPct + (extraStaff * 1.5));
 
-                let currMonthlyProfit = (currentAum * (avgRoi / 100) / (avgCycleDays / 26)) - monthlyOpex - (currentAum * (currentParPct / 100) * 0.05);
-                let currValuation = valMode === 'aum' ? (currentAum * valMultiple) : Math.max(0, currMonthlyProfit * 12 * valMultiple);
-                let reqAumForTarget = valMode === 'aum' ? (targetValuation / valMultiple) : Math.max(currentAum, (targetValuation / (12 * valMultiple) + simOpex) * (avgCycleDays / 26) / (avgRoi / 100));
+                // Real daily collection rate anchored to actual 30-day DB average
+                let realDailyColRate = (activeOutstanding > 0 && totalAvgDailyCol > 0)
+                    ? (totalAvgDailyCol / activeOutstanding)
+                    : (avgCycleDays > 0 ? 1 / avgCycleDays : 0);
 
-                // Run Compounding Simulation + Zero-NPA Drag Benchmark
-                let sim = simulateDaysToTarget(currentAum, targetValuation, valMode, valMultiple, avgRoi, avgCycleDays, simOpex, effReinvest, monthlyFreshFund, simNpaPct);
-                let simZeroNpa = simulateDaysToTarget(currentAum, targetValuation, valMode, valMultiple, avgRoi, avgCycleDays, simOpex, effReinvest, monthlyFreshFund, 0);
+                let sim = simulateDaysToNetWorth(activeOutstanding, totalOfficeCash, targetNetWorth, realDailyColRate, avgRoi, simOpex, reinvestPct, monthlyFreshFund, currentParPct, simNpaPct);
+                let simZeroNpa = simulateDaysToNetWorth(activeOutstanding, totalOfficeCash, targetNetWorth, realDailyColRate, avgRoi, simOpex, reinvestPct, monthlyFreshFund, currentParPct, 0);
 
                 let durInfo = formatWorkingDaysDuration(sim.workingDays);
-                let recommendedDailyDisb = Math.max(5000, Math.round((sim.day1Disb || ((currentAum / avgCycleDays) * (effReinvest / 100))) / 500) * 500);
-                let dailyFilesNeeded = Math.max(1, Math.ceil(recommendedDailyDisb / Math.max(5000, avgTicket)));
+                let recommendedDailyDisb = Math.max(0, Math.round((sim.day1Disb || 0) / 500) * 500);
+                let dailyFilesNeeded = avgTicket > 0 ? Math.max(1, Math.ceil(recommendedDailyDisb / avgTicket)) : 0;
+                let reqTotalClients = avgOutPerClient > 0 ? Math.ceil(targetNetWorth / avgOutPerClient) : 0;
+                let extraClientsNeeded = Math.max(0, reqTotalClients - activeCount);
 
-                window.geLastCalculated = { targetLakhs, valMode, recommendedDailyDisb, reinvestPct, monthlyFreshFund };
+                window.geLastCalculated = { targetLakhs, recommendedDailyDisb, reinvestPct, monthlyFreshFund };
 
-                // Bind Section 1 (Scaler)
-                setHtmlSafe('ge-curr-val', formatINRCompact(currValuation));
-                setHtmlSafe('ge-curr-aum', `AUM: ${formatINRCompact(currentAum)} | PAR: ${currentParPct.toFixed(1)}%`);
-                setHtmlSafe('ge-target-val-lbl', formatINRCompact(targetValuation));
-                setHtmlSafe('ge-target-aum-lbl', `Req AUM: ${formatINRCompact(reqAumForTarget)}`);
+                // Bind Section 1 (Asli Net Worth)
+                setHtmlSafe('ge-active-clients-pill', `${activeCount.toLocaleString('en-IN')} Active Clients`);
+                setHtmlSafe('ge-curr-val', formatINRCompact(currentNetWorth));
+                setHtmlSafe('ge-curr-aum', `Baaki: ${formatINRCompact(activeOutstanding)} + Cash: ${formatINRCompact(totalOfficeCash)}`);
+                setHtmlSafe('ge-target-val-lbl', formatINRCompact(targetNetWorth));
+                setHtmlSafe('ge-target-aum-lbl', `Gap: ${formatINRCompact(Math.max(0, targetNetWorth - currentNetWorth))}`);
+                setHtmlSafe('ge-real-principal', formatINRCompact(principalInField));
+                setHtmlSafe('ge-real-interest', formatINRCompact(pendingInterestInField));
+                setHtmlSafe('ge-safe-networth', formatINRCompact(safeNetWorth));
                 setHtmlSafe('ge-exact-time', durInfo.text);
                 setHtmlSafe('ge-target-date', durInfo.dateStr);
                 setHtmlSafe('ge-req-daily-disb', `₹${recommendedDailyDisb.toLocaleString('en-IN')}`);
-                setHtmlSafe('ge-req-daily-files', `${dailyFilesNeeded} Files/Day`);
+                setHtmlSafe('ge-curr-daily-disb-sub', `Abhi 30-Din Avg: ₹${totalAvgDailyDisb.toLocaleString('en-IN')}/din`);
+                setHtmlSafe('ge-req-extra-clients', `+${extraClientsNeeded.toLocaleString('en-IN')} Clients`);
+                setHtmlSafe('ge-req-daily-files', `Total ${reqTotalClients} chahiye • ~${dailyFilesNeeded} File/Din`);
 
                 let gp = getGrowthPlanConfig();
                 let unlockBtn = document.getElementById('ge-unlock-btn');
                 if (gp.enabled) {
-                    setHtmlSafe('ge-lock-status', `🔒 LOCKED: ₹${(gp.dailyDisbursalTarget || 0).toLocaleString('en-IN')}/Day synced across all Staff (Since ${gp.startDate})`);
+                    setHtmlSafe('ge-lock-status', `🔒 LOCKED: ₹${(gp.dailyDisbursalTarget || 0).toLocaleString('en-IN')}/Din sabhi Staff ke Dashboard me synced hai (Start: ${gp.startDate})`);
                     unlockBtn?.classList.remove('hidden');
                 } else {
-                    setHtmlSafe('ge-lock-status', 'Not locked yet — Click Lock to push Daily Target & Catch-Up to all Staff');
+                    setHtmlSafe('ge-lock-status', 'Abhi Lock nahi hai — Lock dabate hi sabhi Staff ka roz ka target auto-set ho jayega');
                     unlockBtn?.classList.add('hidden');
                 }
 
-                // Bind Section 3 & 4 (Monthly Pace & NPA Growth Drag)
-                let perf = getAllBranchPerformanceWeights(todayObj);
-                let globalMtdExp = 0, globalMtdAct = 0, globalCatchUp = 0;
+                // Bind Section 3 & 4 (Monthly Pace & Overdue Drag)
+                let globalMtdExp = 0, globalMtdAct = 0;
                 perf.branches.forEach(b => {
-                    let ti = getBranchDailyTargetInfo(b, todayObj);
+                    let ti = getBranchDailyTargetInfo(b, todayObj, perf);
                     globalMtdExp += ti.expectedMtd;
                     globalMtdAct += ti.actualMtd;
-                    globalCatchUp += ti.catchUp;
                 });
                 let paceDiff = globalMtdAct - globalMtdExp;
                 let paceEl = document.getElementById('ge-pace-badge');
                 if (paceEl) {
-                    paceEl.innerText = paceDiff >= 0 ? `+${formatINRCompact(paceDiff)} Ahead` : `-${formatINRCompact(Math.abs(paceDiff))} Behind`;
+                    paceEl.innerText = paceDiff >= 0 ? `+${formatINRCompact(paceDiff)} Aage` : `-${formatINRCompact(Math.abs(paceDiff))} Peeche`;
                     paceEl.className = paceDiff >= 0 ? 'text-base font-black text-emerald-400' : 'text-base font-black text-rose-400';
                 }
-                setHtmlSafe('ge-pace-detail', `MTD: ${formatINRCompact(globalMtdAct)} / ${formatINRCompact(globalMtdExp)}`);
+                setHtmlSafe('ge-pace-detail', `Baanta: ${formatINRCompact(globalMtdAct)} / ${formatINRCompact(globalMtdExp)}`);
 
-                let dragMonths = (sim.workingDays > 0 && simZeroNpa.workingDays >= 0) ? ((sim.workingDays - simZeroNpa.workingDays) / 26).toFixed(1) : '∞';
-                setHtmlSafe('ge-npa-drag', dragMonths === '∞' ? 'Growth Stalled!' : `${Math.max(0, Number(dragMonths))} Mo Lost`);
-                setHtmlSafe('ge-npa-drag-sub', `Blocked Overdue: ₹${totalOd.toLocaleString('en-IN')}`);
+                let dragDays = (sim.workingDays > 0 && simZeroNpa.workingDays >= 0) ? Math.max(0, Math.round((sim.workingDays - simZeroNpa.workingDays) * (7 / 6))) : -1;
+                setHtmlSafe('ge-npa-drag', dragDays < 0 ? 'Speed Ruki Hai' : (dragDays >= 60 ? `${(dragDays / 30).toFixed(1)} Mahine Late` : `${dragDays} Din Late`));
+                setHtmlSafe('ge-npa-drag-sub', `Ruka Overdue: ₹${totalOd.toLocaleString('en-IN')} (${currentParPct.toFixed(1)}%)`);
 
-                // Bind Section 5 & 6 (Cashbook vs App Audit + Idle Cash Leakage)
-                let reconHtml = '', mismatchBranches = 0, totalIdleCash = 0;
-                let cbStore = ensureSystemSettings().cashbook || {};
+                // Bind Section 5 & 6 (Cashbook vs App Hisaab Audit + Office Ruka Cash)
+                let reconHtml = '', mismatchBranches = 0;
                 perf.branches.forEach(b => {
                     let tInfo = getTruthCollectionForBranchDate(b, todayStr);
                     let isMismatch = (tInfo.source === 'cashbook' && Math.abs(tInfo.diff) > 0);
                     if (isMismatch) mismatchBranches++;
 
-                    // Latest Cashbook Closing Balance = Idle Cash in branch
-                    let bCb = cbStore[Object.keys(cbStore).find(k => sameStr(k, b))] || {};
+                    let cbKey = Object.keys(cbStore).find(k => sameStr(k, b));
+                    let bCb = cbKey ? (cbStore[cbKey] || {}) : {};
                     let latestDates = Object.keys(bCb).filter(d => bCb[d] && !bCb[d].deleted).sort((a, x) => parseSysDate(x) - parseSysDate(a));
                     let latestClosing = latestDates.length > 0 ? Math.max(0, Number(bCb[latestDates[0]].closingBalance) || 0) : 0;
-                    totalIdleCash += latestClosing;
 
                     let badge = tInfo.source === 'cashbook'
                         ? (isMismatch
-                            ? `<span class="bg-rose-500/20 text-rose-300 border border-rose-500/40 px-2 py-0.5 rounded text-[8px] font-black">Diff: ${tInfo.diff > 0 ? '+' : ''}₹${tInfo.diff.toLocaleString('en-IN')}</span>`
-                            : `<span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-2 py-0.5 rounded text-[8px] font-black">✓ Exact Tally</span>`)
-                        : `<span class="bg-amber-500/20 text-amber-300 border border-amber-500/40 px-2 py-0.5 rounded text-[8px] font-black">⏳ Cashbook Pending</span>`;
+                            ? `<span class="bg-rose-500/20 text-rose-300 border border-rose-500/40 px-2 py-0.5 rounded text-[8px] font-black">Fark: ${tInfo.diff > 0 ? '+' : ''}₹${tInfo.diff.toLocaleString('en-IN')}</span>`
+                            : `<span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-2 py-0.5 rounded text-[8px] font-black">✓ Bilkul Match</span>`)
+                        : `<span class="bg-amber-500/20 text-amber-300 border border-amber-500/40 px-2 py-0.5 rounded text-[8px] font-black">⏳ Cashbook Baaki</span>`;
 
                     reconHtml += `
                     <div class="bg-slate-800/80 border border-slate-700 p-3 rounded-xl flex justify-between items-center">
@@ -14411,155 +14541,161 @@
                         </div>
                         <div class="text-right">
                             ${badge}
-                            <span class="block text-[8px] text-cyan-300 font-bold mt-1">Idle Cash: ₹${latestClosing.toLocaleString('en-IN')}</span>
+                            <span class="block text-[8px] text-cyan-300 font-bold mt-1">Office Cash: ₹${latestClosing.toLocaleString('en-IN')}</span>
                         </div>
                     </div>`;
                 });
-                document.getElementById('ge-recon-zone').innerHTML = reconHtml || `<p class="text-[9px] text-slate-500 text-center">No branches configured.</p>`;
+                document.getElementById('ge-recon-zone').innerHTML = reconHtml || `<p class="text-[9px] text-slate-500 text-center">Koi branch nahi mili.</p>`;
                 let rBadge = document.getElementById('ge-recon-badge');
                 if (rBadge) {
-                    rBadge.innerText = mismatchBranches > 0 ? `⚠️ ${mismatchBranches} Mismatch` : '✅ All Tallied';
+                    rBadge.innerText = mismatchBranches > 0 ? `⚠️ ${mismatchBranches} Branch Fark` : '✅ Sab Match Hai';
                     rBadge.className = mismatchBranches > 0 ? 'text-[8px] font-black px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 uppercase' : 'text-[8px] font-black px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 uppercase';
                 }
-                setHtmlSafe('ge-idle-cash', `₹${totalIdleCash.toLocaleString('en-IN')}`);
-                let potentialIdleProfit = Math.round(totalIdleCash * (avgRoi / 100));
-                setHtmlSafe('ge-idle-sub', `Deploy now to unlock +₹${potentialIdleProfit.toLocaleString('en-IN')} interest`);
+                setHtmlSafe('ge-idle-cash', `₹${totalOfficeCash.toLocaleString('en-IN')}`);
+                let potentialIdleProfit = Math.round(totalOfficeCash * (avgRoi / 100));
+                setHtmlSafe('ge-idle-sub', totalOfficeCash > 0 ? `Loan me lagane se +₹${potentialIdleProfit.toLocaleString('en-IN')} byaj banega` : 'Koi cash khali nahi pada hai ✓');
 
-                // Bind Section 7 (Branch-Wise Weighted Target Splitter + Catch-Up)
+                // Bind Section 7 (Har Branch Ka Roz Ka Target)
                 let splitHtml = perf.branches.map(b => {
                     let st = perf.stats[b];
-                    let ti = getBranchDailyTargetInfo(b, todayObj);
+                    let ti = getBranchDailyTargetInfo(b, todayObj, perf);
                     let todayDisb = getBranchDisbursalOnDate(b, todayStr);
                     let pct = ti.finalTarget > 0 ? Math.min(100, Math.round((todayDisb / ti.finalTarget) * 100)) : 0;
                     return `
                     <div class="bg-slate-800 border border-slate-700 p-3 rounded-2xl space-y-2">
                         <div class="flex justify-between items-start">
                             <div>
-                                <p class="text-[11px] font-black text-white uppercase">${b} <span class="text-[8px] bg-indigo-500/30 text-indigo-300 px-1.5 py-0.5 rounded ml-1">${ti.weightPct}% Share</span></p>
-                                <p class="text-[8px] font-bold text-slate-400 mt-0.5">Avg Col: ₹${st.avgDailyCol.toLocaleString('en-IN')}/d • Avg Disb: ₹${st.avgDailyDisb.toLocaleString('en-IN')}/d</p>
+                                <p class="text-[11px] font-black text-white uppercase">${b} <span class="text-[8px] bg-indigo-500/30 text-indigo-300 px-1.5 py-0.5 rounded ml-1">${ti.weightPct}% Hissa</span></p>
+                                <p class="text-[8px] font-bold text-slate-400 mt-0.5">${st.activeClients} Clients • Avg Col: ₹${st.avgDailyCol.toLocaleString('en-IN')}/d • Avg Loan: ₹${st.avgDailyDisb.toLocaleString('en-IN')}/d</p>
                             </div>
                             <div class="text-right">
                                 <span class="text-xs font-black text-emerald-400">₹${ti.finalTarget.toLocaleString('en-IN')}</span>
-                                <span class="block text-[8px] font-bold ${ti.catchUp > 0 ? 'text-rose-400' : 'text-slate-400'}">${ti.catchUp > 0 ? '+₹' + ti.catchUp.toLocaleString('en-IN') + ' Catch-Up' : 'Base Target'}</span>
+                                <span class="block text-[8px] font-bold ${ti.catchUp > 0 ? 'text-rose-400' : 'text-slate-400'}">${ti.catchUp > 0 ? '+₹' + ti.catchUp.toLocaleString('en-IN') + ' Pichla Baaki' : 'Aaj Ka Target'}</span>
                             </div>
                         </div>
                         <div class="w-full bg-slate-900 rounded-full h-1.5"><div class="bg-gradient-to-r from-indigo-400 to-emerald-400 h-1.5 rounded-full" style="width:${pct}%"></div></div>
-                        <div class="flex justify-between text-[8px] font-bold text-slate-400"><span>Today Disbursed: ₹${todayDisb.toLocaleString('en-IN')}</span><span>${pct}% Done</span></div>
+                        <div class="flex justify-between text-[8px] font-bold text-slate-400"><span>Aaj Baanta: ₹${todayDisb.toLocaleString('en-IN')}</span><span>${pct}% Poora</span></div>
                     </div>`;
                 }).join('');
-                document.getElementById('ge-branch-split-zone').innerHTML = splitHtml || `<p class="text-[9px] text-slate-500 text-center">Add branches first.</p>`;
+                document.getElementById('ge-branch-split-zone').innerHTML = splitHtml || `<p class="text-[9px] text-slate-500 text-center">Branch add karein.</p>`;
 
-                // Bind Section 8 (Auto-Renewal Goldmine & Credit Ladder)
+                // Bind Section 8 (Jald Khatam Hone Wale Acche Clients)
                 goldmine.sort((a, b) => a.remDays - b.remDays);
                 setHtmlSafe('ge-goldmine-count', `${goldmine.length} Ready`);
                 let goldHtml = goldmine.slice(0, 25).map(g => {
-                    let msg = encodeURIComponent(`Namaste ${g.name} Ji,\nAapka OPAS loan bahut achhe record ke saath complete hone wala hai! Aap ₹${g.nextSlab.toLocaleString('en-IN')} ke pre-approved upgrade loan ke liye eligible hain. Renew karwane ke liye sampark karein.`);
+                    let msg = encodeURIComponent(`Namaste ${g.name} Ji,\nAapka OPAS loan bahut achhe record ke saath complete hone wala hai! Aap ₹${g.nextSlab.toLocaleString('en-IN')} ke naye loan ke liye ready hain. Renew karwane ke liye sampark karein.`);
                     return `
                     <div class="bg-slate-800/80 border border-emerald-500/20 p-3 rounded-xl flex justify-between items-center">
                         <div onclick="showClientFullInfo('${g.mobile}')" class="cursor-pointer flex-1">
-                            <p class="text-[10px] font-black text-white">${g.name} <span class="text-[8px] text-amber-300 ml-1">(${g.remDays}d left)</span></p>
-                            <p class="text-[8px] font-bold text-slate-400 mt-0.5">${g.branch} • ₹${g.prin.toLocaleString('en-IN')} ➡️ <span class="text-emerald-400 font-black">Upgrade ₹${g.nextSlab.toLocaleString('en-IN')}</span></p>
+                            <p class="text-[10px] font-black text-white">${g.name} <span class="text-[8px] text-amber-300 ml-1">(${g.remDays} din bache)</span></p>
+                            <p class="text-[8px] font-bold text-slate-400 mt-0.5">${g.branch} • Purana ₹${g.prin.toLocaleString('en-IN')} ➡️ <span class="text-emerald-400 font-black">Naya ₹${g.nextSlab.toLocaleString('en-IN')}</span></p>
                         </div>
-                        <a href="https://wa.me/91${g.mobile}?text=${msg}" target="_blank" class="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-black px-2.5 py-1.5 rounded-lg text-[9px] uppercase ml-2">💬 Pitch</a>
+                        <a href="https://wa.me/91${g.mobile}?text=${msg}" target="_blank" class="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-black px-2.5 py-1.5 rounded-lg text-[9px] uppercase ml-2">💬 WhatsApp</a>
                     </div>`;
                 }).join('');
-                document.getElementById('ge-goldmine-zone').innerHTML = goldHtml || `<p class="text-[9px] text-slate-500 text-center py-3">No good-standing loans finishing within 15 days.</p>`;
+                document.getElementById('ge-goldmine-zone').innerHTML = goldHtml || `<p class="text-[9px] text-slate-500 text-center py-3">Agle 15 din mein koi loan khatam nahi ho raha.</p>`;
 
-                // Bind Section 9 (Crores Milestone Roadmap)
-                let milestones = [25, 50, 100, 500, 1000, 2500, 5000];
-                let mileHtml = milestones.map(ml => {
+                // Bind Section 9 (Crores Tak Ka Safar — 100% Real Net Worth)
+                let milestones = [50, 100, 150, 200, 300, 500, 1000, 2500];
+                document.getElementById('ge-milestones-zone').innerHTML = milestones.map(ml => {
                     let mVal = ml * 100000;
-                    let pct = Math.min(100, Math.round((currValuation / mVal) * 100));
+                    let pct = Math.min(100, Math.round((currentNetWorth / mVal) * 100));
                     let done = pct >= 100;
                     return `
                     <div class="bg-slate-800/70 p-2.5 rounded-xl border ${done ? 'border-emerald-500/40' : 'border-slate-700'}">
                         <div class="flex justify-between text-[9px] font-black mb-1">
-                            <span class="${done ? 'text-emerald-400' : 'text-white'}">${done ? '🏆 ' : '🎯 '}${formatINRCompact(mVal)} Valuation</span>
+                            <span class="${done ? 'text-emerald-400' : 'text-white'}">${done ? '🏆 ' : '🎯 '}${formatINRCompact(mVal)} Asli Net Worth</span>
                             <span class="${done ? 'text-emerald-400' : 'text-cyan-300'}">${pct}%</span>
                         </div>
                         <div class="w-full bg-slate-900 rounded-full h-1.5"><div class="${done ? 'bg-emerald-400' : 'bg-gradient-to-r from-purple-500 to-cyan-400'} h-1.5 rounded-full" style="width:${pct}%"></div></div>
                     </div>`;
                 }).join('');
-                document.getElementById('ge-milestones-zone').innerHTML = mileHtml;
 
-                // Bind Section 10 (30 / 60 / 90-Day Forecast)
-                let forecastDays = [30, 60, 90];
-                let fHtml = forecastDays.map(fd => {
+                // Bind Section 10 (Agle 30 / 60 / 90 Din Ki Aamdani — Real DB Daily Collection Rate)
+                let npaAdjLive = (100 - simNpaPct) / Math.max(1, 100 - currentParPct);
+                document.getElementById('ge-forecast-zone').innerHTML = [30, 60, 90].map(fd => {
                     let wDays = Math.round(fd * (6 / 7));
-                    let estCol = Math.round((currentAum / avgCycleDays) * wDays * Math.max(0.5, 1 - simNpaPct / 100));
+                    let estCol = Math.round(activeOutstanding * realDailyColRate * npaAdjLive * wDays);
                     let estOpex = Math.round((simOpex / 30) * fd);
                     let estDisb = Math.round(recommendedDailyDisb * wDays);
                     let fundGap = Math.max(0, estDisb - Math.max(0, estCol - estOpex));
                     return `
                     <div class="bg-slate-800 border border-slate-700 p-2.5 rounded-2xl">
-                        <span class="block text-[9px] font-black text-cyan-300 uppercase mb-1">${fd} Days</span>
-                        <span class="block text-[8px] text-slate-400">Inflow</span>
+                        <span class="block text-[9px] font-black text-cyan-300 uppercase mb-1">${fd} Din</span>
+                        <span class="block text-[8px] text-slate-400">Collection Aayegi</span>
                         <span class="block text-xs font-black text-emerald-400">${formatINRCompact(estCol)}</span>
-                        <span class="block text-[8px] text-slate-400 mt-1">Need Fund</span>
-                        <span class="block text-[10px] font-black ${fundGap > 0 ? 'text-rose-400' : 'text-emerald-300'}">${fundGap > 0 ? formatINRCompact(fundGap) : 'Self-Funded ✓'}</span>
+                        <span class="block text-[8px] text-slate-400 mt-1">Extra Fund</span>
+                        <span class="block text-[10px] font-black ${fundGap > 0 ? 'text-rose-400' : 'text-emerald-300'}">${fundGap > 0 ? formatINRCompact(fundGap) : 'Apne Paiso Se ✓'}</span>
                     </div>`;
                 }).join('');
-                document.getElementById('ge-forecast-zone').innerHTML = fHtml;
 
-                // Bind Section 11 (Staff ROI & Profitability Leaderboard)
+                // Bind Section 11 (Staff Kharcha vs Kamai — Real Branch Share)
                 let staffRoiRows = staffKeys.map(u => {
                     let s = staffDb[u];
                     let cost = (Number(s.baseSalary) || 0) + (Number(s.meshAllow) || 0) + (Number(s.petrolAllow) || 0);
-                    let bPerf = perf.stats[Object.keys(perf.stats).find(k => sameStr(k, s.branch))] || { activeAum: 0, overdue: 0, staffCount: 1, col30d: 0 };
+                    let bKey = Object.keys(perf.stats).find(k => sameStr(k, s.branch));
+                    let bPerf = bKey ? perf.stats[bKey] : { activeAum: 0, staffCount: 1 };
                     let perStaffAum = bPerf.activeAum / Math.max(1, bPerf.staffCount);
-                    let perStaffYield = Math.round(perStaffAum * (avgRoi / 100) / Math.max(1, avgCycleDays / 26));
-                    let roiX = cost > 0 ? (perStaffYield / cost).toFixed(1) : '0.0';
-                    return { name: s.name || u, branch: s.branch, cost, perStaffYield, roiX: parseFloat(roiX) };
+                    let perStaffYield = avgCycleDays > 0 ? Math.round(perStaffAum * (avgRoi / 100) / Math.max(1, avgCycleDays / 26)) : 0;
+                    let roiX = cost > 0 ? parseFloat((perStaffYield / cost).toFixed(1)) : -1;
+                    return { name: s.name || u, branch: s.branch, cost, perStaffYield, roiX };
                 }).sort((a, b) => b.roiX - a.roiX);
 
                 document.getElementById('ge-staff-roi-zone').innerHTML = staffRoiRows.map((sr, i) => `
                     <div class="bg-slate-800/80 border border-slate-700 p-2.5 rounded-xl flex justify-between items-center">
                         <div>
                             <p class="text-[10px] font-black text-white">#${i + 1} ${sr.name} <span class="text-[8px] text-slate-400">(${sr.branch})</span></p>
-                            <p class="text-[8px] font-bold text-slate-400">Cost: ₹${sr.cost.toLocaleString('en-IN')}/mo • Yield: ₹${sr.perStaffYield.toLocaleString('en-IN')}/mo</p>
+                            <p class="text-[8px] font-bold text-slate-400">Salary: ₹${sr.cost.toLocaleString('en-IN')}/mo • Byaj Kamai: ₹${sr.perStaffYield.toLocaleString('en-IN')}/mo</p>
                         </div>
-                        <span class="text-xs font-black px-2 py-1 rounded-lg ${sr.roiX >= 2 ? 'bg-emerald-500/20 text-emerald-400' : (sr.roiX >= 1 ? 'bg-amber-500/20 text-amber-300' : 'bg-rose-500/20 text-rose-400')}">${sr.roiX}x ROI</span>
-                    </div>`).join('') || `<p class="text-[9px] text-slate-500 text-center">No staff records.</p>`;
+                        <span class="text-[10px] font-black px-2 py-1 rounded-lg ${sr.roiX < 0 ? 'bg-amber-500/20 text-amber-300' : (sr.roiX >= 2 ? 'bg-emerald-500/20 text-emerald-400' : 'bg-rose-500/20 text-rose-400')}">${sr.roiX < 0 ? 'Salary Set Karein' : sr.roiX + 'x Kamai'}</span>
+                    </div>`).join('') || `<p class="text-[9px] text-slate-500 text-center">Koi staff nahi mila.</p>`;
 
-                // Bind Section 12 (Centre Density Scanner)
+                // Bind Section 12 (Top 6 Bade Centres + Bottom 6 Chhote Centres)
                 let centresArr = Object.values(centreMap).sort((a, b) => b.count - a.count);
-                document.getElementById('ge-centre-density-zone').innerHTML = centresArr.slice(0, 12).map(cn => {
-                    let isPower = cn.count >= 10;
-                    let isWeak = cn.count <= 3;
-                    let tag = isPower ? '<span class="bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded text-[8px] font-black">🔥 Power</span>' : (isWeak ? '<span class="bg-rose-500/20 text-rose-300 px-2 py-0.5 rounded text-[8px] font-black">⚠️ Low Density</span>' : '<span class="bg-blue-500/20 text-blue-300 px-2 py-0.5 rounded text-[8px] font-black">Growing</span>');
-                    return `<div class="bg-slate-800/70 p-2.5 rounded-xl border border-slate-700 flex justify-between items-center"><div><p class="text-[10px] font-black text-white">${cn.center} <span class="text-[8px] text-slate-400">(${cn.branch})</span></p><p class="text-[8px] font-bold text-slate-400">${cn.count} Active • AUM ${formatINRCompact(cn.aum)}</p></div>${tag}</div>`;
-                }).join('') || `<p class="text-[9px] text-slate-500 text-center">No active centres.</p>`;
+                let topPower = centresArr.slice(0, 6);
+                let bottomWeak = centresArr.length > 6 ? centresArr.slice(-6).reverse() : [];
+                const renderCentreCard = (cn, forceWeak = false) => {
+                    let tag = forceWeak || cn.count <= 5
+                        ? '<span class="bg-rose-500/20 text-rose-300 px-2 py-0.5 rounded text-[8px] font-black">⚠️ Chhota Centre</span>'
+                        : '<span class="bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded text-[8px] font-black">🔥 Bada Centre</span>';
+                    return `<div class="bg-slate-800/70 p-2.5 rounded-xl border border-slate-700 flex justify-between items-center"><div><p class="text-[10px] font-black text-white">${cn.center} <span class="text-[8px] text-slate-400">(${cn.branch})</span></p><p class="text-[8px] font-bold text-slate-400">${cn.count} Active • Baaki ${formatINRCompact(cn.aum)}</p></div>${tag}</div>`;
+                };
+                let cenHtml = topPower.map(c => renderCentreCard(c, false)).join('');
+                if (bottomWeak.length > 0) {
+                    cenHtml += `<p class="text-[8px] font-black text-rose-400 uppercase tracking-widest pt-2">⚠️ Sabse Chhote Centres (Yahan Clients Badhayein)</p>` + bottomWeak.map(c => renderCentreCard(c, true)).join('');
+                }
+                document.getElementById('ge-centre-density-zone').innerHTML = cenHtml || `<p class="text-[9px] text-slate-500 text-center">Koi active centre nahi.</p>`;
 
-                // Bind Section 13 (New Branch Expansion Readiness)
+                // Bind Section 13 (Nayi Branch Kholne Ki Taiyari)
                 document.getElementById('ge-branch-ready-zone').innerHTML = perf.branches.map(b => {
                     let st = perf.stats[b];
                     let par = st.activeAum > 0 ? (st.overdue / st.activeAum) * 100 : 0;
                     let ready = st.activeClients >= 150 && par <= 8;
                     let pct = Math.min(100, Math.round((st.activeClients / 150) * 100));
-                    return `<div class="bg-slate-800/70 p-2.5 rounded-xl border ${ready ? 'border-emerald-500/40' : 'border-slate-700'} flex justify-between items-center"><div><p class="text-[10px] font-black text-white uppercase">${b}</p><p class="text-[8px] font-bold text-slate-400">${st.activeClients}/150 Clients • PAR ${par.toFixed(1)}%</p></div><span class="text-[8px] font-black px-2 py-1 rounded ${ready ? 'bg-emerald-500 text-slate-950' : 'bg-slate-700 text-slate-300'}">${ready ? '🚀 Ready to Expand' : pct + '% Scale'}</span></div>`;
-                }).join('') || `<p class="text-[9px] text-slate-500 text-center">No branches yet.</p>`;
+                    return `<div class="bg-slate-800/70 p-2.5 rounded-xl border ${ready ? 'border-emerald-500/40' : 'border-slate-700'} flex justify-between items-center"><div><p class="text-[10px] font-black text-white uppercase">${b}</p><p class="text-[8px] font-bold text-slate-400">${st.activeClients} Clients • Overdue ${par.toFixed(1)}%</p></div><span class="text-[8px] font-black px-2 py-1 rounded ${ready ? 'bg-emerald-500 text-slate-950' : 'bg-slate-700 text-slate-300'}">${ready ? '🚀 Nayi Branch Ready' : pct + '% Capacity'}</span></div>`;
+                }).join('') || `<p class="text-[9px] text-slate-500 text-center">Koi branch nahi.</p>`;
 
-                // Bind Section 14 (Best Plan Mix Optimizer)
+                // Bind Section 14 (Sabse Achha Chalne Wala Plan — 100% Real DB Stats)
                 let planRows = Object.keys(planMix).map(k => {
                     let p = planMix[k];
                     let avgPlanRoi = p.count > 0 ? (p.roiSum / p.count) : 0;
                     let defPct = p.aum > 0 ? (p.od / p.aum) * 100 : 0;
                     let annualYield = p.cycleW > 0 ? Math.round(avgPlanRoi * (312 / p.cycleW) - defPct) : 0;
-                    return { name: k, count: p.count, defPct, annualYield };
-                }).sort((a, b) => b.annualYield - a.annualYield);
+                    return { name: k, count: p.count, aum: p.aum, defPct, annualYield };
+                }).sort((a, b) => b.aum - a.aum);
                 document.getElementById('ge-plan-opt-zone').innerHTML = planRows.slice(0, 6).map((pr, idx) => `
                     <div class="bg-slate-800/70 p-2.5 rounded-xl border ${idx === 0 ? 'border-emerald-500/40' : 'border-slate-700'} flex justify-between items-center">
-                        <div><p class="text-[10px] font-black text-white">${idx === 0 ? '⭐ ' : ''}${pr.name}</p><p class="text-[8px] font-bold text-slate-400">${pr.count} Active • Default Risk ${pr.defPct.toFixed(1)}%</p></div>
-                        <span class="text-[10px] font-black text-emerald-400">${pr.annualYield}% Net/Yr</span>
-                    </div>`).join('') || `<p class="text-[9px] text-slate-500 text-center">No active loans.</p>`;
+                        <div><p class="text-[10px] font-black text-white">${idx === 0 ? '⭐ ' : ''}${pr.name} <span class="text-[8px] text-cyan-300">(${pr.count} Clients)</span></p><p class="text-[8px] font-bold text-slate-400">Baaki ${formatINRCompact(pr.aum)} • Overdue ${pr.defPct.toFixed(1)}%</p></div>
+                        <span class="text-[10px] font-black text-emerald-400">${pr.annualYield}%/Saal</span>
+                    </div>`).join('') || `<p class="text-[9px] text-slate-500 text-center">Koi active plan nahi.</p>`;
 
-                // Bind Section 15 (Zero-Cost Referrals)
+                // Bind Section 15 (Referrals)
                 let refArr = Object.entries(referralCounts).sort((a, b) => b[1] - a[1]);
                 document.getElementById('ge-referral-zone').innerHTML = refArr.slice(0, 8).map(([name, cnt]) => `
                     <div class="bg-slate-800/70 p-2.5 rounded-xl border border-slate-700 flex justify-between items-center">
                         <span class="text-[10px] font-black text-white">🤝 ${name}</span>
-                        <span class="text-[9px] font-black bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded">${cnt} Clients Referred</span>
-                    </div>`).join('') || `<p class="text-[9px] text-slate-500 text-center py-2">Fill "Referred By" in KYC form to track organic referrers.</p>`;
+                        <span class="text-[9px] font-black bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded">${cnt} Naye Clients</span>
+                    </div>`).join('') || `<p class="text-[9px] text-slate-500 text-center py-2">KYC form mein "Referred By" bharna shuru karein.</p>`;
 
             } catch (e) { console.error("Growth Engine Error:", e); }
         }
@@ -14568,15 +14704,14 @@
             if (currentLoggedInRole !== 'head') return;
             let calc = window.geLastCalculated;
             if (!calc) { renderGrowthEngine(); calc = window.geLastCalculated; }
-            if (!calc) return;
+            if (!calc || calc.recommendedDailyDisb <= 0) { alert("Pehle valid target aur Wapas Loan % set karein."); return; }
 
-            if (!confirm(`🔒 Lock Daily Disbursal Target of ₹${calc.recommendedDailyDisb.toLocaleString('en-IN')}/Day for ${formatINRCompact(calc.targetLakhs * 100000)} Valuation?\n\nSystem sabhi branches me avg collection & disbursal ke hisaab se target auto-split karega aur kam disbursal hone par agle din auto Carry-Forward (Catch-Up) add karega.`)) return;
+            if (!confirm(`🔒 Roz ₹${calc.recommendedDailyDisb.toLocaleString('en-IN')} Loan Target (${formatINRCompact(calc.targetLakhs * 100000)} Asli Net Worth) lock karein?\n\nHar branch ko uske avg hisaab se target milega aur kam loan baatne par agle din auto Catch-Up jud jayega.`)) return;
 
             let sys = ensureSystemSettings();
             sys.growthPlan = {
                 enabled: true,
                 targetLakhs: calc.targetLakhs,
-                valMode: calc.valMode,
                 dailyDisbursalTarget: calc.recommendedDailyDisb,
                 reinvestPct: calc.reinvestPct,
                 monthlyFreshFund: calc.monthlyFreshFund,
@@ -14587,7 +14722,7 @@
             try { await saveSystemSettings(); } catch (e) { await saveDataToCloud("SYSTEM_SETTINGS"); }
             renderGrowthEngine();
             refreshHeadDashboardStats();
-            showNotification('Growth Target Locked 🎯', `₹${calc.recommendedDailyDisb.toLocaleString('en-IN')}/Day synced to all Branches & Staff!`, '📈');
+            showNotification('Target Lock Ho Gaya 🎯', `₹${calc.recommendedDailyDisb.toLocaleString('en-IN')}/Din sabhi Staff ko sync ho gaya!`, '📈');
         }
 
         async function disableGrowthPlanLock() {
@@ -14599,7 +14734,7 @@
             try { await saveSystemSettings(); } catch (e) { await saveDataToCloud("SYSTEM_SETTINGS"); }
             renderGrowthEngine();
             refreshHeadDashboardStats();
-            showNotification('Target Unlocked', 'Staff switched back to Collection Multiplier mode.', '🔓');
+            showNotification('Target Unlock Ho Gaya', 'Ab staff kal ki collection ke hisaab se target dekhenge.', '🔓');
         }
 
         function updateHeadDashboardGrowthSummary(activeFilter, todayStr) {
@@ -14613,18 +14748,18 @@
                 if (r.source === 'cashbook' && Math.abs(r.diff) > 0) mismatchCount++;
             });
             if (mismatchCount > 0) {
-                sub.innerText = `⚠️ ${mismatchCount} Branch Cashbook vs App Mismatch • Tap to Audit`;
+                sub.innerText = `⚠️ ${mismatchCount} Branch Cashbook vs App Fark • Tap Karke Dekhein`;
                 sub.className = 'text-amber-300 text-[8px] font-black mt-0.5';
             } else if (gp.enabled) {
-                sub.innerText = `🎯 Target ${formatINRCompact(gp.targetLakhs * 100000)} • Daily ₹${(gp.dailyDisbursalTarget || 0).toLocaleString('en-IN')} Active`;
+                sub.innerText = `🎯 Target ${formatINRCompact(gp.targetLakhs * 100000)} • Roz ₹${(gp.dailyDisbursalTarget || 0).toLocaleString('en-IN')} Active`;
                 sub.className = 'text-emerald-300 text-[8px] font-bold mt-0.5';
             } else {
-                sub.innerText = 'Valuation Scaler • Auto Catch-Up • Cashbook Tally';
+                sub.innerText = 'Asli Net Worth • Auto Target • Cashbook Hisaab';
                 sub.className = 'text-emerald-300 text-[8px] font-bold mt-0.5';
             }
         }
 
-        // Staff-Only Renewal Goldmine Modal (Strictly Own Branch, No Valuation/Profit Leaks)
+        // Staff-Only Renewal Goldmine Modal (Strictly Own Branch, No Net Worth / Profit Leaks)
         function openStaffRenewalGoldmineModal() {
             let sKey = getStaffKey(currentlyLoggedInMobile || localStorage.getItem('opas_sess_id'));
             let myBranch = sKey ? staffDb[sKey]?.branch : '';
@@ -14648,43 +14783,44 @@
             list.sort((a, b) => a.remDays - b.remDays);
 
             let rows = list.map(g => {
-                let msg = encodeURIComponent(`Namaste ${g.name} Ji,\nAapka OPAS loan jald hi complete hone wala hai! Aap ₹${g.nextSlab.toLocaleString('en-IN')} ke upgrade renewal ke liye eligible hain.`);
+                let msg = encodeURIComponent(`Namaste ${g.name} Ji,\nAapka OPAS loan jald hi complete hone wala hai! Aap ₹${g.nextSlab.toLocaleString('en-IN')} ke naye renewal loan ke liye ready hain.`);
                 return `<div class="bg-white p-3.5 rounded-2xl border border-emerald-200 flex justify-between items-center shadow-sm">
                     <div onclick="closeGlobalModal(); showClientFullInfo('${g.mobile}')" class="cursor-pointer flex-1">
-                        <p class="text-xs font-black text-slate-900">${g.name} <span class="text-[9px] text-amber-600">(${g.remDays}d left)</span></p>
-                        <p class="text-[9px] font-bold text-slate-500 mt-0.5">${g.center} • Suggested: <span class="text-emerald-600 font-black">₹${g.nextSlab.toLocaleString('en-IN')}</span></p>
+                        <p class="text-xs font-black text-slate-900">${g.name} <span class="text-[9px] text-amber-600">(${g.remDays} din bache)</span></p>
+                        <p class="text-[9px] font-bold text-slate-500 mt-0.5">${g.center} • Naya Loan: <span class="text-emerald-600 font-black">₹${g.nextSlab.toLocaleString('en-IN')}</span></p>
                     </div>
-                    <a href="https://wa.me/91${g.mobile}?text=${msg}" target="_blank" class="bg-emerald-500 text-white font-black px-3 py-2 rounded-xl text-[9px] uppercase ml-2">💬 Call/WA</a>
+                    <a href="https://wa.me/91${g.mobile}?text=${msg}" target="_blank" class="bg-emerald-500 text-white font-black px-3 py-2 rounded-xl text-[9px] uppercase ml-2">💬 WhatsApp</a>
                 </div>`;
             }).join('');
 
             openGlobalModal(`
                 <div class="text-center border-b border-slate-100 pb-3 mb-4">
                     <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center mx-auto mb-2 text-2xl">🌟</div>
-                    <h3 class="text-sm font-black text-slate-900 uppercase tracking-widest">My Renewal Goldmine</h3>
-                    <p class="text-[9px] font-bold text-slate-500 uppercase mt-0.5">${myBranch} • Good Clients Finishing in 15 Days</p>
+                    <h3 class="text-sm font-black text-slate-900 uppercase tracking-widest">Jald Khatam Hone Wale Clients</h3>
+                    <p class="text-[9px] font-bold text-slate-500 uppercase mt-0.5">${myBranch} • Agle 15 Din Mein Finish</p>
                 </div>
-                <div class="space-y-2.5 max-h-[55vh] overflow-y-auto pr-1">${rows || '<p class="text-center text-[10px] font-bold text-slate-400 py-6">No clients finishing within 15 days.</p>'}</div>
-                <button onclick="closeGlobalModal()" class="btn-fluid w-full bg-slate-900 text-white font-black py-3.5 rounded-xl text-[10px] uppercase mt-4">Close</button>
+                <div class="space-y-2.5 max-h-[55vh] overflow-y-auto pr-1">${rows || '<p class="text-center text-[10px] font-bold text-slate-400 py-6">Agle 15 din mein koi loan khatam nahi ho raha.</p>'}</div>
+                <button onclick="closeGlobalModal()" class="btn-fluid w-full bg-slate-900 text-white font-black py-3.5 rounded-xl text-[10px] uppercase mt-4">Band Karein</button>
             `);
         }
 
         function printExecutiveGrowthPitch() {
             if (currentLoggedInRole !== 'head') return;
             renderGrowthEngine();
-            setHtmlSafe('pitch-gen-date', `Generated On: ${formatSysDate(new Date())} | Verified by OPAS Core Suite`);
+            setHtmlSafe('pitch-gen-date', `Date: ${formatSysDate(new Date())} | OPAS Micro Finance Pvt Ltd (Live Database Report)`);
             let body = document.getElementById('pitch-print-body');
             if (body) {
                 body.innerHTML = `
                     <table class="w-full border-collapse border-2 border-slate-900 text-left">
-                        <tr class="bg-slate-100"><th class="border border-slate-800 p-3">Key Metric</th><th class="border border-slate-800 p-3 text-right">Current Live Value</th></tr>
-                        <tr><td class="border border-slate-800 p-3 font-bold">Current Estimated Valuation</td><td class="border border-slate-800 p-3 text-right font-black">${document.getElementById('ge-curr-val')?.innerText || '-'}</td></tr>
-                        <tr><td class="border border-slate-800 p-3 font-bold">Portfolio Snapshot</td><td class="border border-slate-800 p-3 text-right font-bold">${document.getElementById('ge-curr-aum')?.innerText || '-'}</td></tr>
-                        <tr><td class="border border-slate-800 p-3 font-bold">Target Valuation Goal</td><td class="border border-slate-800 p-3 text-right font-black">${document.getElementById('ge-target-val-lbl')?.innerText || '-'} (${document.getElementById('ge-target-aum-lbl')?.innerText || ''})</td></tr>
-                        <tr><td class="border border-slate-800 p-3 font-bold">Projected Timeline & Target Date</td><td class="border border-slate-800 p-3 text-right font-black">${document.getElementById('ge-exact-time')?.innerText || '-'} (${document.getElementById('ge-target-date')?.innerText || '-'})</td></tr>
-                        <tr><td class="border border-slate-800 p-3 font-bold">Required Daily Disbursal Pace</td><td class="border border-slate-800 p-3 text-right font-black">${document.getElementById('ge-req-daily-disb')?.innerText || '-'} (${document.getElementById('ge-req-daily-files')?.innerText || ''})</td></tr>
-                        <tr><td class="border border-slate-800 p-3 font-bold">Idle Branch Cash Ready to Deploy</td><td class="border border-slate-800 p-3 text-right font-bold">${document.getElementById('ge-idle-cash')?.innerText || '₹0'}</td></tr>
-                        <tr><td class="border border-slate-800 p-3 font-bold">NPA Growth Drag</td><td class="border border-slate-800 p-3 text-right font-bold">${document.getElementById('ge-npa-drag')?.innerText || '-'} (${document.getElementById('ge-npa-drag-sub')?.innerText || ''})</td></tr>
+                        <tr class="bg-slate-100"><th class="border border-slate-800 p-3">Details</th><th class="border border-slate-800 p-3 text-right">Asli Live Value</th></tr>
+                        <tr><td class="border border-slate-800 p-3 font-bold">Total Active Clients</td><td class="border border-slate-800 p-3 text-right font-black">${document.getElementById('ge-active-clients-pill')?.innerText || '-'}</td></tr>
+                        <tr><td class="border border-slate-800 p-3 font-bold">Abhi Ki Asli Net Worth (Field + Cash)</td><td class="border border-slate-800 p-3 text-right font-black">${document.getElementById('ge-curr-val')?.innerText || '-'} (${document.getElementById('ge-curr-aum')?.innerText || ''})</td></tr>
+                        <tr><td class="border border-slate-800 p-3 font-bold">Asli Mool / Bacha Byaj / Safe Net Worth</td><td class="border border-slate-800 p-3 text-right font-bold">${document.getElementById('ge-real-principal')?.innerText || '-'} / ${document.getElementById('ge-real-interest')?.innerText || '-'} / ${document.getElementById('ge-safe-networth')?.innerText || '-'}</td></tr>
+                        <tr><td class="border border-slate-800 p-3 font-bold">Aapka Target & Baaki Gap</td><td class="border border-slate-800 p-3 text-right font-black">${document.getElementById('ge-target-val-lbl')?.innerText || '-'} (${document.getElementById('ge-target-aum-lbl')?.innerText || ''})</td></tr>
+                        <tr><td class="border border-slate-800 p-3 font-bold">Real Speed Se Time & Date</td><td class="border border-slate-800 p-3 text-right font-black">${document.getElementById('ge-exact-time')?.innerText || '-'} (${document.getElementById('ge-target-date')?.innerText || '-'})</td></tr>
+                        <tr><td class="border border-slate-800 p-3 font-bold">Roz Loan Baatna Hai / Extra Clients</td><td class="border border-slate-800 p-3 text-right font-black">${document.getElementById('ge-req-daily-disb')?.innerText || '-'} (${document.getElementById('ge-req-extra-clients')?.innerText || ''})</td></tr>
+                        <tr><td class="border border-slate-800 p-3 font-bold">Office Mein Ruka Cash</td><td class="border border-slate-800 p-3 text-right font-bold">${document.getElementById('ge-idle-cash')?.innerText || '₹0'}</td></tr>
+                        <tr><td class="border border-slate-800 p-3 font-bold">Overdue Se Nuksan</td><td class="border border-slate-800 p-3 text-right font-bold">${document.getElementById('ge-npa-drag')?.innerText || '-'} (${document.getElementById('ge-npa-drag-sub')?.innerText || ''})</td></tr>
                     </table>
                     <div class="pt-12 flex justify-between text-[11px] font-bold">
                         <span class="border-t border-slate-600 pt-1">Authorized Signatory (Chairman)</span>
@@ -14699,6 +14835,7 @@
                 window.onafterprint = () => restoreFromPrintView();
             }, 500);
         }
+    
 
         // Prevent Memory Leak of QR Timer
 
