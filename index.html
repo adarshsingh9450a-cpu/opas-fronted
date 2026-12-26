@@ -153,8 +153,140 @@
             -moz-appearance: textfield; 
             appearance: textfield; /* 🌟 Linter Warning Fix */
         }
+        /* ========================================================= */
+        /* ✨ OPAS UI 2.0 — NATIVE FINTECH POLISH & MOTION ENGINE     */
+        /* ========================================================= */
+        .app-container {
+            background: radial-gradient(circle at 0% 0%, rgba(99, 102, 241, 0.14) 0%, transparent 45%),
+                        radial-gradient(circle at 100% 100%, rgba(16, 185, 129, 0.12) 0%, transparent 45%),
+                        linear-gradient(180deg, #f8fafc 0%, #eef2f6 100%);
+        }
+        .app-body {
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: 2.5rem;
+        }
+        /* Smooth Panel Switch Animation */
+        @keyframes panelSpringIn {
+            0% { opacity: 0; transform: translateY(14px) scale(0.985); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .panel-spring-in {
+            animation: panelSpringIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        /* Staggered Card Reveal */
+        @keyframes cardPopUp {
+            0% { opacity: 0; transform: translateY(16px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        .opas-stagger-item {
+            animation: cardPopUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        /* Tactile Button Bounce */
+        button, a.btn-fluid {
+            -webkit-tap-highlight-color: transparent;
+        }
+        .tap-tile {
+            transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, background-color 0.2s ease;
+        }
+        .tap-tile:active {
+            transform: scale(0.93) !important;
+        }
+        /* Sidebar Category & Active State */
+        .sb-cat-label {
+            font-size: 9px;
+            font-weight: 900;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: #64748b;
+            padding: 10px 8px 4px 8px;
+        }
+        .sidebar-item-active {
+            box-shadow: 0 0 0 1.5px rgba(96, 165, 250, 0.7), 0 8px 20px -6px rgba(37, 99, 235, 0.55) !important;
+            transform: translateX(4px);
+        }
+        /* Native Floating Bottom Navigation Dock */
+        #app-bottom-nav {
+            background: rgba(15, 23, 42, 0.94);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-bottom: max(0.45rem, env(safe-area-inset-bottom));
+            box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.18);
+        }
+        .bnav-btn {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            padding: 6px 4px;
+            border-radius: 14px;
+            color: #94a3b8;
+            transition: all 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+            flex: 1;
+        }
+        .bnav-btn .bnav-icon {
+            font-size: 18px;
+            line-height: 1;
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .bnav-btn .bnav-lbl {
+            font-size: 8.5px;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+        .bnav-btn.bnav-active {
+            color: #ffffff;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.28), rgba(16, 185, 129, 0.22));
+            box-shadow: inset 0 0 0 1px rgba(147, 197, 253, 0.35);
+        }
+        .bnav-btn.bnav-active .bnav-icon {
+            transform: translateY(-2px) scale(1.16);
+        }
+        .bnav-btn.bnav-active::after {
+            content: '';
+            position: absolute;
+            top: -1px;
+            width: 22px;
+            height: 3px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #38bdf8, #34d399);
+        }
+        .bnav-btn:active { transform: scale(0.9); }
+
+        /* Smooth Bottom Sheet Modal */
+        @keyframes sheetSlideUp {
+            from { opacity: 0; transform: translateY(28px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .modal-zoom { animation: sheetSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+        /* Subtle Shimmer Border for Hero Cards */
+        .hero-gloss {
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-gloss::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -120%;
+            width: 60%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+            transform: skewX(-20deg);
+            animation: heroShine 5.5s infinite;
+            pointer-events: none;
+        }
+        @keyframes heroShine {
+            0%, 70% { left: -120%; }
+            100% { left: 160%; }
+        }
+
         @media print {
             #print-growth-pitch-template { display: block !important; }
+            #app-bottom-nav, #sidebar-backdrop { display: none !important; }
         }
     </style>
 </head>
@@ -210,97 +342,115 @@
             <div class="text-center mt-auto pt-6 pb-2 text-[8px] font-bold text-slate-400 uppercase tracking-widest">Protected by OPAS Security</div>
         </div>
 
-        <header id="app-header" class="bg-white/95 backdrop-blur-md sticky top-0 z-40 flex justify-between items-center py-3 px-4 shadow-sm border-b border-slate-200 hidden">
-            <div class="flex items-center gap-3">
-                <button onclick="toggleSidebarMenu(true)" id="sidebar-toggle-btn" class="p-2 bg-slate-50 border border-slate-200 rounded-lg hover:bg-slate-100 btn-fluid"><span class="text-lg">☰</span></button>
-                <div class="flex flex-col"><h1 class="text-xs font-black text-slate-900 uppercase">OPAS FINANCE</h1><p class="text-[8px] font-black text-blue-600 uppercase tracking-widest">Pvt Ltd Suite</p></div>
+                <header id="app-header" class="bg-white/90 backdrop-blur-xl sticky top-0 z-40 flex justify-between items-center py-2.5 px-3.5 shadow-[0_4px_20px_rgba(15,23,42,0.06)] border-b border-slate-200/80 hidden shrink-0">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <button onclick="toggleSidebarMenu(true)" id="sidebar-toggle-btn" class="w-10 h-10 flex items-center justify-center bg-slate-900 text-white rounded-xl shadow-md tap-tile shrink-0"><span class="text-base leading-none">☰</span></button>
+                <div class="flex flex-col min-w-0">
+                    <div class="flex items-center gap-1.5">
+                        <h1 id="header-active-title" class="text-xs font-black text-slate-900 uppercase tracking-wide truncate">Dashboard</h1>
+                        <span id="header-net-dot" class="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_#10b981] shrink-0" title="Online"></span>
+                    </div>
+                    <p class="text-[8px] font-black text-indigo-600 uppercase tracking-[0.16em] truncate">OPAS Micro Finance</p>
+                </div>
             </div>
             
             <!-- 🌟 Hidden Google Translate Box -->
             <div id="google_translate_element" class="hidden"></div>
-            <div class="flex items-center gap-2">
-                <!-- 🌟 NAYA: Background Auto-Sync Indicator (Hidden by default) -->
-                <div id="header-sync-badge" class="hidden items-center gap-1.5 bg-indigo-50 border border-indigo-200 px-2.5 py-1 rounded-lg shadow-sm transition-all animate-fade">
+            <div class="flex items-center gap-1.5 shrink-0">
+                <div id="header-sync-badge" class="hidden items-center gap-1.5 bg-indigo-50 border border-indigo-200 px-2 py-1 rounded-lg shadow-sm transition-all animate-fade">
                     <span class="relative flex h-2 w-2">
                       <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
                       <span class="relative inline-flex rounded-full h-2 w-2 bg-indigo-500"></span>
                     </span>
-                    <span class="text-[8px] font-black text-indigo-700 uppercase tracking-widest" id="header-sync-text">Auto-Syncing</span>
+                    <span class="text-[8px] font-black text-indigo-700 uppercase tracking-widest" id="header-sync-text">Syncing</span>
                 </div>
 
-                <button onclick="forceCloudSync(event)" class="w-10 h-10 flex items-center justify-center text-blue-600 bg-blue-50 border border-blue-200 rounded-lg hover:bg-blue-600 hover:text-white btn-fluid transition-colors shadow-sm" title="Sync Latest Data"><span class="text-lg">🔄</span></button>
-                <button onclick="logout()" class="w-10 h-10 flex items-center justify-center text-rose-500 bg-rose-50 border border-rose-200 rounded-lg hover:bg-rose-500 hover:text-white btn-fluid transition-colors shadow-sm"><span class="text-lg">⏻</span></button>
+                <button onclick="forceCloudSync(event)" class="w-9 h-9 flex items-center justify-center text-blue-600 bg-blue-50 border border-blue-200/80 rounded-xl hover:bg-blue-600 hover:text-white tap-tile transition-colors shadow-sm" title="Sync Latest Data"><span class="text-base">🔄</span></button>
+                <button onclick="logout()" class="w-9 h-9 flex items-center justify-center text-rose-500 bg-rose-50 border border-rose-200/80 rounded-xl hover:bg-rose-500 hover:text-white tap-tile transition-colors shadow-sm" title="Logout"><span class="text-base">⏻</span></button>
             </div>
         </header>
 
-        <div id="app-sidebar-menu" class="bg-slate-950 text-white p-5 shadow-2xl transform -translate-x-full sidebar-menu flex flex-col w-[80%] max-w-[300px]">
-            <div class="flex justify-between items-center pb-4 border-b border-slate-800">
-                <div><span class="text-xs font-black uppercase">Menu</span><span class="text-[8px] text-blue-400 font-bold uppercase tracking-widest block">System Console</span></div>
-                <button onclick="toggleSidebarMenu(false)" class="w-8 h-8 rounded-full bg-slate-800 text-slate-400 hover:text-white btn-fluid font-bold text-sm transition-colors">✕</button>
-            </div>
-            <nav class="flex-1 overflow-y-auto py-4 space-y-2 pr-1" id="sidebar-navigation-nodes">
-                
-                <!-- 🌟 NAYA: Full Screen AI Chat Module (Top Menu Option) -->
-                <button onclick="routePanelSection('ai-chat')" class="menu-item w-full text-left p-3.5 rounded-xl text-xs font-black uppercase tracking-wide transition-all glass-card pulse-glow flex items-center justify-between group border border-blue-300/50 mb-4" style="background: linear-gradient(135deg, rgba(59, 130, 246, 0.15) 0%, rgba(6, 182, 212, 0.15) 100%);">
-                    <div class="flex items-center">
-                        <span class="text-lg mr-2 group-hover:scale-110 transition-transform">✨</span> 
-                        <span class="bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-cyan-500 drop-shadow-sm">OPAS AI Assistant</span>
+        <!-- Smooth Glass Backdrop (Tap outside sidebar to close) -->
+        <div id="sidebar-backdrop" onclick="toggleSidebarMenu(false)" class="hidden absolute inset-0 bg-slate-950/60 backdrop-blur-[3px] z-[90] transition-opacity"></div>
+
+        <div id="app-sidebar-menu" class="bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 text-white p-4 shadow-2xl transform -translate-x-full sidebar-menu flex flex-col w-[82%] max-w-[305px] border-r border-white/10">
+            <div class="flex justify-between items-center pb-3.5 border-b border-white/10">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center font-black text-lg shadow-lg shadow-blue-500/30">₹</div>
+                    <div>
+                        <span class="text-xs font-black uppercase tracking-wider block">OPAS Suite</span>
+                        <span class="text-[8px] text-cyan-400 font-bold uppercase tracking-widest block">Core Microfinance</span>
                     </div>
-                    <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping shadow-[0_0_10px_#22d3ee]"></span>
+                </div>
+                <button onclick="toggleSidebarMenu(false)" class="w-8 h-8 rounded-xl bg-white/10 text-slate-300 hover:bg-rose-500 hover:text-white flex items-center justify-center font-black text-xs tap-tile transition-colors">✕</button>
+            </div>
+
+            <nav class="flex-1 overflow-y-auto py-3 space-y-1.5 pr-1" id="sidebar-navigation-nodes">
+                
+                <!-- AI ASSISTANT -->
+                <button data-panel="ai-chat" onclick="routePanelSection('ai-chat')" class="menu-item w-full text-left p-3 rounded-xl text-[11px] font-black uppercase tracking-wide transition-all tap-tile flex items-center justify-between border border-cyan-400/30 mb-2" style="background: linear-gradient(135deg, rgba(59, 130, 246, 0.22), rgba(6, 182, 212, 0.18));">
+                    <div class="flex items-center"><span class="text-base mr-2.5">✨</span><span class="text-cyan-200">OPAS AI Assistant</span></div>
+                    <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
                 </button>
 
-                <button onclick="routePanelSection('dashboard')" class="menu-item role-staff role-head w-full text-left p-3.5 rounded-xl text-xs font-black uppercase tracking-wide bg-blue-600 hover:bg-blue-500 text-white shadow-md hidden transition-colors"><span class="text-lg mr-2">📊</span> Dashboard</button>
-                <button onclick="routePanelSection('requests')" class="menu-item role-staff role-head w-full text-left p-3.5 rounded-xl text-xs font-black uppercase tracking-wide bg-slate-800 hover:bg-slate-700 text-indigo-300 flex items-center justify-between hidden transition-colors"><div><span class="text-lg mr-2">📥</span> Requests</div><span class="bg-indigo-600 text-white rounded-md px-2 py-0.5 text-[9px]" id="req-count-badge">0</span></button>
-                
-                <!-- 🌟 NAYA: GOD-MODE COMMAND CENTER (Head) -->
-                <button onclick="routePanelSection('command-center')" class="menu-item role-head w-full text-left p-3.5 rounded-xl text-xs font-black uppercase tracking-wide bg-gradient-to-r from-slate-900 to-indigo-900 hover:from-indigo-900 hover:to-purple-900 text-white flex items-center justify-between hidden transition-all shadow-lg border border-indigo-500/30 mb-2 hover-scale pulse-glow"><div><span class="text-lg mr-2">🚀</span> Command Center</div><span class="bg-indigo-500 text-white rounded-md px-2 py-0.5 text-[8px] animate-pulse">PRO</span></button>
-                <button onclick="routePanelSection('growth-engine')" class="menu-item role-head w-full text-left p-3.5 rounded-xl text-xs font-black uppercase tracking-wide bg-gradient-to-r from-emerald-900 to-teal-800 hover:from-emerald-800 hover:to-cyan-800 text-white flex items-center justify-between hidden transition-all shadow-lg border border-emerald-400/40 mb-4 hover-scale pulse-glow"><div><span class="text-lg mr-2">📈</span> Growth & Valuation</div><span class="bg-emerald-400 text-slate-950 rounded-md px-2 py-0.5 text-[8px] font-black">CRORES</span></button>
+                <!-- SECTION 1: DAILY KAAM (STAFF + HEAD) -->
+                <div class="sb-cat-label role-staff role-head hidden">Daily Kaam</div>
+                <button data-panel="dashboard" onclick="routePanelSection('dashboard')" class="menu-item role-staff role-head w-full text-left p-3 rounded-xl text-[11px] font-black uppercase tracking-wide bg-blue-600/90 hover:bg-blue-500 text-white shadow-md hidden tap-tile transition-all"><span class="text-base mr-2.5">📊</span> Dashboard</button>
+                <button data-panel="target-tracker" onclick="routePanelSection('target-tracker')" class="menu-item role-head role-staff w-full text-left p-3 rounded-xl text-[11px] font-black uppercase tracking-wide bg-gradient-to-r from-amber-600 to-rose-600 hover:from-amber-500 hover:to-rose-500 text-white flex items-center justify-between hidden tap-tile transition-all shadow-md"><div><span class="text-base mr-2.5">🎯</span> Target Tracker</div><span id="menu-target-pct-badge" class="bg-slate-950/80 text-amber-300 rounded-md px-2 py-0.5 text-[8px] font-black">0%</span></button>
+                <button data-panel="ledger" onclick="routePanelSection('ledger')" class="menu-item role-staff role-head w-full text-left p-3 rounded-xl text-[11px] font-black uppercase tracking-wide bg-white/5 hover:bg-white/10 text-slate-200 hidden tap-tile transition-all"><span class="text-base mr-2.5">💵</span> Collection Ledger</button>
+                <button data-panel="cashbook" onclick="routePanelSection('cashbook')" class="menu-item role-staff role-head w-full text-left p-3 rounded-xl text-[11px] font-black uppercase tracking-wide bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 hidden tap-tile transition-all"><span class="text-base mr-2.5">📒</span> Daily Cashbook</button>
 
-                <!-- 🌟 NAYA: Menu Approvals & NEFT (Head) -->
-                <button onclick="routePanelSection('approvals')" class="menu-item role-head w-full text-left p-3.5 rounded-xl text-xs font-black uppercase tracking-wide bg-slate-800 hover:bg-slate-700 text-purple-300 flex items-center justify-between hidden transition-colors"><div><span class="text-lg mr-2">✅</span> Approvals</div><span class="bg-purple-600 text-white rounded-md px-2 py-0.5 text-[9px]" id="menu-app-badge">0</span></button>
-                <button onclick="routePanelSection('neft')" class="menu-item role-head w-full text-left p-3.5 rounded-xl text-xs font-black uppercase tracking-wide bg-slate-800 hover:bg-slate-700 text-blue-300 flex items-center justify-between hidden transition-colors"><div><span class="text-lg mr-2">🏦</span> NEFT Queue</div><span class="bg-blue-600 text-white rounded-md px-2 py-0.5 text-[9px]" id="menu-neft-badge">0</span></button>
-                
-                <button onclick="routePanelSection('clients')" class="menu-item role-staff role-head w-full text-left p-3.5 rounded-xl text-xs font-black uppercase tracking-wide bg-slate-800 hover:bg-slate-700 text-slate-300 hidden transition-colors"><span class="text-lg mr-2">👥</span> Client Directory</button>
-                
-                
-                <button onclick="routePanelSection('ledger')" class="menu-item role-staff role-head w-full text-left p-3.5 rounded-xl text-xs font-black uppercase tracking-wide bg-slate-800 hover:bg-slate-700 text-slate-300 hidden transition-colors"><span class="text-lg mr-2">💵</span> Collection Ledger</button>
-                <button onclick="routePanelSection('cashbook')" class="menu-item role-staff role-head w-full text-left p-3.5 rounded-xl text-xs font-black uppercase tracking-wide bg-emerald-900/30 hover:bg-emerald-800/50 text-emerald-300 border border-emerald-700/40 hidden transition-colors"><span class="text-lg mr-2">📒</span> Daily Cashbook</button>
-                <button onclick="routePanelSection('kyc')" class="menu-item role-staff role-head w-full text-left p-3.5 rounded-xl text-xs font-black uppercase tracking-wide bg-slate-800 hover:bg-slate-700 text-slate-300 hidden transition-colors"><span class="text-lg mr-2">📑</span> KYC Form</button>
-                <button onclick="routePanelSection('settlement')" class="menu-item role-staff role-head w-full text-left p-3.5 rounded-xl text-xs font-black uppercase tracking-wide bg-slate-800 hover:bg-slate-700 text-amber-400 mt-4 hidden transition-colors"><span class="text-lg mr-2">💰</span> Direct Settle</button>
-                <button onclick="routePanelSection('renew')" class="menu-item role-staff role-head w-full text-left p-3.5 rounded-xl text-xs font-black uppercase tracking-wide bg-slate-800 hover:bg-slate-700 text-slate-300 hidden transition-colors"><span class="text-lg mr-2">🔄</span> Renew Client</button>
-                
-                <button id="menu-weekly-bind" onclick="routePanelSection('weekly-bind')" class="menu-item role-head w-full text-left p-3.5 rounded-xl text-xs font-black uppercase tracking-wide bg-indigo-900/20 hover:bg-indigo-900/40 text-indigo-400 border border-indigo-900/30 mt-4 hidden transition-colors"><span class="text-lg mr-2">📅</span> Centre Binding</button>
-                <button onclick="routePanelSection('admin-edit')" class="menu-item role-head role-staff w-full text-left p-3.5 rounded-xl text-xs font-black uppercase tracking-wide bg-rose-900/20 hover:bg-rose-900/40 text-rose-400 border border-rose-900/30 mt-4 hidden transition-colors"><span class="text-lg mr-2">✏️</span> Edit Data</button>
-                
-                <!-- Staff Profile Sidebar Name se khulega -->
-                <button onclick="routePanelSection('attendance')" class="menu-item role-staff w-full text-left p-3.5 rounded-xl text-xs font-black uppercase tracking-wide bg-emerald-600 hover:bg-emerald-500 text-white mt-4 shadow-md hidden transition-colors"><span class="text-lg mr-2">🤳</span> Smart Attendance</button>
-                <button onclick="routePanelSection('leave-manage')" class="menu-item role-staff w-full text-left p-3.5 rounded-xl text-xs font-black uppercase tracking-wide bg-amber-600 hover:bg-amber-500 text-white mt-2 shadow-md hidden transition-colors"><span class="text-lg mr-2">🏖️</span> Apply Leave</button>
-                <button onclick="routePanelSection('leave-manage')" class="menu-item role-head w-full text-left p-3.5 rounded-xl text-xs font-black uppercase tracking-wide bg-amber-900/20 hover:bg-amber-900/40 text-amber-400 border border-amber-900/30 mt-4 hidden transition-colors"><span class="text-lg mr-2">🏖️</span> Leave Requests <span class="bg-amber-500 text-white rounded-md px-2 py-0.5 text-[9px] ml-2" id="leave-req-count-badge">0</span></button>
-                <button onclick="routePanelSection('payroll')" class="menu-item role-head w-full text-left p-3.5 rounded-xl text-xs font-black uppercase tracking-wide bg-amber-900/20 hover:bg-amber-900/40 text-amber-400 border border-amber-900/30 hidden transition-colors"><span class="text-lg mr-2">💸</span> Payroll & Salary</button>
-                
-                <button onclick="routePanelSection('staff-manage')" class="menu-item role-head w-full text-left p-3.5 rounded-xl text-xs font-black uppercase tracking-wide bg-blue-900/20 hover:bg-blue-900/40 text-blue-400 border border-blue-900/30 hidden transition-colors mt-4"><span class="text-lg mr-2">👨‍💼</span> Manage Staff</button>
-                <button onclick="routePanelSection('setup')" class="menu-item role-head w-full text-left p-3.5 rounded-xl text-xs font-black uppercase tracking-wide bg-emerald-900/20 hover:bg-emerald-900/40 text-emerald-400 border border-emerald-900/30 hidden transition-colors"><span class="text-lg mr-2">⚙️</span> Setup Nodes & Plans</button>
-                
-                <button onclick="routePanelSection('cust-apply')" class="menu-item role-cust w-full text-left p-3.5 rounded-xl text-xs font-black uppercase tracking-wide bg-emerald-600 text-white shadow-md hidden"><span class="text-lg mr-2">📝</span> Apply For Loan</button>
-                <button onclick="routePanelSection('cust-portal')" class="menu-item role-cust w-full text-left p-3.5 rounded-xl text-xs font-black uppercase tracking-wide bg-blue-600 text-white shadow-md hidden"><span class="text-lg mr-2">🏠</span> My Dashboard</button>
-                <button onclick="routePanelSection('cust-passbook')" class="menu-item role-cust w-full text-left p-3.5 rounded-xl text-xs font-black uppercase tracking-wide bg-slate-800 text-slate-300 hidden"><span class="text-lg mr-2">📘</span> Digital Passbook</button>
-                <button onclick="routePanelSection('cust-profile')" class="menu-item role-cust w-full text-left p-3.5 rounded-xl text-xs font-black uppercase tracking-wide bg-slate-800 text-slate-300 hidden"><span class="text-lg mr-2">⚙️</span> Profile Settings</button>
-                <button onclick="routePanelSection('cust-support')" class="menu-item role-cust w-full text-left p-3.5 rounded-xl text-xs font-black uppercase tracking-wide bg-slate-800 text-rose-400 mt-4 hidden"><span class="text-lg mr-2">🎧</span> Help & Support</button>
-                
-                <!-- 🌟 FIX: NAYA MODIFICATION MENU BUTTON -->
-                <button onclick="routePanelSection('app-settings')" class="menu-item w-full text-left p-3.5 rounded-xl text-xs font-black uppercase tracking-wide bg-slate-900 hover:bg-slate-800 text-cyan-400 border border-cyan-900/50 mt-4 transition-colors shadow-lg"><span class="text-lg mr-2">🎨</span> App Settings & Mods</button>
-                
-                </nav>
-            <div class="pt-4 border-t border-slate-800 mt-auto">
-                <div onclick="if(currentLoggedInRole === 'staff') routePanelSection('staff-profile')" class="flex items-center gap-3 p-3 bg-slate-800/50 rounded-xl cursor-pointer hover:bg-slate-700 transition-colors">
-                    <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center font-black text-sm text-white shadow-inner" id="sidebar-avatar">HD</div>
-                    <div>
-                        <h4 class="text-xs font-black text-white" id="sidebar-name">Name</h4>
-                        <p class="text-[9px] font-bold text-slate-400 uppercase tracking-widest mt-0.5" id="sidebar-role">Role</p>
+                <!-- SECTION 2: HEAD INTELLIGENCE (HEAD ONLY) -->
+                <div class="sb-cat-label role-head hidden">Head Control & Growth</div>
+                <button data-panel="growth-engine" onclick="routePanelSection('growth-engine')" class="menu-item role-head w-full text-left p-3 rounded-xl text-[11px] font-black uppercase tracking-wide bg-gradient-to-r from-emerald-800 to-teal-700 hover:from-emerald-700 hover:to-cyan-700 text-white flex items-center justify-between hidden tap-tile transition-all border border-emerald-400/30"><div><span class="text-base mr-2.5">📈</span> Growth & Net Worth</div><span class="bg-emerald-400 text-slate-950 rounded-md px-1.5 py-0.5 text-[8px] font-black">CRORES</span></button>
+                <button data-panel="command-center" onclick="routePanelSection('command-center')" class="menu-item role-head w-full text-left p-3 rounded-xl text-[11px] font-black uppercase tracking-wide bg-gradient-to-r from-indigo-900 to-purple-900 hover:from-indigo-800 hover:to-purple-800 text-white flex items-center justify-between hidden tap-tile transition-all border border-indigo-400/30"><div><span class="text-base mr-2.5">🚀</span> Command Center</div><span class="bg-indigo-400 text-slate-950 rounded-md px-1.5 py-0.5 text-[8px] font-black">PRO</span></button>
+                <button data-panel="approvals" onclick="routePanelSection('approvals')" class="menu-item role-head w-full text-left p-3 rounded-xl text-[11px] font-black uppercase tracking-wide bg-white/5 hover:bg-white/10 text-purple-300 flex items-center justify-between hidden tap-tile transition-all"><div><span class="text-base mr-2.5">✅</span> Approvals</div><span class="bg-purple-600 text-white rounded-md px-2 py-0.5 text-[9px]" id="menu-app-badge">0</span></button>
+                <button data-panel="neft" onclick="routePanelSection('neft')" class="menu-item role-head w-full text-left p-3 rounded-xl text-[11px] font-black uppercase tracking-wide bg-white/5 hover:bg-white/10 text-blue-300 flex items-center justify-between hidden tap-tile transition-all"><div><span class="text-base mr-2.5">🏦</span> NEFT Queue</div><span class="bg-blue-600 text-white rounded-md px-2 py-0.5 text-[9px]" id="menu-neft-badge">0</span></button>
+
+                <!-- SECTION 3: LOANS & CLIENTS -->
+                <div class="sb-cat-label role-staff role-head hidden">Loans & Clients</div>
+                <button data-panel="clients" onclick="routePanelSection('clients')" class="menu-item role-staff role-head w-full text-left p-3 rounded-xl text-[11px] font-black uppercase tracking-wide bg-white/5 hover:bg-white/10 text-slate-200 hidden tap-tile transition-all"><span class="text-base mr-2.5">👥</span> Client Directory</button>
+                <button data-panel="kyc" onclick="routePanelSection('kyc')" class="menu-item role-staff role-head w-full text-left p-3 rounded-xl text-[11px] font-black uppercase tracking-wide bg-white/5 hover:bg-white/10 text-slate-200 hidden tap-tile transition-all"><span class="text-base mr-2.5">📑</span> New KYC Form</button>
+                <button data-panel="requests" onclick="routePanelSection('requests')" class="menu-item role-staff role-head w-full text-left p-3 rounded-xl text-[11px] font-black uppercase tracking-wide bg-white/5 hover:bg-white/10 text-indigo-300 flex items-center justify-between hidden tap-tile transition-all"><div><span class="text-base mr-2.5">📥</span> Loan Requests</div><span class="bg-indigo-600 text-white rounded-md px-2 py-0.5 text-[9px]" id="req-count-badge">0</span></button>
+                <button data-panel="settlement" onclick="routePanelSection('settlement')" class="menu-item role-staff role-head w-full text-left p-3 rounded-xl text-[11px] font-black uppercase tracking-wide bg-white/5 hover:bg-white/10 text-amber-300 hidden tap-tile transition-all"><span class="text-base mr-2.5">💰</span> Direct Settle</button>
+                <button data-panel="renew" onclick="routePanelSection('renew')" class="menu-item role-staff role-head w-full text-left p-3 rounded-xl text-[11px] font-black uppercase tracking-wide bg-white/5 hover:bg-white/10 text-slate-200 hidden tap-tile transition-all"><span class="text-base mr-2.5">🔄</span> Renew Client</button>
+                <button id="menu-weekly-bind" data-panel="weekly-bind" onclick="routePanelSection('weekly-bind')" class="menu-item role-head w-full text-left p-3 rounded-xl text-[11px] font-black uppercase tracking-wide bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 border border-indigo-500/25 hidden tap-tile transition-all"><span class="text-base mr-2.5">📅</span> Centre Binding</button>
+                <button data-panel="admin-edit" onclick="routePanelSection('admin-edit')" class="menu-item role-head role-staff w-full text-left p-3 rounded-xl text-[11px] font-black uppercase tracking-wide bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/25 hidden tap-tile transition-all"><span class="text-base mr-2.5">✏️</span> Edit Data</button>
+
+                <!-- SECTION 4: HR & TEAM -->
+                <div class="sb-cat-label role-staff role-head hidden">Attendance & Team</div>
+                <button data-panel="attendance" onclick="routePanelSection('attendance')" class="menu-item role-staff w-full text-left p-3 rounded-xl text-[11px] font-black uppercase tracking-wide bg-emerald-600 hover:bg-emerald-500 text-white shadow-md hidden tap-tile transition-all"><span class="text-base mr-2.5">🤳</span> Smart Attendance</button>
+                <button data-panel="leave-manage" onclick="routePanelSection('leave-manage')" class="menu-item role-staff w-full text-left p-3 rounded-xl text-[11px] font-black uppercase tracking-wide bg-amber-600 hover:bg-amber-500 text-white shadow-md hidden tap-tile transition-all"><span class="text-base mr-2.5">🏖️</span> Apply Leave</button>
+                <button data-panel="leave-manage" onclick="routePanelSection('leave-manage')" class="menu-item role-head w-full text-left p-3 rounded-xl text-[11px] font-black uppercase tracking-wide bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/25 flex items-center justify-between hidden tap-tile transition-all"><div><span class="text-base mr-2.5">🏖️</span> Leave Requests</div><span class="bg-amber-500 text-slate-950 font-black rounded-md px-2 py-0.5 text-[9px]" id="leave-req-count-badge">0</span></button>
+                <button data-panel="payroll" onclick="routePanelSection('payroll')" class="menu-item role-head w-full text-left p-3 rounded-xl text-[11px] font-black uppercase tracking-wide bg-white/5 hover:bg-white/10 text-amber-300 hidden tap-tile transition-all"><span class="text-base mr-2.5">💸</span> Payroll & Salary</button>
+                <button data-panel="staff-manage" onclick="routePanelSection('staff-manage')" class="menu-item role-head w-full text-left p-3 rounded-xl text-[11px] font-black uppercase tracking-wide bg-white/5 hover:bg-white/10 text-blue-300 hidden tap-tile transition-all"><span class="text-base mr-2.5">👨‍💼</span> Manage Staff</button>
+                <button data-panel="setup" onclick="routePanelSection('setup')" class="menu-item role-head w-full text-left p-3 rounded-xl text-[11px] font-black uppercase tracking-wide bg-white/5 hover:bg-white/10 text-emerald-300 hidden tap-tile transition-all"><span class="text-base mr-2.5">⚙️</span> Setup Nodes & Plans</button>
+
+                <!-- SECTION 5: CUSTOMER PORTAL -->
+                <div class="sb-cat-label role-cust hidden">My Account</div>
+                <button data-panel="cust-portal" onclick="routePanelSection('cust-portal')" class="menu-item role-cust w-full text-left p-3 rounded-xl text-[11px] font-black uppercase tracking-wide bg-blue-600 text-white shadow-md hidden tap-tile"><span class="text-base mr-2.5">🏠</span> My Dashboard</button>
+                <button data-panel="cust-apply" onclick="routePanelSection('cust-apply')" class="menu-item role-cust w-full text-left p-3 rounded-xl text-[11px] font-black uppercase tracking-wide bg-emerald-600 text-white shadow-md hidden tap-tile"><span class="text-base mr-2.5">📝</span> Apply For Loan</button>
+                <button data-panel="cust-passbook" onclick="routePanelSection('cust-passbook')" class="menu-item role-cust w-full text-left p-3 rounded-xl text-[11px] font-black uppercase tracking-wide bg-white/5 text-slate-200 hidden tap-tile"><span class="text-base mr-2.5">📘</span> Digital Passbook</button>
+                <button data-panel="cust-profile" onclick="routePanelSection('cust-profile')" class="menu-item role-cust w-full text-left p-3 rounded-xl text-[11px] font-black uppercase tracking-wide bg-white/5 text-slate-200 hidden tap-tile"><span class="text-base mr-2.5">⚙️</span> Profile Settings</button>
+                <button data-panel="cust-support" onclick="routePanelSection('cust-support')" class="menu-item role-cust w-full text-left p-3 rounded-xl text-[11px] font-black uppercase tracking-wide bg-rose-500/15 text-rose-300 hidden tap-tile"><span class="text-base mr-2.5">🎧</span> Help & Support</button>
+
+                <!-- PREFERENCES -->
+                <div class="sb-cat-label">Preferences</div>
+                <button data-panel="app-settings" onclick="routePanelSection('app-settings')" class="menu-item w-full text-left p-3 rounded-xl text-[11px] font-black uppercase tracking-wide bg-white/5 hover:bg-white/10 text-cyan-300 border border-cyan-500/20 tap-tile transition-all"><span class="text-base mr-2.5">🎨</span> App Settings & Mods</button>
+            </nav>
+
+            <div class="pt-3 border-t border-white/10 mt-auto">
+                <div onclick="if(currentLoggedInRole === 'staff') routePanelSection('staff-profile')" class="flex items-center gap-3 p-2.5 bg-white/5 border border-white/10 rounded-2xl cursor-pointer hover:bg-white/10 tap-tile transition-all">
+                    <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center font-black text-sm text-white shadow-inner" id="sidebar-avatar">HD</div>
+                    <div class="min-w-0 flex-1">
+                        <h4 class="text-xs font-black text-white truncate" id="sidebar-name">Name</h4>
+                        <p class="text-[9px] font-bold text-slate-400 uppercase tracking-widest mt-0.5 truncate" id="sidebar-role">Role</p>
                     </div>
+                    <span class="text-slate-400 text-xs">›</span>
                 </div>
             </div>
         </div>
+
 
         <div class="app-body px-4 pt-4 hidden" id="main-views-container">
 
@@ -724,6 +874,184 @@
 
                 
 
+            <!-- ========================================================================= -->
+            <!-- 🎯 OPAS ULTRA-DETAILED TARGET MISSION TRACKER & COMPLETION HISTORY        -->
+            <!-- ========================================================================= -->
+            <div id="view-node-target-tracker" class="view-panel hidden animate-slide-up space-y-4 bg-slate-950 -mx-4 -mt-4 px-4 pt-6 pb-20 min-h-screen text-white">
+                <div class="text-center mb-2 relative">
+                    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-56 h-36 bg-amber-500/20 rounded-full blur-[50px] pointer-events-none"></div>
+                    <h2 class="text-xl font-black uppercase tracking-widest bg-clip-text text-transparent bg-gradient-to-r from-amber-300 via-orange-400 to-rose-400 relative z-10">🎯 Target Mission Tracker</h2>
+                    <p class="text-[9px] font-bold text-slate-400 tracking-widest uppercase mt-1 relative z-10">A-to-Z Daily Tracking • Live Streak • Completion History</p>
+                </div>
+
+                <!-- Sub-Navigation Tabs -->
+                <div class="grid grid-cols-3 gap-1.5 bg-slate-900 p-1.5 rounded-2xl border border-slate-800">
+                    <button type="button" onclick="switchTargetTrackerTab('today')" id="tt-tab-today" class="bg-amber-500 text-slate-950 font-black py-2.5 rounded-xl text-[9px] uppercase tracking-wider shadow-md transition-all">⚡ Today Live</button>
+                    <button type="button" onclick="switchTargetTrackerTab('analytics')" id="tt-tab-analytics" class="bg-slate-800/70 text-slate-300 font-black py-2.5 rounded-xl text-[9px] uppercase tracking-wider transition-all">📅 14d & MTD</button>
+                    <button type="button" onclick="switchTargetTrackerTab('history')" id="tt-tab-history" class="bg-slate-800/70 text-slate-300 font-black py-2.5 rounded-xl text-[9px] uppercase tracking-wider transition-all">🏆 History (<span id="tt-history-count-tab">0</span>)</button>
+                </div>
+
+                <!-- Filters Row (Date + Branch for Head) -->
+                <div class="grid grid-cols-2 gap-2 bg-slate-900 p-3 rounded-2xl border border-slate-800">
+                    <div>
+                        <label class="block text-[7px] font-black text-slate-400 uppercase mb-1">Track Date</label>
+                        <input type="date" id="tt-date-picker" onchange="renderTargetTracker()" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-2.5 py-2 text-[11px] font-black text-amber-300 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[7px] font-black text-slate-400 uppercase mb-1">Branch Scope</label>
+                        <select id="tt-branch-filter" onchange="renderTargetTracker()" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-2.5 py-2 text-[11px] font-black text-white focus:outline-none"></select>
+                    </div>
+                </div>
+
+                <!-- ==================== TAB 1: TODAY LIVE TRACKING ==================== -->
+                <div id="tt-panel-today" class="space-y-4">
+                    <!-- Overall Company Crores Mission Card (Head Only) -->
+                    <div id="tt-global-mission-card" class="hidden bg-gradient-to-br from-indigo-950 via-slate-900 to-emerald-950 border border-emerald-500/40 p-4 rounded-3xl shadow-2xl space-y-3">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span class="text-[8px] font-black text-emerald-300 uppercase tracking-widest block">🚀 Company Mega Mission</span>
+                                <p class="text-lg font-black text-white mt-0.5" id="tt-mega-title">₹1.12 Cr ➡️ ₹2.00 Cr</p>
+                            </div>
+                            <span id="tt-mega-pct-pill" class="bg-emerald-500 text-slate-950 font-black text-xs px-2.5 py-1 rounded-xl shadow">0%</span>
+                        </div>
+                        <div class="w-full bg-slate-800 rounded-full h-3 overflow-hidden shadow-inner">
+                            <div id="tt-mega-bar" class="bg-gradient-to-r from-emerald-400 via-cyan-400 to-indigo-400 h-3 rounded-full transition-all duration-700" style="width:0%"></div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 text-center text-[9px]">
+                            <div class="bg-white/5 border border-white/10 p-2 rounded-xl"><span class="block text-[7px] text-slate-400 uppercase">Baaki Gap</span><span id="tt-mega-gap" class="font-black text-amber-300">₹0</span></div>
+                            <div class="bg-white/5 border border-white/10 p-2 rounded-xl"><span class="block text-[7px] text-slate-400 uppercase">Active Clients</span><span id="tt-mega-clients" class="font-black text-white">0</span></div>
+                            <div class="bg-white/5 border border-white/10 p-2 rounded-xl"><span class="block text-[7px] text-slate-400 uppercase">Plan Mode</span><span id="tt-mega-mode" class="font-black text-cyan-300">-</span></div>
+                        </div>
+                    </div>
+
+                    <!-- TODAY'S MISSION HERO CARD -->
+                    <div class="bg-slate-900 border border-amber-500/40 p-5 rounded-3xl shadow-2xl space-y-4 relative overflow-hidden">
+                        <div class="flex justify-between items-start border-b border-slate-800 pb-3">
+                            <div>
+                                <span class="text-[8px] font-black text-amber-400 uppercase tracking-widest block" id="tt-today-subtitle">Aaj Ka Loan Target</span>
+                                <h3 class="text-2xl font-black text-white mt-1" id="tt-today-achieved">₹0</h3>
+                                <p class="text-[9px] font-bold text-slate-400 mt-0.5" id="tt-today-of-target">Target: ₹0</p>
+                            </div>
+                            <div class="text-right">
+                                <span id="tt-today-status-pill" class="inline-block text-[9px] font-black uppercase px-2.5 py-1 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/30">⏳ In Progress</span>
+                                <span class="block text-2xl font-black text-emerald-400 mt-1" id="tt-today-pct">0%</span>
+                            </div>
+                        </div>
+
+                        <!-- Progress Bar -->
+                        <div>
+                            <div class="w-full bg-slate-800 rounded-full h-3.5 overflow-hidden shadow-inner">
+                                <div id="tt-today-bar" class="bg-gradient-to-r from-amber-400 via-orange-400 to-emerald-400 h-3.5 rounded-full transition-all duration-700" style="width:0%"></div>
+                            </div>
+                            <div class="flex justify-between text-[8px] font-bold text-slate-400 mt-1.5">
+                                <span id="tt-today-base-catchup">Base: ₹0 + Catch-Up: ₹0</span>
+                                <span id="tt-today-remaining" class="text-rose-300 font-black">Baaki: ₹0</span>
+                            </div>
+                        </div>
+
+                        <!-- 4 Detailed Live KPIs -->
+                        <div class="grid grid-cols-2 gap-2.5 text-center">
+                            <div class="bg-slate-800/80 border border-slate-700 p-3 rounded-2xl">
+                                <span class="block text-[7px] font-bold text-slate-400 uppercase">Aaj Ki Files (Disbursed)</span>
+                                <span class="text-base font-black text-white" id="tt-today-files">0 Files</span>
+                                <span class="block text-[8px] text-amber-300 font-bold mt-0.5" id="tt-files-left-hint">~0 files aur chahiye</span>
+                            </div>
+                            <div class="bg-slate-800/80 border border-slate-700 p-3 rounded-2xl">
+                                <span class="block text-[7px] font-bold text-slate-400 uppercase">Aaj Ki Collection</span>
+                                <span class="text-base font-black text-emerald-400" id="tt-today-col">₹0</span>
+                                <span class="block text-[8px] text-cyan-300 font-bold mt-0.5" id="tt-today-col-pct">Efficiency: 0%</span>
+                            </div>
+                            <div class="bg-slate-800/80 border border-slate-700 p-3 rounded-2xl">
+                                <span class="block text-[7px] font-bold text-slate-400 uppercase">Lagatar Hit Streak</span>
+                                <span class="text-base font-black text-orange-400" id="tt-streak-val">🔥 0 Din</span>
+                                <span class="block text-[8px] text-slate-400 font-bold mt-0.5" id="tt-best-streak">Best: 0 Din</span>
+                            </div>
+                            <div class="bg-slate-800/80 border border-slate-700 p-3 rounded-2xl">
+                                <span class="block text-[7px] font-bold text-slate-400 uppercase">Is Mahine Ka Pace</span>
+                                <span class="text-base font-black text-cyan-300" id="tt-mtd-pct">0%</span>
+                                <span class="block text-[8px] text-slate-400 font-bold mt-0.5" id="tt-mtd-sub">₹0 / ₹0</span>
+                            </div>
+                        </div>
+
+                        <!-- Action Button when Target is Hit (Claim & Save / View Celebration) -->
+                        <div id="tt-hit-action-wrap" class="hidden pt-1">
+                            <button type="button" onclick="claimCurrentTargetCelebration()" class="w-full bg-gradient-to-r from-emerald-500 via-teal-400 to-cyan-400 text-slate-950 font-black py-3.5 rounded-2xl text-[11px] uppercase tracking-wider shadow-xl pulse-glow">🎉 Target Hit! Surprise Dekhein & History Save Karein</button>
+                        </div>
+                    </div>
+
+                    <!-- Branch-Wise A-to-Z Breakdown -->
+                    <div class="bg-slate-900 border border-slate-800 p-4 rounded-3xl space-y-3">
+                        <div class="flex justify-between items-center border-b border-slate-800 pb-2">
+                            <h3 class="text-[10px] text-indigo-400 font-black uppercase tracking-widest">🏢 Branch-Wise Live Target</h3>
+                            <span id="tt-branch-hit-summary" class="text-[8px] font-black bg-indigo-500/20 text-indigo-300 px-2 py-0.5 rounded">0/0 Hit</span>
+                        </div>
+                        <div id="tt-branch-cards-zone" class="space-y-2.5"></div>
+                    </div>
+
+                    <!-- Today's Disbursed Clients List -->
+                    <div class="bg-slate-900 border border-slate-800 p-4 rounded-3xl space-y-3">
+                        <div class="flex justify-between items-center border-b border-slate-800 pb-2">
+                            <h3 class="text-[10px] text-emerald-400 font-black uppercase tracking-widest">📋 Aaj Disbursed Loans Ki List</h3>
+                            <span id="tt-disb-list-badge" class="text-[8px] font-black bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded">0 Clients</span>
+                        </div>
+                        <div id="tt-disb-clients-zone" class="space-y-2 max-h-[30vh] overflow-y-auto pr-1"></div>
+                    </div>
+                </div>
+
+                <!-- ==================== TAB 2: 14-DAY HEATMAP, MTD & STAFF ==================== -->
+                <div id="tt-panel-analytics" class="hidden space-y-4">
+                    <!-- 14 Working Days Calendar Heatmap -->
+                    <div class="bg-slate-900 border border-slate-800 p-4 rounded-3xl space-y-3">
+                        <div class="flex justify-between items-center border-b border-slate-800 pb-2">
+                            <h3 class="text-[10px] text-amber-400 font-black uppercase tracking-widest">📅 Pichle 14 Din Ka Target Scorecard</h3>
+                            <span id="tt-14d-hit-rate" class="text-[8px] font-black bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded">0/14 Hit</span>
+                        </div>
+                        <div id="tt-heatmap-grid" class="grid grid-cols-2 gap-2"></div>
+                    </div>
+
+                    <!-- Staff Disbursal Contribution (Today & This Month) -->
+                    <div class="bg-slate-900 border border-slate-800 p-4 rounded-3xl space-y-3">
+                        <h3 class="text-[10px] text-cyan-400 font-black uppercase tracking-widest border-b border-slate-800 pb-2">🏆 Staff Contribution (Is Mahine Ka Disbursal)</h3>
+                        <div id="tt-staff-board-zone" class="space-y-2"></div>
+                    </div>
+                </div>
+
+                <!-- ==================== TAB 3: PERMANENT COMPLETION HISTORY ==================== -->
+                <div id="tt-panel-history" class="hidden space-y-4">
+                    <div class="bg-slate-900 border border-amber-500/30 p-4 rounded-3xl space-y-3">
+                        <div class="flex justify-between items-center border-b border-slate-800 pb-2">
+                            <div>
+                                <h3 class="text-[10px] text-amber-400 font-black uppercase tracking-widest">🏆 Target Completion History</h3>
+                                <p class="text-[8px] text-slate-400 font-bold mt-0.5">Har jeete hue target ka permanent cloud record</p>
+                            </div>
+                            <select id="tt-history-type-filter" onchange="renderTargetHistoryList()" class="bg-slate-800 border border-slate-700 text-[9px] font-black text-amber-300 px-2 py-1 rounded-lg">
+                                <option value="all">Sabhi</option>
+                                <option value="daily">Daily Hits</option>
+                                <option value="milestone">Crores Milestones</option>
+                            </select>
+                        </div>
+
+                        <!-- History Lifetime Summary -->
+                        <div class="grid grid-cols-3 gap-2 text-center">
+                            <div class="bg-emerald-950/60 border border-emerald-500/30 p-2.5 rounded-xl">
+                                <span class="block text-[7px] text-emerald-300 uppercase font-bold">Total Hits</span>
+                                <span class="text-base font-black text-emerald-400" id="tt-hist-total-hits">0</span>
+                            </div>
+                            <div class="bg-indigo-950/60 border border-indigo-500/30 p-2.5 rounded-xl">
+                                <span class="block text-[7px] text-indigo-300 uppercase font-bold">Total Disbursed</span>
+                                <span class="text-xs font-black text-white" id="tt-hist-total-amt">₹0</span>
+                            </div>
+                            <div class="bg-amber-950/60 border border-amber-500/30 p-2.5 rounded-xl">
+                                <span class="block text-[7px] text-amber-300 uppercase font-bold">Best Day</span>
+                                <span class="text-xs font-black text-amber-300" id="tt-hist-best-day">₹0</span>
+                            </div>
+                        </div>
+
+                        <div id="tt-history-list-zone" class="space-y-3 max-h-[55vh] overflow-y-auto pr-1"></div>
+                    </div>
+                </div>
+            </div>
+
             <div id="view-node-dashboard" class="view-panel space-y-4 animate-fade hidden">
                 <div class="glass-card p-4 rounded-2xl flex flex-col gap-3 shadow-sm border border-slate-200 hover-scale">
                     <div class="flex justify-between items-center border-b border-slate-100 pb-2">
@@ -736,8 +1064,56 @@
                     </div>
                 </div>
 
+                <!-- ⚡ STAFF 1-TAP QUICK-ACTION HUB -->
+                <div class="role-staff hidden space-y-2.5">
+                    <div class="grid grid-cols-4 gap-2">
+                        <button type="button" onclick="routePanelSection('ledger')" class="tap-tile bg-gradient-to-br from-blue-600 to-indigo-600 text-white p-3 rounded-2xl shadow-lg shadow-blue-500/25 flex flex-col items-center justify-center gap-1">
+                            <span class="text-xl">💵</span>
+                            <span class="text-[8.5px] font-black uppercase tracking-wide">Collect</span>
+                        </button>
+                        <button type="button" onclick="routePanelSection('cashbook')" class="tap-tile bg-gradient-to-br from-emerald-600 to-teal-600 text-white p-3 rounded-2xl shadow-lg shadow-emerald-500/25 flex flex-col items-center justify-center gap-1">
+                            <span class="text-xl">📒</span>
+                            <span class="text-[8.5px] font-black uppercase tracking-wide">Cashbook</span>
+                        </button>
+                        <button type="button" onclick="routePanelSection('kyc')" class="tap-tile bg-gradient-to-br from-purple-600 to-fuchsia-600 text-white p-3 rounded-2xl shadow-lg shadow-purple-500/25 flex flex-col items-center justify-center gap-1">
+                            <span class="text-xl">📑</span>
+                            <span class="text-[8.5px] font-black uppercase tracking-wide">New KYC</span>
+                        </button>
+                        <button type="button" onclick="routePanelSection('target-tracker')" class="tap-tile bg-gradient-to-br from-amber-500 to-rose-500 text-white p-3 rounded-2xl shadow-lg shadow-amber-500/25 flex flex-col items-center justify-center gap-1">
+                            <span class="text-xl">🎯</span>
+                            <span class="text-[8.5px] font-black uppercase tracking-wide">Target</span>
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-4 gap-2">
+                        <button type="button" onclick="routePanelSection('attendance')" class="tap-tile bg-white border border-slate-200/90 text-slate-700 py-2 px-1 rounded-xl shadow-sm text-[8.5px] font-black uppercase flex items-center justify-center gap-1"><span>🤳</span> Attend</button>
+                        <button type="button" onclick="routePanelSection('clients')" class="tap-tile bg-white border border-slate-200/90 text-slate-700 py-2 px-1 rounded-xl shadow-sm text-[8.5px] font-black uppercase flex items-center justify-center gap-1"><span>👥</span> Clients</button>
+                        <button type="button" onclick="routePanelSection('settlement')" class="tap-tile bg-white border border-slate-200/90 text-slate-700 py-2 px-1 rounded-xl shadow-sm text-[8.5px] font-black uppercase flex items-center justify-center gap-1"><span>💰</span> Settle</button>
+                        <button type="button" onclick="routePanelSection('renew')" class="tap-tile bg-white border border-slate-200/90 text-slate-700 py-2 px-1 rounded-xl shadow-sm text-[8.5px] font-black uppercase flex items-center justify-center gap-1"><span>🔄</span> Renew</button>
+                    </div>
+                </div>
+
+                <!-- 👑 HEAD 1-TAP EXECUTIVE LAUNCHER -->
+                <div class="role-head hidden grid grid-cols-4 gap-2">
+                    <button type="button" onclick="routePanelSection('growth-engine')" class="tap-tile bg-gradient-to-br from-emerald-700 to-teal-700 text-white p-3 rounded-2xl shadow-lg shadow-emerald-600/25 flex flex-col items-center justify-center gap-1">
+                        <span class="text-xl">📈</span>
+                        <span class="text-[8.5px] font-black uppercase tracking-wide">Growth</span>
+                    </button>
+                    <button type="button" onclick="routePanelSection('target-tracker')" class="tap-tile bg-gradient-to-br from-amber-500 to-rose-600 text-white p-3 rounded-2xl shadow-lg shadow-amber-500/25 flex flex-col items-center justify-center gap-1">
+                        <span class="text-xl">🎯</span>
+                        <span class="text-[8.5px] font-black uppercase tracking-wide">Targets</span>
+                    </button>
+                    <button type="button" onclick="routePanelSection('approvals')" class="tap-tile bg-gradient-to-br from-purple-600 to-indigo-600 text-white p-3 rounded-2xl shadow-lg shadow-purple-500/25 flex flex-col items-center justify-center gap-1">
+                        <span class="text-xl">✅</span>
+                        <span class="text-[8.5px] font-black uppercase tracking-wide">Approve</span>
+                    </button>
+                    <button type="button" onclick="routePanelSection('command-center')" class="tap-tile bg-gradient-to-br from-slate-800 to-indigo-900 text-white p-3 rounded-2xl shadow-lg shadow-slate-900/30 flex flex-col items-center justify-center gap-1">
+                        <span class="text-xl">🚀</span>
+                        <span class="text-[8.5px] font-black uppercase tracking-wide">Command</span>
+                    </button>
+                </div>
+
                 <!-- 📒 DAILY CASHBOOK (रोकड़) MAIN DASHBOARD PANEL -->
-                <div id="dash-cashbook-widget" onclick="routePanelSection('cashbook')" class="bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-900 text-white p-4 rounded-3xl shadow-xl border border-emerald-500/30 hover-scale cursor-pointer relative overflow-hidden">
+                <div id="dash-cashbook-widget" onclick="routePanelSection('cashbook')" class="hero-gloss bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-900 text-white p-4 rounded-3xl shadow-xl border border-emerald-500/30 hover-scale cursor-pointer relative overflow-hidden">
                     <div class="absolute -top-8 -right-8 w-28 h-28 bg-emerald-500/20 rounded-full blur-2xl pointer-events-none"></div>
                     <div class="flex justify-between items-center border-b border-white/10 pb-2.5 mb-3 relative z-10">
                         <div class="flex items-center gap-2.5">
@@ -1178,6 +1554,18 @@
                                 <div class="bg-white p-2.5 rounded-xl border border-slate-200">
                                     <label class="text-[9px] font-black text-slate-700 uppercase block mb-1">Branch Kharcha (₹)</label>
                                     <input type="number" id="cb-branch-exp" value="" min="0" oninput="recalcCashbookMath()" placeholder="0" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg text-sm font-black text-slate-800 focus:outline-none">
+                                </div>
+                                <div class="bg-white p-2.5 rounded-xl border border-amber-300">
+                                    <label class="text-[9px] font-black text-amber-700 uppercase block mb-1">🔄 Net-Off (नेट-ऑफ ₹)</label>
+                                    <input type="number" id="cb-net-off" value="" min="0" oninput="recalcCashbookMath()" placeholder="0" class="w-full p-2 bg-amber-50/50 border border-amber-200 rounded-lg text-sm font-black text-amber-800 focus:outline-none">
+                                </div>
+                                <div class="bg-white p-2.5 rounded-xl border border-fuchsia-300">
+                                    <label class="text-[9px] font-black text-fuchsia-700 uppercase block mb-1">⚖️ Adhik Posting Diff</label>
+                                    <input type="number" id="cb-posting-diff" value="" min="0" oninput="recalcCashbookMath()" placeholder="0" class="w-full p-2 bg-fuchsia-50/50 border border-fuchsia-200 rounded-lg text-sm font-black text-fuchsia-800 focus:outline-none">
+                                </div>
+                                <div class="col-span-2 bg-white p-2.5 rounded-xl border border-amber-200">
+                                    <label class="text-[8px] font-black text-slate-500 uppercase block mb-1">Net-Off / Posting Diff Detail (Naam & Amount)</label>
+                                    <input type="text" id="cb-diff-note" placeholder="e.g. Neelam ₹60 + Meera ₹80 excess | 2 Net-Off" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg text-[10px] font-bold text-slate-800 focus:outline-none">
                                 </div>
                             </div>
 
@@ -2300,6 +2688,33 @@
 
         </div>
 
+        <!-- 📱 NATIVE APP FLOATING BOTTOM NAVIGATION DOCK -->
+        <nav id="app-bottom-nav" class="hidden shrink-0 z-40 px-2 pt-1.5 select-none">
+            <!-- Staff 5-Tab Bar -->
+            <div class="role-staff hidden flex items-center justify-between gap-1">
+                <button type="button" data-bnav="dashboard" onclick="routePanelSection('dashboard')" class="bnav-btn"><span class="bnav-icon">🏠</span><span class="bnav-lbl">Home</span></button>
+                <button type="button" data-bnav="ledger" onclick="routePanelSection('ledger')" class="bnav-btn"><span class="bnav-icon">💵</span><span class="bnav-lbl">Ledger</span></button>
+                <button type="button" data-bnav="cashbook" onclick="routePanelSection('cashbook')" class="bnav-btn"><span class="bnav-icon">📒</span><span class="bnav-lbl">Cashbook</span></button>
+                <button type="button" data-bnav="target-tracker" onclick="routePanelSection('target-tracker')" class="bnav-btn"><span class="bnav-icon">🎯</span><span class="bnav-lbl">Target</span></button>
+                <button type="button" data-bnav="clients" onclick="routePanelSection('clients')" class="bnav-btn"><span class="bnav-icon">👥</span><span class="bnav-lbl">Clients</span></button>
+            </div>
+            <!-- Head 5-Tab Bar -->
+            <div class="role-head hidden flex items-center justify-between gap-1">
+                <button type="button" data-bnav="dashboard" onclick="routePanelSection('dashboard')" class="bnav-btn"><span class="bnav-icon">🏠</span><span class="bnav-lbl">Home</span></button>
+                <button type="button" data-bnav="growth-engine" onclick="routePanelSection('growth-engine')" class="bnav-btn"><span class="bnav-icon">📈</span><span class="bnav-lbl">Growth</span></button>
+                <button type="button" data-bnav="target-tracker" onclick="routePanelSection('target-tracker')" class="bnav-btn"><span class="bnav-icon">🎯</span><span class="bnav-lbl">Target</span></button>
+                <button type="button" data-bnav="cashbook" onclick="routePanelSection('cashbook')" class="bnav-btn"><span class="bnav-icon">📒</span><span class="bnav-lbl">Cashbook</span></button>
+                <button type="button" data-bnav="approvals" onclick="routePanelSection('approvals')" class="bnav-btn"><span class="bnav-icon">✅</span><span class="bnav-lbl">Approve</span></button>
+            </div>
+            <!-- Customer 4-Tab Bar -->
+            <div class="role-cust hidden flex items-center justify-between gap-1">
+                <button type="button" data-bnav="cust-portal" onclick="routePanelSection('cust-portal')" class="bnav-btn"><span class="bnav-icon">🏠</span><span class="bnav-lbl">Home</span></button>
+                <button type="button" data-bnav="cust-passbook" onclick="routePanelSection('cust-passbook')" class="bnav-btn"><span class="bnav-icon">📘</span><span class="bnav-lbl">Passbook</span></button>
+                <button type="button" data-bnav="cust-profile" onclick="routePanelSection('cust-profile')" class="bnav-btn"><span class="bnav-icon">⚙️</span><span class="bnav-lbl">Profile</span></button>
+                <button type="button" data-bnav="cust-support" onclick="routePanelSection('cust-support')" class="bnav-btn"><span class="bnav-icon">🎧</span><span class="bnav-lbl">Help</span></button>
+            </div>
+        </nav>
+
         <div id="global-modal-overlay" class="hidden fixed inset-0 bg-slate-900/80 z-[9999] flex items-end justify-center sm:items-center">
             <div id="modal-content" class="bg-white rounded-t-3xl sm:rounded-3xl w-full max-w-[480px] max-h-[90vh] overflow-y-auto p-6 relative modal-zoom shadow-2xl">
                 <button onclick="closeGlobalModal()" class="absolute top-4 right-4 w-8 h-8 bg-slate-100 hover:bg-slate-200 text-slate-500 rounded-full font-black flex items-center justify-center z-50 transition-colors">✕</button>
@@ -2639,12 +3054,16 @@
                                     if (loc.cashbook || cld.cashbook) {
                                         cld.cashbook = mergeCashbookObjects(cld.cashbook, loc.cashbook);
                                     }
+                                    if (loc.targetHistory || cld.targetHistory) {
+                                        cld.targetHistory = mergeTargetHistoryArrays(cld.targetHistory, loc.targetHistory);
+                                    }
                                 }
                                 
                                 serverDb[k] = cld;
                             } else if (k === "SYSTEM_SETTINGS") {
                                 // Local is newer: still merge cloud's other branches' cashbook/stats/attendance
                                 if (cld.cashbook || loc.cashbook) loc.cashbook = mergeCashbookObjects(cld.cashbook, loc.cashbook);
+                                if (cld.targetHistory || loc.targetHistory) loc.targetHistory = mergeTargetHistoryArrays(cld.targetHistory, loc.targetHistory);
                                 if (cld.branchStats) {
                                     loc.branchStats = loc.branchStats || {};
                                     Object.keys(cld.branchStats).forEach(b => {
@@ -2881,6 +3300,9 @@
                         if (cloudData["SYSTEM_SETTINGS"].cashbook || serverDb["SYSTEM_SETTINGS"].cashbook) {
                             serverDb["SYSTEM_SETTINGS"].cashbook = mergeCashbookObjects(cloudData["SYSTEM_SETTINGS"].cashbook, serverDb["SYSTEM_SETTINGS"].cashbook);
                         }
+                        if (cloudData["SYSTEM_SETTINGS"].targetHistory || serverDb["SYSTEM_SETTINGS"].targetHistory) {
+                            serverDb["SYSTEM_SETTINGS"].targetHistory = mergeTargetHistoryArrays(cloudData["SYSTEM_SETTINGS"].targetHistory, serverDb["SYSTEM_SETTINGS"].targetHistory);
+                        }
                     }
                 }
             } catch(e) { 
@@ -2903,12 +3325,13 @@
             let allowEdit = serverDb["SYSTEM_SETTINGS"].allowStaffEdit || false;
             let hideTracker = serverDb["SYSTEM_SETTINGS"].hidePostingTracker || false;
             let cbStore = serverDb["SYSTEM_SETTINGS"].cashbook || {};
+            let tHistory = Array.isArray(serverDb["SYSTEM_SETTINGS"].targetHistory) ? serverDb["SYSTEM_SETTINGS"].targetHistory : [];
 
             serverDb["SYSTEM_SETTINGS"] = { 
                 branches: branchList, centres: centreList, staff: staffDb, loanPlans: loanPlans, 
                 branchCoords: serverDb["SYSTEM_SETTINGS"].branchCoords, companyUpi: currentUpi,
                 bonusConfig: bConfig, branchStats: bStats, leaves: leaves, allowStaffBinding: allowBind, growthPlan: savedGrowthPlan, balanceSheet: savedBalanceSheet,
-                allowStaffEdit: allowEdit, hidePostingTracker: hideTracker, cashbook: cbStore, lastUpdated: Date.now()
+                allowStaffEdit: allowEdit, hidePostingTracker: hideTracker, cashbook: cbStore, targetHistory: tHistory, lastUpdated: Date.now()
             };
             await saveDataToCloud("SYSTEM_SETTINGS");
         }
@@ -3651,7 +4074,20 @@
             return formatSysDate(d);
         }
 
-        function toggleSidebarMenu(open) { try { const m = document.getElementById('app-sidebar-menu'); if(!m) return; if (open) m.classList.remove('-translate-x-full'); else m.classList.add('-translate-x-full'); } catch (e) {} }
+        function toggleSidebarMenu(open) {
+            try {
+                const m = document.getElementById('app-sidebar-menu');
+                const bd = document.getElementById('sidebar-backdrop');
+                if (!m) return;
+                if (open) {
+                    m.classList.remove('-translate-x-full');
+                    bd?.classList.remove('hidden');
+                } else {
+                    m.classList.add('-translate-x-full');
+                    bd?.classList.add('hidden');
+                }
+            } catch (e) {}
+        }
 
         function openGlobalModal(htmlContent) {
             document.getElementById('modal-injection-zone').innerHTML = htmlContent;
@@ -3951,6 +4387,9 @@
                     document.getElementById('view-node-growth-engine')?.classList.remove('hidden');
                     initGrowthEngineInputs();
                     renderGrowthEngine();
+                } else if (panelId === 'target-tracker') {
+                    document.getElementById('view-node-target-tracker')?.classList.remove('hidden');
+                    initTargetTrackerPanel();
                 } else { 
                     document.getElementById('view-node-' + panelId)?.classList.remove('hidden'); 
                 }
@@ -4010,6 +4449,7 @@
                     }
                 }
                 
+                if (typeof syncActiveNavUI === 'function') syncActiveNavUI(panelId);
                 const appBody = document.getElementById('main-views-container'); if(appBody) appBody.scrollTop = 0;
             } catch (e) { console.error(e); }
         }
@@ -7103,6 +7543,7 @@
                     }
                 }
                 if (typeof renderDashboardCashbookWidget === 'function') renderDashboardCashbookWidget();
+                if (typeof checkAndCelebrateTargetHits === 'function') checkAndCelebrateTargetHits(false);
             } catch(e) { console.error("Stats Error", e); }
         }
         
@@ -10166,6 +10607,7 @@
                 document.getElementById('auth-container')?.classList.add('hidden');
                 document.getElementById('main-views-container')?.classList.remove('hidden'); 
                 document.getElementById('app-header')?.classList.remove('hidden');
+                document.getElementById('app-bottom-nav')?.classList.remove('hidden');
 
                 document.querySelectorAll('.role-cust, .role-staff, .role-head, #dash-active-acc-block, #dash-closed-acc-block, #dash-branch-filter-zone').forEach(el => el.classList.add('hidden'));
                 
@@ -13541,6 +13983,9 @@
                 setCbVal('cb-cash-disb', existing.cashDisbursal || '');
                 setCbVal('cb-bank-dep', existing.bankDeposit || '');
                 setCbVal('cb-branch-exp', existing.branchExpense || '');
+                setCbVal('cb-net-off', existing.netOff || '');
+                setCbVal('cb-posting-diff', existing.postingDiff || '');
+                setCbVal('cb-diff-note', existing.diffNote || '');
                 setCbVal('cb-remarks', existing.remarks || '');
                 (existing.extraReceipts || []).forEach(r => addCashbookRow('receipt', r.label, r.amount));
                 (existing.extraPayments || []).forEach(p => addCashbookRow('payment', p.label, p.amount));
@@ -13550,7 +13995,7 @@
                 }
             } else {
                 setCbVal('cb-opening-bal', 0);
-                ['cb-daily-coll', 'cb-weekly-coll', 'cb-settle-amt', 'cb-ins-amt', 'cb-adv-amt', 'cb-ho-in', 'cb-upi-deposit', 'cb-cash-disb', 'cb-bank-dep', 'cb-branch-exp', 'cb-remarks'].forEach(id => setCbVal(id, ''));
+                ['cb-daily-coll', 'cb-weekly-coll', 'cb-settle-amt', 'cb-ins-amt', 'cb-adv-amt', 'cb-ho-in', 'cb-upi-deposit', 'cb-cash-disb', 'cb-bank-dep', 'cb-branch-exp', 'cb-net-off', 'cb-posting-diff', 'cb-diff-note', 'cb-remarks'].forEach(id => setCbVal(id, ''));
                 if (banner) banner.classList.add('hidden');
             }
             recalcCashbookMath();
@@ -13609,6 +14054,8 @@
             let cashDisbursal = num('cb-cash-disb');
             let bankDeposit = num('cb-bank-dep');
             let branchExpense = num('cb-branch-exp');
+            let netOff = num('cb-net-off');
+            let postingDiff = num('cb-posting-diff');
 
             let extraRecSum = 0;
             document.querySelectorAll('.cb-extra-row-receipt').forEach(r => {
@@ -13619,11 +14066,11 @@
                 extraPaySum += Math.max(0, parseFloat(r.querySelector('.cb-row-amt')?.value) || 0);
             });
 
-            // Pure Client Collection (for apples-to-apples Cashbook vs App audit — excludes HO Cash & Insurance)
+            // Pure Client Collection (for Cashbook vs App audit — excludes HO Cash & Insurance)
             let clientCollectionTotal = Math.round(daily + weekly + settleAmt + advAmt);
             let totalRec = Math.round(daily + weekly + settleAmt + insAmt + advAmt + hoCashIn + extraRecSum);
             let grandRec = Math.round(opening + totalRec);
-            let totalPay = Math.round(upi + cashDisbursal + bankDeposit + branchExpense + extraPaySum);
+            let totalPay = Math.round(upi + cashDisbursal + bankDeposit + branchExpense + netOff + postingDiff + extraPaySum);
             let closing = Math.round(grandRec - totalPay);
             let grandPay = Math.round(totalPay + closing);
 
@@ -13636,7 +14083,7 @@
                 closeEl.className = closing < 0 ? 'text-xl text-rose-400 font-black' : 'text-xl text-cyan-300 font-black';
             }
             setHtmlSafe('cb-calc-pay-grand', `₹${grandPay.toLocaleString('en-IN')}`);
-            return { opening, daily, weekly, settleAmt, insAmt, advAmt, hoCashIn, upi, cashDisbursal, bankDeposit, branchExpense, clientCollectionTotal, totalRec, grandRec, totalPay, closing, grandPay };
+            return { opening, daily, weekly, settleAmt, insAmt, advAmt, hoCashIn, upi, cashDisbursal, bankDeposit, branchExpense, netOff, postingDiff, clientCollectionTotal, totalRec, grandRec, totalPay, closing, grandPay };
         }
 
         async function saveCashbookEntry(event) {
@@ -13695,6 +14142,9 @@
                     cashDisbursal: Math.round(math.cashDisbursal),
                     bankDeposit: Math.round(math.bankDeposit),
                     branchExpense: Math.round(math.branchExpense),
+                    netOff: Math.round(math.netOff),
+                    postingDiff: Math.round(math.postingDiff),
+                    diffNote: getSafeValue('cb-diff-note').trim().replace(/</g, '&lt;'),
                     extraPayments: extraPayments,
                     clientCollectionTotal: math.clientCollectionTotal,
                     totalReceipts: math.totalRec,
@@ -13878,6 +14328,8 @@
                     ${optRow('Cash Loan Diya', e.cashDisbursal, 'text-rose-700')}
                     ${optRow('Bank/HO Dep.', e.bankDeposit, 'text-purple-700')}
                     ${optRow('Branch Kharcha', e.branchExpense, 'text-slate-700')}
+                    ${optRow('🔄 Net-Off', e.netOff, 'text-amber-700')}
+                    ${optRow('⚖️ Posting Diff', e.postingDiff, 'text-fuchsia-700')}
                     ${(e.extraPayments || []).map(p => `<div class="flex justify-between text-[10px] py-1 border-b border-slate-100"><span class="text-slate-600 font-bold truncate pr-1">${escapeCbHtml(p.label)}</span><span class="font-black text-rose-600">₹${(Number(p.amount) || 0).toLocaleString('en-IN')}</span></div>`).join('')}
                     <div class="flex justify-between text-[10px] py-1 bg-rose-50/70 px-1.5 rounded mt-1"><span class="font-black text-rose-700">Total</span><span class="font-black text-rose-700">₹${(Number(e.totalPayments) || 0).toLocaleString('en-IN')}</span></div>
                     <div class="flex justify-between text-[10px] py-1 bg-cyan-50 px-1.5 rounded mt-1 border border-cyan-200"><span class="font-black text-cyan-800">Closing Bal</span><span class="font-black text-cyan-900">₹${(Number(e.closingBalance) || 0).toLocaleString('en-IN')}</span></div>
@@ -13927,6 +14379,7 @@
                         <span>✍️ ${escapeCbHtml(e.submittedBy || 'Staff')} • ${e.submittedAt || ''}</span>
                         <span class="text-emerald-600 font-black uppercase">✓ Tallied</span>
                     </div>
+                    ${e.diffNote ? `<div class="bg-fuchsia-50 px-3.5 py-1.5 border-t border-fuchsia-100 text-[9px] font-bold text-fuchsia-800">⚖️ Diff / Net-Off: ${escapeCbHtml(e.diffNote)}</div>` : ''}
                     ${e.remarks ? `<div class="bg-amber-50/60 px-3.5 py-1.5 border-t border-amber-100 text-[9px] font-semibold text-amber-800 italic">Note: ${escapeCbHtml(e.remarks)}</div>` : ''}
                 </div>`;
             });
@@ -13967,12 +14420,13 @@
         function exportCashbookCSV() {
             let entries = getFilteredCashbookEntries();
             if (entries.length === 0) { alert("Export karne ke liye koi Cashbook entry nahi hai."); return; }
-            let csv = "\uFEFFDate,Branch,Opening Balance,Daily Coll,Weekly Coll,Direct Settlement,Insurance Fee,Advance/Penalty,HO Cash In,Extra Receipts,Total Receipts,Grand Total,UPI Deposit,Cash Disbursal,Bank/HO Deposit,Branch Expense,Extra Payments,Total Payments,Closing Balance,Submitted By,Remarks\n";
+            let csv = "\uFEFFDate,Branch,Opening Balance,Daily Coll,Weekly Coll,Direct Settlement,Insurance Fee,Advance/Penalty,HO Cash In,Extra Receipts,Total Receipts,Grand Total,UPI Deposit,Cash Disbursal,Bank/HO Deposit,Branch Expense,Net-Off,Posting Diff,Diff Note,Extra Payments,Total Payments,Closing Balance,Submitted By,Remarks\n";
             entries.forEach(e => {
                 let exR = (e.extraReceipts || []).map(x => `${x.label}:${x.amount}`).join(' | ').replace(/,/g, ' ');
                 let exP = (e.extraPayments || []).map(x => `${x.label}:${x.amount}`).join(' | ').replace(/,/g, ' ');
+                let dNote = (e.diffNote || '').replace(/,/g, ' ');
                 let rem = (e.remarks || '').replace(/,/g, ' ');
-                csv += `${e.date},${(e.branch || '').replace(/,/g, '')},${e.openingBalance || 0},${e.dailyColl || 0},${e.weeklyColl || 0},${e.settleAmt || 0},${e.insAmt || 0},${e.advAmt || 0},${e.hoCashIn || 0},${exR},${e.totalReceipts || 0},${e.grandTotal || 0},${e.upiDeposit || 0},${e.cashDisbursal || 0},${e.bankDeposit || 0},${e.branchExpense || 0},${exP},${e.totalPayments || 0},${e.closingBalance || 0},${(e.submittedBy || '').replace(/,/g, '')},${rem}\n`;
+                csv += `${e.date},${(e.branch || '').replace(/,/g, '')},${e.openingBalance || 0},${e.dailyColl || 0},${e.weeklyColl || 0},${e.settleAmt || 0},${e.insAmt || 0},${e.advAmt || 0},${e.hoCashIn || 0},${exR},${e.totalReceipts || 0},${e.grandTotal || 0},${e.upiDeposit || 0},${e.cashDisbursal || 0},${e.bankDeposit || 0},${e.branchExpense || 0},${e.netOff || 0},${e.postingDiff || 0},${dNote},${exP},${e.totalPayments || 0},${e.closingBalance || 0},${(e.submittedBy || '').replace(/,/g, '')},${rem}\n`;
             });
             let blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
             let url = URL.createObjectURL(blob);
@@ -14014,8 +14468,8 @@
                     <tr>
                         <td class="border border-slate-800 p-2">Settlement / Insurance / Adv.</td>
                         <td class="border border-slate-800 p-2 text-right font-bold">₹${(Number(e.settleAmt) || 0).toLocaleString('en-IN')} / ₹${(Number(e.insAmt) || 0).toLocaleString('en-IN')} / ₹${(Number(e.advAmt) || 0).toLocaleString('en-IN')}</td>
-                        <td class="border border-slate-800 p-2">Branch Kharcha / Other</td>
-                        <td class="border border-slate-800 p-2 text-right">₹${(Number(e.branchExpense) || 0).toLocaleString('en-IN')} ${(e.extraPayments || []).length ? '| ' + e.extraPayments.map(p => `${escapeCbHtml(p.label)}: ₹${p.amount}`).join(', ') : ''}</td>
+                        <td class="border border-slate-800 p-2">Kharcha / Net-Off / Diff</td>
+                        <td class="border border-slate-800 p-2 text-right">₹${(Number(e.branchExpense) || 0).toLocaleString('en-IN')} / ₹${(Number(e.netOff) || 0).toLocaleString('en-IN')} / ₹${(Number(e.postingDiff) || 0).toLocaleString('en-IN')} ${(e.diffNote ? '(' + escapeCbHtml(e.diffNote) + ')' : '')} ${(e.extraPayments || []).length ? '| ' + e.extraPayments.map(p => `${escapeCbHtml(p.label)}: ₹${p.amount}`).join(', ') : ''}</td>
                     </tr>
                     <tr>
                         <td class="border border-slate-800 p-2">HO Cash / Other Receipts</td>
@@ -15060,11 +15514,902 @@
                 window.onafterprint = () => restoreFromPrintView();
             }, 500);
         }
+
+        // =========================================================================
+        // 🎯 OPAS ULTRA-DETAILED TARGET TRACKER, SURPRISE & COMPLETION HISTORY
+        // =========================================================================
+        function mergeTargetHistoryArrays(cloudArr, localArr) {
+            let map = new Map();
+            const addAll = (arr) => {
+                if (!Array.isArray(arr)) return;
+                arr.forEach(item => {
+                    if (!item || !item.id) return;
+                    let prev = map.get(item.id);
+                    if (!prev || (Number(item.updatedAt) || 0) >= (Number(prev.updatedAt) || 0)) {
+                        map.set(item.id, item);
+                    }
+                });
+            };
+            addAll(cloudArr);
+            addAll(localArr);
+            return Array.from(map.values()).sort((a, b) => (b.completedTimestamp || 0) - (a.completedTimestamp || 0));
+        }
+
+        function getTargetHistoryList() {
+            let sys = ensureSystemSettings();
+            if (!Array.isArray(sys.targetHistory)) sys.targetHistory = [];
+            return sys.targetHistory;
+        }
+
+        function playVictoryFanfareSound() {
+            if (typeof appMods !== 'undefined' && appMods.sound === false) return;
+            try {
+                let AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                let ctx = new AudioCtx();
+                let notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+                let times = [0, 0.12, 0.24, 0.38, 0.56, 0.70];
+                let durs = [0.11, 0.11, 0.12, 0.16, 0.12, 0.35];
+                notes.forEach((freq, i) => {
+                    let osc = ctx.createOscillator();
+                    let gain = ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, ctx.currentTime + times[i]);
+                    gain.gain.setValueAtTime(0.18, ctx.currentTime + times[i]);
+                    gain.gain.exponentialRampToValueAtTime(0.005, ctx.currentTime + times[i] + durs[i]);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(ctx.currentTime + times[i]);
+                    osc.stop(ctx.currentTime + times[i] + durs[i]);
+                });
+            } catch (e) {}
+        }
+
+        function launchGrandFireworks() {
+            try {
+                if (typeof fireConfetti === 'function') {
+                    fireConfetti();
+                    setTimeout(() => fireConfetti(), 350);
+                    setTimeout(() => fireConfetti(), 750);
+                }
+                if (navigator.vibrate) navigator.vibrate([120, 60, 120, 60, 260]);
+                playVictoryFanfareSound();
+            } catch (e) {}
+        }
+
+        function getDisbursedLoansForBranchDate(branchFilter, sysDateStr) {
+            let list = [];
+            Object.keys(serverDb).forEach(m => {
+                if (m === 'SYSTEM_SETTINGS') return;
+                let c = serverDb[m];
+                if (!c || c.status === 'Deleted' || c.status === 'Rejected') return;
+                if (branchFilter && branchFilter !== 'ALL' && !sameStr(c.branch, branchFilter)) return;
+                if (c.isApproved && c.approvalDate === sysDateStr) {
+                    list.push({
+                        mobile: m,
+                        name: c.name || 'Client',
+                        branch: c.branch || 'NA',
+                        center: c.center || 'NA',
+                        plan: c.planName || c.planType || 'Plan',
+                        amount: Number(c.principal) || 0,
+                        addedBy: c.addedBy || 'Staff',
+                        isRenewed: Boolean(c.isRenewed)
+                    });
+                }
+                if (Array.isArray(c.pastLoans)) {
+                    let seen = new Set([c.id]);
+                    c.pastLoans.forEach(old => {
+                        if (old && old.id && !seen.has(old.id) && old.approvalDate === sysDateStr) {
+                            seen.add(old.id);
+                            list.push({
+                                mobile: m,
+                                name: c.name || 'Client',
+                                branch: c.branch || 'NA',
+                                center: c.center || 'NA',
+                                plan: old.planName || 'Plan',
+                                amount: Number(old.principal) || 0,
+                                addedBy: c.addedBy || 'Staff',
+                                isRenewed: false
+                            });
+                        }
+                    });
+                }
+            });
+            return list.sort((a, b) => b.amount - a.amount);
+        }
+
+        function getBranchCollectionEfficiencyForDate(branchFilter, targetDateObj, sysDateStr) {
+            let branches = (branchFilter && branchFilter !== 'ALL')
+                ? [branchFilter]
+                : (branchList.length > 0 ? branchList : []);
+            let collected = 0;
+            branches.forEach(b => {
+                let t = getTruthCollectionForBranchDate(b, sysDateStr);
+                collected += (Number(t.truthTotal) || 0);
+            });
+            let remainingDue = 0;
+            Object.keys(serverDb).forEach(m => {
+                if (m === 'SYSTEM_SETTINGS') return;
+                let c = serverDb[m];
+                if (!c || c.status !== 'Active' || !c.isApproved) return;
+                if (branchFilter && branchFilter !== 'ALL' && !sameStr(c.branch, branchFilter)) return;
+                let unm = getClientUnmarkedInfo(c, targetDateObj, sysDateStr, 'total');
+                if (unm.qualifies) remainingDue += unm.amt;
+            });
+            let denom = collected + remainingDue;
+            let pct = denom > 0 ? Math.min(100, (collected / denom) * 100) : (collected > 0 ? 100 : 0);
+            return { collected, pct: Number(pct.toFixed(1)) };
+        }
+
+        function computeTargetSnapshot(branchFilter, targetDateObj) {
+            let tDate = new Date(targetDateObj); tDate.setHours(0, 0, 0, 0);
+            let sysDateStr = formatSysDate(tDate);
+            let perf = getAllBranchPerformanceWeights(tDate);
+            let scopedBranches = (branchFilter && branchFilter !== 'ALL')
+                ? [branchFilter]
+                : (perf.branches.length > 0 ? perf.branches : [...branchList]);
+
+            let totalBase = 0, totalCatchUp = 0, totalTarget = 0, totalDisbursed = 0;
+            let totalMtdExp = 0, totalMtdAct = 0;
+            let branchRows = [];
+
+            scopedBranches.forEach(b => {
+                let ti = getBranchDailyTargetInfo(b, tDate, perf);
+                let loans = getDisbursedLoansForBranchDate(b, sysDateStr);
+                let disb = loans.reduce((s, x) => s + x.amount, 0);
+                let colInfo = getBranchCollectionEfficiencyForDate(b, tDate, sysDateStr);
+                let pct = ti.finalTarget > 0 ? Math.round((disb / ti.finalTarget) * 100) : (disb > 0 ? 100 : 0);
+                totalBase += ti.baseTarget;
+                totalCatchUp += ti.catchUp;
+                totalTarget += ti.finalTarget;
+                totalDisbursed += disb;
+                totalMtdExp += ti.expectedMtd;
+                totalMtdAct += ti.actualMtd;
+                branchRows.push({
+                    branch: b,
+                    weightPct: ti.weightPct,
+                    baseTarget: ti.baseTarget,
+                    catchUp: ti.catchUp,
+                    finalTarget: ti.finalTarget,
+                    disbursed: disb,
+                    remaining: Math.max(0, ti.finalTarget - disb),
+                    pct,
+                    isHit: ti.finalTarget > 0 && disb >= ti.finalTarget,
+                    filesCount: loans.length,
+                    loans,
+                    colTotal: colInfo.collected,
+                    colPct: colInfo.pct,
+                    activeClients: perf.stats[b]?.activeClients || 0
+                });
+            });
+
+            let allLoansToday = getDisbursedLoansForBranchDate(branchFilter, sysDateStr);
+            let colSummary = getBranchCollectionEfficiencyForDate(branchFilter, tDate, sysDateStr);
+            let overallPct = totalTarget > 0 ? Math.round((totalDisbursed / totalTarget) * 100) : (totalDisbursed > 0 ? 100 : 0);
+            let isHit = totalTarget > 0 && totalDisbursed >= totalTarget;
+
+            // Compute Live Active Portfolio + Net Worth Snapshot
+            let activeOutstanding = 0, fieldMool = 0, activeClients = 0, avgTicketSum = 0;
+            Object.keys(serverDb).forEach(m => {
+                if (m === 'SYSTEM_SETTINGS') return;
+                let c = serverDb[m];
+                if (!c || c.status !== 'Active') return;
+                if (branchFilter && branchFilter !== 'ALL' && !sameStr(c.branch, branchFilter)) return;
+                activeClients++;
+                let out = Number(c.outstanding) || 0;
+                let prin = Number(c.principal) || 0;
+                let totP = Number(c.totalPayable) || 0;
+                activeOutstanding += out;
+                avgTicketSum += prin;
+                fieldMool += (totP > 0 && prin > 0) ? (out / totP) * prin : out;
+            });
+            let avgTicket = activeClients > 0 ? Math.round(avgTicketSum / activeClients) : 15000;
+
+            // Compute 14-day Scorecard & Streak
+            let days14 = [];
+            let cur = new Date(tDate);
+            while (days14.length < 14) {
+                if (cur.getDay() !== 0) {
+                    let dStr = formatSysDate(cur);
+                    let dDisb = 0;
+                    scopedBranches.forEach(b => { dDisb += getBranchDisbursalOnDate(b, dStr); });
+                    let dayTar = totalBase > 0 ? totalBase : totalTarget;
+                    let dPct = dayTar > 0 ? Math.round((dDisb / dayTar) * 100) : 0;
+                    days14.push({ date: dStr, disbursed: dDisb, target: dayTar, pct: dPct, hit: dayTar > 0 && dDisb >= dayTar });
+                }
+                cur.setDate(cur.getDate() - 1);
+            }
+
+            let currStreak = 0, bestStreak = 0, run = 0;
+            days14.slice().reverse().forEach(d => {
+                if (d.hit) { run++; if (run > bestStreak) bestStreak = run; }
+                else run = 0;
+            });
+            for (let i = 0; i < days14.length; i++) {
+                if (days14[i].hit) currStreak++;
+                else if (i === 0 && sysDateStr === formatSysDate(new Date())) continue; // Today still in progress
+                else break;
+            }
+
+            // Find Top Branch & Top Staff for today
+            let topBranchObj = branchRows.slice().sort((a, b) => b.pct - a.pct || b.disbursed - a.disbursed)[0] || null;
+            let staffTodayMap = {};
+            allLoansToday.forEach(l => {
+                staffTodayMap[l.addedBy] = (staffTodayMap[l.addedBy] || 0) + l.amount;
+            });
+            let topStaffEntry = Object.entries(staffTodayMap).sort((a, b) => b[1] - a[1])[0] || null;
+
+            return {
+                dateStr: sysDateStr,
+                branchScope: branchFilter || 'ALL',
+                totalBase,
+                totalCatchUp,
+                totalTarget,
+                totalDisbursed,
+                remaining: Math.max(0, totalTarget - totalDisbursed),
+                surplus: Math.max(0, totalDisbursed - totalTarget),
+                overallPct,
+                isHit,
+                filesCount: allLoansToday.length,
+                allLoansToday,
+                colTotal: colSummary.collected,
+                colPct: colSummary.pct,
+                totalMtdExp,
+                totalMtdAct,
+                mtdPct: totalMtdExp > 0 ? Math.round((totalMtdAct / totalMtdExp) * 100) : 0,
+                branchRows,
+                days14,
+                currStreak,
+                bestStreak,
+                activeOutstanding: Math.round(activeOutstanding),
+                fieldMool: Math.round(fieldMool),
+                activeClients,
+                avgTicket,
+                topBranch: topBranchObj ? `${topBranchObj.branch} (${topBranchObj.pct}%)` : '-',
+                topStaff: topStaffEntry ? `${topStaffEntry[0]} (₹${topStaffEntry[1].toLocaleString('en-IN')})` : '-'
+            };
+        }
+
+        function switchTargetTrackerTab(tab) {
+            ['today', 'analytics', 'history'].forEach(t => {
+                let p = document.getElementById('tt-panel-' + t);
+                let b = document.getElementById('tt-tab-' + t);
+                if (p) p.classList.toggle('hidden', t !== tab);
+                if (b) {
+                    b.className = t === tab
+                        ? 'bg-amber-500 text-slate-950 font-black py-2.5 rounded-xl text-[9px] uppercase tracking-wider shadow-md transition-all'
+                        : 'bg-slate-800/70 text-slate-300 font-black py-2.5 rounded-xl text-[9px] uppercase tracking-wider transition-all';
+                }
+            });
+            if (tab === 'history') renderTargetHistoryList();
+            else renderTargetTracker();
+        }
+
+        function initTargetTrackerPanel() {
+            try {
+                let isStaff = (currentLoggedInRole === 'staff');
+                let staffBranch = getStaffAssignedBranch();
+
+                let dateEl = document.getElementById('tt-date-picker');
+                if (dateEl && !dateEl.value) {
+                    let dashDate = getSafeValue('dashboard-date-filter');
+                    if (dashDate) dateEl.value = dashDate;
+                    else {
+                        let d = new Date();
+                        dateEl.value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+                    }
+                }
+
+                let bEl = document.getElementById('tt-branch-filter');
+                if (bEl) {
+                    let prev = bEl.value;
+                    if (isStaff) {
+                        bEl.innerHTML = `<option value="${staffBranch}">${staffBranch || 'My Branch'}</option>`;
+                    } else {
+                        bEl.innerHTML = `<option value="ALL">All Branches (Company)</option>` + branchList.map(b => `<option value="${b}">${b}</option>`).join('');
+                        if (prev && (prev === 'ALL' || branchList.includes(prev))) bEl.value = prev;
+                    }
+                }
+                switchTargetTrackerTab('today');
+            } catch (e) { console.error('Target Tracker Init Error:', e); }
+        }
+
+        function renderTargetTracker() {
+            try {
+                let isStaff = (currentLoggedInRole === 'staff');
+                let branchScope = isStaff ? getStaffAssignedBranch() : (getSafeValue('tt-branch-filter') || 'ALL');
+                let isoDate = getSafeValue('tt-date-picker');
+                let targetDateObj = isoDate ? parseSysDate(isoToSysDate(isoDate)) : new Date();
+                if (targetDateObj.getFullYear() === 9999) targetDateObj = new Date();
+
+                let snap = computeTargetSnapshot(branchScope, targetDateObj);
+                window.lastTargetTrackerSnap = snap;
+
+                // Update Sidebar Menu Badge
+                let mBadge = document.getElementById('menu-target-pct-badge');
+                if (mBadge) {
+                    mBadge.innerText = snap.isHit ? '🏆 HIT' : `${snap.overallPct}%`;
+                    mBadge.className = snap.isHit
+                        ? 'bg-emerald-400 text-slate-950 rounded-md px-2 py-0.5 text-[8px] font-black'
+                        : 'bg-slate-950/80 text-amber-300 rounded-md px-2 py-0.5 text-[8px] font-black';
+                }
+
+                // 1. Head Mega Mission Card
+                let megaCard = document.getElementById('tt-global-mission-card');
+                if (megaCard) {
+                    if (!isStaff && branchScope === 'ALL') {
+                        megaCard.classList.remove('hidden');
+                        let gp = getGrowthPlanConfig();
+                        let megaTarget = (Number(gp.targetLakhs) || 200) * 100000;
+                        let megaPct = megaTarget > 0 ? Math.min(100, Math.round((snap.activeOutstanding / megaTarget) * 100)) : 0;
+                        setHtmlSafe('tt-mega-title', `${formatINRCompact(snap.activeOutstanding)} ➡️ ${formatINRCompact(megaTarget)}`);
+                        setHtmlSafe('tt-mega-pct-pill', `${megaPct}%`);
+                        let mBar = document.getElementById('tt-mega-bar'); if (mBar) mBar.style.width = `${megaPct}%`;
+                        setHtmlSafe('tt-mega-gap', formatINRCompact(Math.max(0, megaTarget - snap.activeOutstanding)));
+                        setHtmlSafe('tt-mega-clients', `${snap.activeClients} Clients`);
+                        setHtmlSafe('tt-mega-mode', gp.enabled ? '🔒 Locked' : 'Auto Mode');
+                    } else {
+                        megaCard.classList.add('hidden');
+                    }
+                }
+
+                // 2. Today's Mission Hero
+                setHtmlSafe('tt-today-subtitle', `${branchScope === 'ALL' ? 'Company Total' : branchScope} • ${snap.dateStr}`);
+                setHtmlSafe('tt-today-achieved', `₹${snap.totalDisbursed.toLocaleString('en-IN')}`);
+                setHtmlSafe('tt-today-of-target', `Aaj Ka Target: ₹${snap.totalTarget.toLocaleString('en-IN')}`);
+                setHtmlSafe('tt-today-pct', `${snap.overallPct}%`);
+                let tBar = document.getElementById('tt-today-bar');
+                if (tBar) tBar.style.width = `${Math.min(100, snap.overallPct)}%`;
+                setHtmlSafe('tt-today-base-catchup', `Base: ₹${snap.totalBase.toLocaleString('en-IN')}${snap.totalCatchUp > 0 ? ' + Catch-Up: ₹' + snap.totalCatchUp.toLocaleString('en-IN') : ''}`);
+                setHtmlSafe('tt-today-remaining', snap.isHit ? `🎉 +₹${snap.surplus.toLocaleString('en-IN')} Extra!` : `Baaki: ₹${snap.remaining.toLocaleString('en-IN')}`);
+
+                let pill = document.getElementById('tt-today-status-pill');
+                if (pill) {
+                    if (snap.isHit) {
+                        pill.innerText = '🏆 TARGET HIT!';
+                        pill.className = 'inline-block text-[9px] font-black uppercase px-2.5 py-1 rounded-xl bg-emerald-500 text-slate-950 shadow-lg';
+                    } else if (snap.overallPct >= 70) {
+                        pill.innerText = '🔥 Bahut Kareeb';
+                        pill.className = 'inline-block text-[9px] font-black uppercase px-2.5 py-1 rounded-xl bg-cyan-500/20 text-cyan-300 border border-cyan-500/40';
+                    } else {
+                        pill.innerText = '⏳ Active Mission';
+                        pill.className = 'inline-block text-[9px] font-black uppercase px-2.5 py-1 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/30';
+                    }
+                }
+
+                let filesLeft = snap.remaining > 0 ? Math.ceil(snap.remaining / Math.max(5000, snap.avgTicket)) : 0;
+                setHtmlSafe('tt-today-files', `${snap.filesCount} Files`);
+                setHtmlSafe('tt-files-left-hint', filesLeft > 0 ? `~${filesLeft} files aur chahiye` : 'Target poora ho chuka ✓');
+                setHtmlSafe('tt-today-col', `₹${snap.colTotal.toLocaleString('en-IN')}`);
+                setHtmlSafe('tt-today-col-pct', `Efficiency: ${snap.colPct}%`);
+                setHtmlSafe('tt-streak-val', `🔥 ${snap.currStreak} Din`);
+                setHtmlSafe('tt-best-streak', `Best: ${snap.bestStreak} Din`);
+                setHtmlSafe('tt-mtd-pct', `${snap.mtdPct}%`);
+                setHtmlSafe('tt-mtd-sub', `${formatINRCompact(snap.totalMtdAct)} / ${formatINRCompact(snap.totalMtdExp)}`);
+
+                let hitBtnWrap = document.getElementById('tt-hit-action-wrap');
+                if (hitBtnWrap) hitBtnWrap.classList.toggle('hidden', !snap.isHit);
+
+                // 3. Branch-Wise Cards
+                let hitBranches = snap.branchRows.filter(r => r.isHit).length;
+                setHtmlSafe('tt-branch-hit-summary', `${hitBranches}/${snap.branchRows.length} Hit`);
+                document.getElementById('tt-branch-cards-zone').innerHTML = snap.branchRows.map(r => {
+                    let stBadge = r.isHit
+                        ? '<span class="bg-emerald-500 text-slate-950 px-2 py-0.5 rounded-md text-[8px] font-black uppercase">🏆 HIT</span>'
+                        : (r.pct >= 70
+                            ? `<span class="bg-cyan-500/20 text-cyan-300 px-2 py-0.5 rounded-md text-[8px] font-black">${r.pct}%</span>`
+                            : `<span class="bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded-md text-[8px] font-black">${r.pct}%</span>`);
+                    return `
+                    <div class="bg-slate-800/90 border ${r.isHit ? 'border-emerald-500/50' : 'border-slate-700'} p-3.5 rounded-2xl space-y-2">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-xs font-black text-white uppercase">${escapeCbHtml(r.branch)} <span class="text-[8px] text-indigo-300 bg-indigo-500/20 px-1.5 py-0.5 rounded ml-1">${r.weightPct}% Share</span></p>
+                                <p class="text-[8px] font-bold text-slate-400 mt-0.5">${r.filesCount} Files • Collection: ₹${r.colTotal.toLocaleString('en-IN')} (${r.colPct}%)</p>
+                            </div>
+                            <div class="text-right">
+                                ${stBadge}
+                                <span class="block text-[9px] font-black text-emerald-400 mt-1">₹${r.disbursed.toLocaleString('en-IN')} / ₹${r.finalTarget.toLocaleString('en-IN')}</span>
+                            </div>
+                        </div>
+                        <div class="w-full bg-slate-900 rounded-full h-2"><div class="${r.isHit ? 'bg-emerald-400' : 'bg-gradient-to-r from-amber-400 to-cyan-400'} h-2 rounded-full" style="width:${Math.min(100, r.pct)}%"></div></div>
+                        <div class="flex justify-between text-[8px] font-bold text-slate-400">
+                            <span>Base: ₹${r.baseTarget.toLocaleString('en-IN')}${r.catchUp > 0 ? ' + Catch-Up ₹' + r.catchUp.toLocaleString('en-IN') : ''}</span>
+                            <span class="${r.isHit ? 'text-emerald-300' : 'text-rose-300'}">${r.isHit ? '✓ Target Complete' : 'Baaki: ₹' + r.remaining.toLocaleString('en-IN')}</span>
+                        </div>
+                    </div>`;
+                }).join('') || `<p class="text-[9px] text-slate-500 text-center py-4">Koi branch data nahi mila.</p>`;
+
+                // 4. Today's Disbursed Clients List
+                setHtmlSafe('tt-disb-list-badge', `${snap.allLoansToday.length} Clients`);
+                document.getElementById('tt-disb-clients-zone').innerHTML = snap.allLoansToday.map(l => `
+                    <div onclick="showClientFullInfo('${l.mobile}')" class="bg-slate-800/80 border border-slate-700 p-3 rounded-xl flex justify-between items-center cursor-pointer hover:bg-slate-700/70">
+                        <div>
+                            <p class="text-[11px] font-black text-white">${escapeCbHtml(l.name)} ${l.isRenewed ? '<span class="text-[7px] bg-emerald-500/20 text-emerald-300 px-1.5 py-0.5 rounded ml-1 uppercase">Renew</span>' : ''}</p>
+                            <p class="text-[8px] font-bold text-slate-400 mt-0.5">${escapeCbHtml(l.branch)} • ${escapeCbHtml(l.center)} • By: ${escapeCbHtml(l.addedBy)}</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-xs font-black text-emerald-400">₹${l.amount.toLocaleString('en-IN')}</span>
+                            <span class="block text-[8px] text-slate-400 font-bold">${escapeCbHtml(l.plan)}</span>
+                        </div>
+                    </div>
+                `).join('') || `<p class="text-[9px] text-slate-500 text-center py-4">Is date par abhi koi loan disburse nahi hua.</p>`;
+
+                // 5. Tab 2 — 14-Day Calendar Heatmap
+                let hit14 = snap.days14.filter(d => d.hit).length;
+                setHtmlSafe('tt-14d-hit-rate', `${hit14}/14 Hit`);
+                document.getElementById('tt-heatmap-grid').innerHTML = snap.days14.map(d => {
+                    let cls = d.hit
+                        ? 'bg-emerald-950/70 border-emerald-500/40 text-emerald-300'
+                        : (d.pct >= 60 ? 'bg-amber-950/60 border-amber-500/30 text-amber-300' : 'bg-rose-950/50 border-rose-500/30 text-rose-300');
+                    let icon = d.hit ? '🏆' : (d.pct >= 60 ? '🟡' : '🔴');
+                    return `
+                    <div onclick="document.getElementById('tt-date-picker').value='${sysToIsoDate(d.date)}'; switchTargetTrackerTab('today');" class="${cls} border p-2.5 rounded-xl cursor-pointer hover:scale-[1.02] transition-transform">
+                        <div class="flex justify-between items-center text-[9px] font-black">
+                            <span>${icon} ${d.date}</span>
+                            <span>${d.pct}%</span>
+                        </div>
+                        <p class="text-[10px] font-black text-white mt-1">₹${d.disbursed.toLocaleString('en-IN')}</p>
+                        <p class="text-[7px] text-slate-400 font-bold">Target: ₹${d.target.toLocaleString('en-IN')}</p>
+                    </div>`;
+                }).join('');
+
+                // 6. Tab 2 — Staff Monthly Disbursal Leaderboard
+                let targetMonthPrefix = `${targetDateObj.getFullYear()}-${String(targetDateObj.getMonth() + 1).padStart(2, '0')}`;
+                let staffBoard = {};
+                Object.keys(serverDb).forEach(m => {
+                    if (m === 'SYSTEM_SETTINGS') return;
+                    let c = serverDb[m];
+                    if (!c || !c.isApproved || c.status === 'Deleted' || c.status === 'Rejected') return;
+                    if (branchScope !== 'ALL' && !sameStr(c.branch, branchScope)) return;
+                    let pts = (c.approvalDate || '').split('-');
+                    if (pts.length === 3 && `${pts[2]}-${pts[1]}` === targetMonthPrefix) {
+                        let key = c.addedBy || `Staff (${c.branch})`;
+                        if (!staffBoard[key]) staffBoard[key] = { name: key, branch: c.branch, files: 0, amount: 0 };
+                        staffBoard[key].files++;
+                        staffBoard[key].amount += (Number(c.principal) || 0);
+                    }
+                });
+                let sbArr = Object.values(staffBoard).sort((a, b) => b.amount - a.amount);
+                document.getElementById('tt-staff-board-zone').innerHTML = sbArr.map((st, idx) => `
+                    <div class="bg-slate-800/80 border border-slate-700 p-3 rounded-xl flex justify-between items-center">
+                        <div>
+                            <p class="text-[11px] font-black text-white">${idx === 0 ? '👑 ' : '#' + (idx + 1) + ' '}${escapeCbHtml(st.name)}</p>
+                            <p class="text-[8px] font-bold text-slate-400 mt-0.5">${escapeCbHtml(st.branch)} • ${st.files} Loans Disbursed</p>
+                        </div>
+                        <span class="text-xs font-black text-emerald-400">₹${st.amount.toLocaleString('en-IN')}</span>
+                    </div>
+                `).join('') || `<p class="text-[9px] text-slate-500 text-center py-4">Is mahine ka staff disbursal record nahi mila.</p>`;
+
+                // Update History Tab Badge
+                let visibleHist = getTargetHistoryList().filter(h => !isStaff || sameStr(h.branch, branchScope));
+                setHtmlSafe('tt-history-count-tab', visibleHist.length);
+            } catch (e) { console.error('Render Target Tracker Error:', e); }
+        }
+
+        // Record Target Hit in Cloud History + Trigger Grand Surprise Modal
+        async function recordTargetHitAndCelebrate(record, showModal = true) {
+            let hist = getTargetHistoryList();
+            let exists = hist.find(h => h.id === record.id);
+            if (!exists) {
+                hist.unshift(record);
+                serverDb["SYSTEM_SETTINGS"].targetHistory = hist;
+                serverDb["SYSTEM_SETTINGS"].lastUpdated = Date.now();
+                await localforage.setItem('opas_local_db', serverDb);
+                if (navigator.onLine) {
+                    saveDataToCloud("SYSTEM_SETTINGS").catch(() => {});
+                }
+            } else {
+                // Update achieved amount if more loans were disbursed later the same day
+                if ((Number(record.achievedAmount) || 0) > (Number(exists.achievedAmount) || 0)) {
+                    Object.assign(exists, record, { updatedAt: Date.now() });
+                    await localforage.setItem('opas_local_db', serverDb);
+                    if (navigator.onLine) saveDataToCloud("SYSTEM_SETTINGS").catch(() => {});
+                }
+            }
+            if (showModal) openTargetSurpriseModal(record);
+        }
+
+        function checkAndCelebrateTargetHits(forcePopup = false) {
+            try {
+                if (currentLoggedInRole !== 'head' && currentLoggedInRole !== 'staff') return;
+                let todayObj = new Date(); todayObj.setHours(0, 0, 0, 0);
+                let todayStr = formatSysDate(todayObj);
+                let scope = currentLoggedInRole === 'staff' ? getStaffAssignedBranch() : 'ALL';
+                if (!scope) return;
+
+                let snap = computeTargetSnapshot(scope, todayObj);
+
+                // Keep sidebar badge always live even on Dashboard
+                let mBadge = document.getElementById('menu-target-pct-badge');
+                if (mBadge) {
+                    mBadge.innerText = snap.isHit ? '🏆 HIT' : `${snap.overallPct}%`;
+                    mBadge.className = snap.isHit
+                        ? 'bg-emerald-400 text-slate-950 rounded-md px-2 py-0.5 text-[8px] font-black'
+                        : 'bg-slate-950/80 text-amber-300 rounded-md px-2 py-0.5 text-[8px] font-black';
+                }
+
+                let hist = getTargetHistoryList();
+                let sKey = getStaffKey(currentlyLoggedInMobile || localStorage.getItem('opas_sess_id'));
+                let actor = currentLoggedInRole === 'head' ? 'Admin' : (sKey ? staffDb[sKey]?.name : 'Staff');
+
+                // 1. Check Mega Milestone Target Hit (Head Only)
+                if (currentLoggedInRole === 'head') {
+                    let gp = getGrowthPlanConfig();
+                    let megaTarget = (Number(gp.targetLakhs) || 200) * 100000;
+                    if (gp.enabled && megaTarget > 0 && snap.activeOutstanding >= megaTarget) {
+                        let mId = `MILESTONE_${gp.targetLakhs}L_${gp.startDate || todayStr}`;
+                        let alreadySaved = hist.some(h => h.id === mId);
+                        if (!alreadySaved || forcePopup) {
+                            let rec = {
+                                id: mId,
+                                type: 'milestone',
+                                title: `${formatINRCompact(megaTarget)} Mega Target Achieved!`,
+                                date: todayStr,
+                                completedAt: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }),
+                                completedTimestamp: Date.now(),
+                                updatedAt: Date.now(),
+                                branch: 'ALL',
+                                targetAmount: megaTarget,
+                                achievedAmount: snap.activeOutstanding,
+                                surplusAmount: Math.max(0, snap.activeOutstanding - megaTarget),
+                                achievedPct: Math.round((snap.activeOutstanding / megaTarget) * 100),
+                                filesCount: snap.activeClients,
+                                collectionTotal: snap.colTotal,
+                                collectionPct: snap.colPct,
+                                topBranch: snap.topBranch,
+                                topStaff: snap.topStaff,
+                                streakCount: snap.currStreak,
+                                activeAumAtCompletion: snap.activeOutstanding,
+                                netWorthAtCompletion: snap.fieldMool,
+                                clientsList: snap.allLoansToday.slice(0, 20),
+                                recordedBy: actor
+                            };
+                            let celKey = `opas_tcel_${mId}`;
+                            let shouldPop = forcePopup || (!alreadySaved && localStorage.getItem(celKey) !== '1');
+                            if (shouldPop) localStorage.setItem(celKey, '1');
+                            recordTargetHitAndCelebrate(rec, shouldPop);
+                            return;
+                        }
+                    }
+                }
+
+                // 2. Check Today's Daily Target Hit (Global for Head, Own Branch for Staff)
+                if (snap.isHit) {
+                    let dId = `DAILY_${scope.replace(/\s+/g, '_')}_${todayStr}`;
+                    let alreadySaved = hist.some(h => h.id === dId);
+                    let rec = {
+                        id: dId,
+                        type: 'daily',
+                        title: scope === 'ALL' ? `Company Daily Target Complete!` : `${scope} Daily Target Complete!`,
+                        date: todayStr,
+                        completedAt: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }),
+                        completedTimestamp: Date.now(),
+                        updatedAt: Date.now(),
+                        branch: scope,
+                        targetAmount: snap.totalTarget,
+                        achievedAmount: snap.totalDisbursed,
+                        surplusAmount: snap.surplus,
+                        achievedPct: snap.overallPct,
+                        filesCount: snap.filesCount,
+                        collectionTotal: snap.colTotal,
+                        collectionPct: snap.colPct,
+                        topBranch: snap.topBranch,
+                        topStaff: snap.topStaff,
+                        streakCount: snap.currStreak,
+                        activeAumAtCompletion: currentLoggedInRole === 'head' ? snap.activeOutstanding : 0,
+                        netWorthAtCompletion: currentLoggedInRole === 'head' ? snap.fieldMool : 0,
+                        clientsList: snap.allLoansToday.slice(0, 25),
+                        recordedBy: actor
+                    };
+                    let celKey = `opas_tcel_${dId}`;
+                    let shouldPop = forcePopup || (!alreadySaved && localStorage.getItem(celKey) !== '1');
+                    if (shouldPop) localStorage.setItem(celKey, '1');
+                    recordTargetHitAndCelebrate(rec, shouldPop);
+                }
+
+                // 3. Head also auto-logs individual branches that hit 100% today silently to history
+                if (currentLoggedInRole === 'head') {
+                    snap.branchRows.forEach(br => {
+                        if (!br.isHit) return;
+                        let bId = `DAILY_${br.branch.replace(/\s+/g, '_')}_${todayStr}`;
+                        if (!hist.some(h => h.id === bId)) {
+                            recordTargetHitAndCelebrate({
+                                id: bId,
+                                type: 'daily',
+                                title: `${br.branch} Branch Target Complete!`,
+                                date: todayStr,
+                                completedAt: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }),
+                                completedTimestamp: Date.now(),
+                                updatedAt: Date.now(),
+                                branch: br.branch,
+                                targetAmount: br.finalTarget,
+                                achievedAmount: br.disbursed,
+                                surplusAmount: Math.max(0, br.disbursed - br.finalTarget),
+                                achievedPct: br.pct,
+                                filesCount: br.filesCount,
+                                collectionTotal: br.colTotal,
+                                collectionPct: br.colPct,
+                                topBranch: br.branch,
+                                topStaff: br.loans[0]?.addedBy || 'Staff',
+                                streakCount: snap.currStreak,
+                                activeAumAtCompletion: snap.activeOutstanding,
+                                netWorthAtCompletion: snap.fieldMool,
+                                clientsList: br.loans.slice(0, 20),
+                                recordedBy: actor
+                            }, false);
+                        }
+                    });
+                }
+            } catch (e) { console.error('Target Hit Check Error:', e); }
+        }
+
+        function claimCurrentTargetCelebration() {
+            let snap = window.lastTargetTrackerSnap;
+            if (!snap || !snap.isHit) return;
+            let sKey = getStaffKey(currentlyLoggedInMobile || localStorage.getItem('opas_sess_id'));
+            let actor = currentLoggedInRole === 'head' ? 'Admin' : (sKey ? staffDb[sKey]?.name : 'Staff');
+            let rec = {
+                id: `DAILY_${snap.branchScope.replace(/\s+/g, '_')}_${snap.dateStr}`,
+                type: 'daily',
+                title: snap.branchScope === 'ALL' ? 'Company Daily Target Smashed!' : `${snap.branchScope} Target Smashed!`,
+                date: snap.dateStr,
+                completedAt: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }),
+                completedTimestamp: Date.now(),
+                updatedAt: Date.now(),
+                branch: snap.branchScope,
+                targetAmount: snap.totalTarget,
+                achievedAmount: snap.totalDisbursed,
+                surplusAmount: snap.surplus,
+                achievedPct: snap.overallPct,
+                filesCount: snap.filesCount,
+                collectionTotal: snap.colTotal,
+                collectionPct: snap.colPct,
+                topBranch: snap.topBranch,
+                topStaff: snap.topStaff,
+                streakCount: snap.currStreak,
+                activeAumAtCompletion: currentLoggedInRole === 'head' ? snap.activeOutstanding : 0,
+                netWorthAtCompletion: currentLoggedInRole === 'head' ? snap.fieldMool : 0,
+                clientsList: snap.allLoansToday.slice(0, 25),
+                recordedBy: actor
+            };
+            recordTargetHitAndCelebrate(rec, true);
+        }
+
+        function openTargetSurpriseModal(rec) {
+            launchGrandFireworks();
+            let isMilestone = rec.type === 'milestone';
+            let waSummary = encodeURIComponent(
+                `🏆 *OPAS MICRO FINANCE — TARGET ACHIEVED!*\n\n` +
+                `🎯 *${rec.title}*\n` +
+                `📅 Date: ${rec.date} (${rec.completedAt})\n` +
+                `🏢 Branch: ${rec.branch}\n` +
+                `💰 Target: ₹${(rec.targetAmount || 0).toLocaleString('en-IN')}\n` +
+                `🚀 Achieved: ₹${(rec.achievedAmount || 0).toLocaleString('en-IN')} (${rec.achievedPct}%)\n` +
+                `📄 Total Files: ${rec.filesCount}\n` +
+                `💵 Collection: ₹${(rec.collectionTotal || 0).toLocaleString('en-IN')} (${rec.collectionPct}%)\n` +
+                `⭐ Top Staff: ${rec.topStaff}\n\n` +
+                `Badhai ho poori OPAS team ko! 🎉`
+            );
+
+            let html = `
+                <div class="bg-gradient-to-b from-slate-950 via-indigo-950 to-slate-950 text-white -m-6 p-6 rounded-3xl text-center relative overflow-hidden">
+                    <div class="absolute -top-12 left-1/2 -translate-x-1/2 w-56 h-56 bg-amber-400/25 rounded-full blur-3xl pointer-events-none"></div>
+                    <div class="w-24 h-24 bg-gradient-to-br from-amber-300 via-yellow-400 to-orange-500 rounded-[2rem] mx-auto mb-4 flex items-center justify-center text-5xl shadow-[0_0_40px_rgba(251,191,36,0.6)] animate-bounce relative z-10">${isMilestone ? '👑' : '🏆'}</div>
+                    <span class="inline-block bg-amber-400/20 border border-amber-400/50 text-amber-300 text-[9px] font-black uppercase tracking-widest px-3 py-1 rounded-full mb-2 relative z-10">${isMilestone ? 'MEGA MILESTONE UNLOCKED' : 'MISSION ACCOMPLISHED'}</span>
+                    <h2 class="text-xl font-black uppercase tracking-wide text-white relative z-10">${escapeCbHtml(rec.title)}</h2>
+                    <p class="text-[10px] font-bold text-emerald-300 mt-1 relative z-10">Shabash Team OPAS! Ye achievement permanent history mein save ho gayi hai. 🎉</p>
+
+                    <div class="bg-white/10 border border-white/15 rounded-2xl p-4 mt-5 space-y-2.5 text-left relative z-10">
+                        <div class="flex justify-between text-xs"><span class="text-slate-300 font-bold">Achieved vs Target:</span><span class="font-black text-emerald-400">₹${(rec.achievedAmount || 0).toLocaleString('en-IN')} / ₹${(rec.targetAmount || 0).toLocaleString('en-IN')}</span></div>
+                        <div class="flex justify-between text-xs"><span class="text-slate-300 font-bold">Score & Bonus Surplus:</span><span class="font-black text-amber-300">${rec.achievedPct}% (+₹${(rec.surplusAmount || 0).toLocaleString('en-IN')})</span></div>
+                        <div class="flex justify-between text-xs"><span class="text-slate-300 font-bold">Total Files & Collection:</span><span class="font-black text-cyan-300">${rec.filesCount} Files • ${rec.collectionPct}% Col</span></div>
+                        <div class="flex justify-between text-xs"><span class="text-slate-300 font-bold">Top Branch / Top Staff:</span><span class="font-black text-white">${escapeCbHtml(rec.topBranch)} • ${escapeCbHtml(rec.topStaff)}</span></div>
+                        <div class="flex justify-between text-[10px] border-t border-white/10 pt-2 text-slate-400 font-bold"><span>📅 ${rec.date} • ⏰ ${rec.completedAt}</span><span>🔥 Streak: ${rec.streakCount || 1} Din</span></div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5 mt-5 relative z-10">
+                        <a href="https://wa.me/?text=${waSummary}" target="_blank" class="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-black py-3.5 rounded-xl text-[10px] uppercase flex items-center justify-center gap-1 shadow-lg">💬 Share Group</a>
+                        <button type="button" onclick="closeGlobalModal(); routePanelSection('target-tracker'); switchTargetTrackerTab('history');" class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-black py-3.5 rounded-xl text-[10px] uppercase shadow-lg">📜 View History</button>
+                    </div>
+                    <button type="button" onclick="closeGlobalModal()" class="w-full mt-2.5 bg-white/10 hover:bg-white/20 text-slate-200 font-black py-3 rounded-xl text-[10px] uppercase relative z-10">Awesome! Close</button>
+                </div>
+            `;
+            openGlobalModal(html);
+        }
+
+        function renderTargetHistoryList() {
+            let zone = document.getElementById('tt-history-list-zone');
+            if (!zone) return;
+            let isStaff = (currentLoggedInRole === 'staff');
+            let staffBranch = getStaffAssignedBranch();
+            let branchFilter = isStaff ? staffBranch : (getSafeValue('tt-branch-filter') || 'ALL');
+            let typeFilter = getSafeValue('tt-history-type-filter') || 'all';
+
+            let list = getTargetHistoryList().filter(h => {
+                if (!h) return false;
+                if (isStaff && !sameStr(h.branch, staffBranch)) return false;
+                if (!isStaff && branchFilter !== 'ALL' && !sameStr(h.branch, branchFilter)) return false;
+                if (typeFilter !== 'all' && h.type !== typeFilter) return false;
+                return true;
+            });
+
+            let totalAmt = list.reduce((s, x) => s + (Number(x.achievedAmount) || 0), 0);
+            let bestDay = list.reduce((mx, x) => Math.max(mx, Number(x.achievedAmount) || 0), 0);
+            setHtmlSafe('tt-hist-total-hits', list.length);
+            setHtmlSafe('tt-hist-total-amt', formatINRCompact(totalAmt));
+            setHtmlSafe('tt-hist-best-day', formatINRCompact(bestDay));
+            setHtmlSafe('tt-history-count-tab', list.length);
+
+            zone.innerHTML = list.map(h => `
+                <div onclick="openTargetHistoryDetailModal('${h.id}')" class="bg-slate-800/90 border ${h.type === 'milestone' ? 'border-amber-400/60' : 'border-emerald-500/30'} p-3.5 rounded-2xl cursor-pointer hover:bg-slate-700/70 transition-all space-y-2">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-xs font-black text-white">${h.type === 'milestone' ? '👑 ' : '🏆 '}${escapeCbHtml(h.title)}</p>
+                            <p class="text-[8px] font-bold text-slate-400 mt-0.5">📅 ${h.date} • ⏰ ${h.completedAt || '-'} • 🏢 ${escapeCbHtml(h.branch)}</p>
+                        </div>
+                        <span class="bg-emerald-500 text-slate-950 font-black text-[9px] px-2 py-0.5 rounded-md">${h.achievedPct}%</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-1.5 text-center bg-slate-900/70 p-2 rounded-xl text-[9px]">
+                        <div><span class="block text-[7px] text-slate-400 uppercase">Achieved</span><span class="font-black text-emerald-400">₹${(h.achievedAmount || 0).toLocaleString('en-IN')}</span></div>
+                        <div><span class="block text-[7px] text-slate-400 uppercase">Target</span><span class="font-black text-white">₹${(h.targetAmount || 0).toLocaleString('en-IN')}</span></div>
+                        <div><span class="block text-[7px] text-slate-400 uppercase">Files / Col</span><span class="font-black text-cyan-300">${h.filesCount || 0} • ${h.collectionPct || 0}%</span></div>
+                    </div>
+                    <div class="flex justify-between text-[8px] font-bold text-amber-300">
+                        <span>⭐ ${escapeCbHtml(h.topStaff || '-')}</span>
+                        <span>Tap for Full Certificate →</span>
+                    </div>
+                </div>
+            `).join('') || `<div class="text-center py-8 bg-slate-800/50 rounded-2xl border border-slate-700 border-dashed"><p class="text-3xl mb-2">🏆</p><p class="text-[10px] font-black text-slate-400 uppercase">Abhi tak koi Target Hit record save nahi hua.</p><p class="text-[8px] text-slate-500 mt-1">Jaise hi aaj ka 100% target poora hoga, full details yahan auto-save ho jayengi!</p></div>`;
+        }
+
+        function openTargetHistoryDetailModal(id) {
+            let rec = getTargetHistoryList().find(h => h.id === id);
+            if (!rec) return;
+            let clientsHtml = (rec.clientsList || []).map(cl => `
+                <div class="flex justify-between items-center py-1.5 border-b border-slate-100 text-[10px]">
+                    <div><span class="font-black text-slate-800">${escapeCbHtml(cl.name)}</span> <span class="text-[8px] text-slate-400">(${escapeCbHtml(cl.branch)} • ${escapeCbHtml(cl.addedBy)})</span></div>
+                    <span class="font-black text-emerald-600">₹${(cl.amount || 0).toLocaleString('en-IN')}</span>
+                </div>
+            `).join('') || `<p class="text-[9px] text-slate-400 italic text-center py-2">No individual loan list stored.</p>`;
+
+            let delBtn = currentLoggedInRole === 'head'
+                ? `<button type="button" onclick="deleteTargetHistoryEntry('${rec.id}')" class="w-full mt-2 bg-rose-50 text-rose-600 border border-rose-200 font-black py-2.5 rounded-xl text-[9px] uppercase">🗑️ Delete Record (Admin)</button>`
+                : '';
+
+            openGlobalModal(`
+                <div class="text-center border-b border-slate-100 pb-3 mb-4">
+                    <div class="w-14 h-14 bg-amber-100 text-amber-600 rounded-2xl flex items-center justify-center mx-auto mb-2 text-3xl shadow-inner">${rec.type === 'milestone' ? '👑' : '🏆'}</div>
+                    <h3 class="text-sm font-black text-slate-900 uppercase">${escapeCbHtml(rec.title)}</h3>
+                    <p class="text-[9px] font-bold text-slate-500 uppercase mt-1">📅 ${rec.date} • ⏰ ${rec.completedAt || '-'} • Branch: ${escapeCbHtml(rec.branch)}</p>
+                </div>
+                <div class="grid grid-cols-2 gap-2 mb-4 text-center text-xs">
+                    <div class="bg-emerald-50 border border-emerald-200 p-2.5 rounded-xl"><span class="block text-[8px] font-bold text-emerald-600 uppercase">Achieved (${rec.achievedPct}%)</span><span class="font-black text-emerald-700">₹${(rec.achievedAmount || 0).toLocaleString('en-IN')}</span></div>
+                    <div class="bg-slate-50 border border-slate-200 p-2.5 rounded-xl"><span class="block text-[8px] font-bold text-slate-500 uppercase">Target Set</span><span class="font-black text-slate-800">₹${(rec.targetAmount || 0).toLocaleString('en-IN')}</span></div>
+                    <div class="bg-indigo-50 border border-indigo-200 p-2.5 rounded-xl"><span class="block text-[8px] font-bold text-indigo-600 uppercase">Collection</span><span class="font-black text-indigo-700">₹${(rec.collectionTotal || 0).toLocaleString('en-IN')} (${rec.collectionPct || 0}%)</span></div>
+                    <div class="bg-amber-50 border border-amber-200 p-2.5 rounded-xl"><span class="block text-[8px] font-bold text-amber-600 uppercase">Top Performer</span><span class="font-black text-amber-800 text-[10px]">${escapeCbHtml(rec.topStaff || '-')}</span></div>
+                </div>
+                ${currentLoggedInRole === 'head' && rec.activeAumAtCompletion ? `<div class="bg-slate-900 text-white p-3 rounded-xl flex justify-between text-[10px] font-bold mb-4"><span>Portfolio Snapshot: <strong class="text-cyan-300">${formatINRCompact(rec.activeAumAtCompletion)}</strong></span><span>Net Worth: <strong class="text-emerald-400">${formatINRCompact(rec.netWorthAtCompletion)}</strong></span></div>` : ''}
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 max-h-[30vh] overflow-y-auto mb-3">
+                    <p class="text-[8px] font-black uppercase text-slate-500 mb-2">Disbursed Clients (${rec.filesCount || 0} Files)</p>
+                    ${clientsHtml}
+                </div>
+                <button type="button" onclick="openTargetSurpriseModal(getTargetHistoryList().find(x => x.id === '${rec.id}'))" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-black py-3 rounded-xl text-[10px] uppercase shadow-md mb-2">🎉 Replay Celebration / Share</button>
+                <button type="button" onclick="closeGlobalModal()" class="w-full bg-slate-900 text-white font-black py-3 rounded-xl text-[10px] uppercase">Close</button>
+                ${delBtn}
+            `);
+        }
+
+        async function deleteTargetHistoryEntry(id) {
+            if (currentLoggedInRole !== 'head') return;
+            if (!confirm('Is completion history record ko delete karein?')) return;
+            serverDb["SYSTEM_SETTINGS"].targetHistory = getTargetHistoryList().filter(h => h.id !== id);
+            await localforage.setItem('opas_local_db', serverDb);
+            try { await saveSystemSettings(); } catch (e) { await saveDataToCloud("SYSTEM_SETTINGS"); }
+            closeGlobalModal();
+            renderTargetHistoryList();
+        }
     
 
         // Prevent Memory Leak of QR Timer
 
     
+    </script>
+    <script id="opas-ui-2-engine">
+        // =========================================================================
+        // ✨ OPAS UI 2.0 — ACTIVE NAV SYNC, STAGGER ANIMATIONS & SWIPE GESTURES
+        // =========================================================================
+        const OPAS_PANEL_TITLES = {
+            'dashboard': 'Dashboard',
+            'ledger': 'Collection Ledger',
+            'cashbook': 'Daily Cashbook',
+            'target-tracker': 'Target Tracker',
+            'growth-engine': 'Growth & Net Worth',
+            'command-center': 'Command Center',
+            'approvals': 'Approvals Queue',
+            'neft': 'NEFT Queue',
+            'clients': 'Client Directory',
+            'kyc': 'New KYC Form',
+            'requests': 'Loan Requests',
+            'settlement': 'Direct Settlement',
+            'renew': 'Loan Renewal',
+            'weekly-bind': 'Centre Binding',
+            'admin-edit': 'Master Edit',
+            'attendance': 'Smart Attendance',
+            'leave-manage': 'Leave Manager',
+            'payroll': 'HR & Payroll',
+            'staff-manage': 'Manage Staff',
+            'staff-profile': 'My Profile',
+            'setup': 'System Setup',
+            'ai-chat': 'OPAS AI Assistant',
+            'app-settings': 'App Settings',
+            'cust-portal': 'My Loan',
+            'cust-passbook': 'Digital Passbook',
+            'cust-apply': 'Apply For Loan',
+            'cust-profile': 'Profile Settings',
+            'cust-support': 'Help & Support'
+        };
+
+        function syncActiveNavUI(panelId) {
+            try {
+                // 1. Update Header Active Screen Title
+                const titleEl = document.getElementById('header-active-title');
+                if (titleEl) titleEl.innerText = OPAS_PANEL_TITLES[panelId] || 'OPAS Finance';
+
+                // 2. Highlight Active Tab in Bottom Navigation Dock
+                document.querySelectorAll('#app-bottom-nav .bnav-btn').forEach(btn => {
+                    btn.classList.toggle('bnav-active', btn.getAttribute('data-bnav') === panelId);
+                });
+
+                // 3. Highlight Active Item in Sidebar
+                document.querySelectorAll('#sidebar-navigation-nodes .menu-item').forEach(btn => {
+                    btn.classList.toggle('sidebar-item-active', btn.getAttribute('data-panel') === panelId);
+                });
+
+                // 4. Smooth Spring Entrance + Staggered Card Reveal on Active Panel
+                const activePanel = document.getElementById('view-node-' + panelId);
+                if (activePanel) {
+                    activePanel.classList.remove('panel-spring-in');
+                    void activePanel.offsetWidth;
+                    activePanel.classList.add('panel-spring-in');
+
+                    const children = Array.from(activePanel.children).slice(0, 8);
+                    children.forEach((child, idx) => {
+                        if (child.classList.contains('hidden')) return;
+                        child.classList.remove('opas-stagger-item');
+                        child.style.animationDelay = `${idx * 45}ms`;
+                        void child.offsetWidth;
+                        child.classList.add('opas-stagger-item');
+                    });
+                }
+            } catch (e) {}
+        }
+
+        // Live Online/Offline Status Dot in Header
+        function updateHeaderNetDot() {
+            const dot = document.getElementById('header-net-dot');
+            if (!dot) return;
+            if (navigator.onLine) {
+                dot.className = 'w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_#10b981] shrink-0';
+                dot.title = 'Online';
+            } else {
+                dot.className = 'w-2 h-2 rounded-full bg-rose-500 shadow-[0_0_8px_#f43f5e] animate-pulse shrink-0';
+                dot.title = 'Offline Mode';
+            }
+        }
+        window.addEventListener('online', updateHeaderNetDot);
+        window.addEventListener('offline', updateHeaderNetDot);
+        window.addEventListener('DOMContentLoaded', updateHeaderNetDot);
+
+        // Smooth Left-Swipe to Close Sidebar on Mobile
+        (function initSidebarSwipe() {
+            let startX = 0;
+            const sb = document.getElementById('app-sidebar-menu');
+            if (!sb) return;
+            sb.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+            sb.addEventListener('touchend', e => {
+                if (startX - e.changedTouches[0].clientX > 55) toggleSidebarMenu(false);
+            }, { passive: true });
+        })();
     </script>
 </body>
 </html>
